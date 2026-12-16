@@ -1,0 +1,4170 @@
+{
+  "heroes": [
+    {
+      "id": 1,
+      "key": "npc_dota_hero_antimage",
+      "primaryAttribute": 1,
+      "name": "Anti-Mage",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "am",
+        "wei"
+      ]
+    },
+    {
+      "id": 2,
+      "key": "npc_dota_hero_axe",
+      "primaryAttribute": 0,
+      "name": "Axe",
+      "roles": [
+        "Initiator",
+        "Durable",
+        "Disabler",
+        "Carry"
+      ],
+      "ranged": false,
+      "aliases": []
+    },
+    {
+      "id": 3,
+      "key": "npc_dota_hero_bane",
+      "primaryAttribute": 3,
+      "name": "Bane",
+      "roles": [
+        "Support",
+        "Disabler",
+        "Nuker",
+        "Durable"
+      ],
+      "ranged": true,
+      "aliases": []
+    },
+    {
+      "id": 4,
+      "key": "npc_dota_hero_bloodseeker",
+      "primaryAttribute": 1,
+      "name": "Bloodseeker",
+      "roles": [
+        "Carry",
+        "Disabler",
+        "Nuker",
+        "Initiator"
+      ],
+      "ranged": false,
+      "aliases": [
+        "bs"
+      ]
+    },
+    {
+      "id": 5,
+      "key": "npc_dota_hero_crystal_maiden",
+      "primaryAttribute": 2,
+      "name": "Crystal Maiden",
+      "roles": [
+        "Support",
+        "Disabler",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "cm",
+        "rylai",
+        "wolf"
+      ]
+    },
+    {
+      "id": 6,
+      "key": "npc_dota_hero_drow_ranger",
+      "primaryAttribute": 1,
+      "name": "Drow Ranger",
+      "roles": [
+        "Carry",
+        "Disabler",
+        "Pusher"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Traxex"
+      ]
+    },
+    {
+      "id": 7,
+      "key": "npc_dota_hero_earthshaker",
+      "primaryAttribute": 0,
+      "name": "Earthshaker",
+      "roles": [
+        "Support",
+        "Initiator",
+        "Disabler",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "es",
+        "Raigor"
+      ]
+    },
+    {
+      "id": 8,
+      "key": "npc_dota_hero_juggernaut",
+      "primaryAttribute": 1,
+      "name": "Juggernaut",
+      "roles": [
+        "Carry",
+        "Pusher",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Yurnero"
+      ]
+    },
+    {
+      "id": 9,
+      "key": "npc_dota_hero_mirana",
+      "primaryAttribute": 1,
+      "name": "Mirana",
+      "roles": [
+        "Carry",
+        "Support",
+        "Escape",
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Princess",
+        "Moon",
+        "potm"
+      ]
+    },
+    {
+      "id": 11,
+      "key": "npc_dota_hero_nevermore",
+      "primaryAttribute": 1,
+      "name": "Shadow Fiend",
+      "roles": [
+        "Carry",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "sf",
+        "nevermore"
+      ]
+    },
+    {
+      "id": 10,
+      "key": "npc_dota_hero_morphling",
+      "primaryAttribute": 1,
+      "name": "Morphling",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Durable",
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": []
+    },
+    {
+      "id": 12,
+      "key": "npc_dota_hero_phantom_lancer",
+      "primaryAttribute": 1,
+      "name": "Phantom Lancer",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Pusher",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "pl",
+        "Azwraith"
+      ]
+    },
+    {
+      "id": 13,
+      "key": "npc_dota_hero_puck",
+      "primaryAttribute": 2,
+      "name": "Puck",
+      "roles": [
+        "Initiator",
+        "Disabler",
+        "Escape",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Faerie Dragon",
+        "fd"
+      ]
+    },
+    {
+      "id": 14,
+      "key": "npc_dota_hero_pudge",
+      "primaryAttribute": 0,
+      "name": "Pudge",
+      "roles": [
+        "Disabler",
+        "Initiator",
+        "Durable",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Toy Butcher"
+      ]
+    },
+    {
+      "id": 15,
+      "key": "npc_dota_hero_razor",
+      "primaryAttribute": 1,
+      "name": "Razor",
+      "roles": [
+        "Carry",
+        "Durable",
+        "Nuker",
+        "Pusher"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Lightning Revenant"
+      ]
+    },
+    {
+      "id": 16,
+      "key": "npc_dota_hero_sand_king",
+      "primaryAttribute": 3,
+      "name": "Sand King",
+      "roles": [
+        "Initiator",
+        "Disabler",
+        "Support",
+        "Nuker",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "sk",
+        "Crixalis"
+      ]
+    },
+    {
+      "id": 17,
+      "key": "npc_dota_hero_storm_spirit",
+      "primaryAttribute": 2,
+      "name": "Storm Spirit",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Nuker",
+        "Initiator",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "ss",
+        "raijin",
+        "thunderkeg"
+      ]
+    },
+    {
+      "id": 18,
+      "key": "npc_dota_hero_sven",
+      "primaryAttribute": 0,
+      "name": "Sven",
+      "roles": [
+        "Carry",
+        "Disabler",
+        "Initiator",
+        "Durable",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Rogue Knight"
+      ]
+    },
+    {
+      "id": 19,
+      "key": "npc_dota_hero_tiny",
+      "primaryAttribute": 0,
+      "name": "Tiny",
+      "roles": [
+        "Carry",
+        "Nuker",
+        "Pusher",
+        "Initiator",
+        "Durable",
+        "Disabler"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Stone Giant"
+      ]
+    },
+    {
+      "id": 20,
+      "key": "npc_dota_hero_vengefulspirit",
+      "primaryAttribute": 1,
+      "name": "Vengeful Spirit",
+      "roles": [
+        "Support",
+        "Initiator",
+        "Disabler",
+        "Nuker",
+        "Escape"
+      ],
+      "ranged": true,
+      "aliases": [
+        "vs",
+        "Shendelzare"
+      ]
+    },
+    {
+      "id": 21,
+      "key": "npc_dota_hero_windrunner",
+      "primaryAttribute": 3,
+      "name": "Windranger",
+      "roles": [
+        "Carry",
+        "Support",
+        "Disabler",
+        "Escape",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "wr",
+        "Lyralei"
+      ]
+    },
+    {
+      "id": 22,
+      "key": "npc_dota_hero_zuus",
+      "primaryAttribute": 2,
+      "name": "Zeus",
+      "roles": [
+        "Nuker",
+        "Carry"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Lord of Heaven"
+      ]
+    },
+    {
+      "id": 23,
+      "key": "npc_dota_hero_kunkka",
+      "primaryAttribute": 0,
+      "name": "Kunkka",
+      "roles": [
+        "Carry",
+        "Support",
+        "Disabler",
+        "Initiator",
+        "Durable",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Admiral"
+      ]
+    },
+    {
+      "id": 25,
+      "key": "npc_dota_hero_lina",
+      "primaryAttribute": 2,
+      "name": "Lina",
+      "roles": [
+        "Support",
+        "Carry",
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "slayer"
+      ]
+    },
+    {
+      "id": 31,
+      "key": "npc_dota_hero_lich",
+      "primaryAttribute": 2,
+      "name": "Lich",
+      "roles": [
+        "Support",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Ethreain"
+      ]
+    },
+    {
+      "id": 26,
+      "key": "npc_dota_hero_lion",
+      "primaryAttribute": 2,
+      "name": "Lion",
+      "roles": [
+        "Support",
+        "Disabler",
+        "Nuker",
+        "Initiator"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Demon Witch"
+      ]
+    },
+    {
+      "id": 27,
+      "key": "npc_dota_hero_shadow_shaman",
+      "primaryAttribute": 2,
+      "name": "Shadow Shaman",
+      "roles": [
+        "Support",
+        "Pusher",
+        "Disabler",
+        "Nuker",
+        "Initiator"
+      ],
+      "ranged": true,
+      "aliases": [
+        "ss",
+        "Rhasta"
+      ]
+    },
+    {
+      "id": 28,
+      "key": "npc_dota_hero_slardar",
+      "primaryAttribute": 0,
+      "name": "Slardar",
+      "roles": [
+        "Carry",
+        "Durable",
+        "Initiator",
+        "Disabler",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Slithereen Guard"
+      ]
+    },
+    {
+      "id": 29,
+      "key": "npc_dota_hero_tidehunter",
+      "primaryAttribute": 0,
+      "name": "Tidehunter",
+      "roles": [
+        "Initiator",
+        "Durable",
+        "Disabler",
+        "Nuker",
+        "Carry"
+      ],
+      "ranged": false,
+      "aliases": [
+        "th",
+        "Leviathan"
+      ]
+    },
+    {
+      "id": 30,
+      "key": "npc_dota_hero_witch_doctor",
+      "primaryAttribute": 2,
+      "name": "Witch Doctor",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "wd",
+        "Zharvakko"
+      ]
+    },
+    {
+      "id": 32,
+      "key": "npc_dota_hero_riki",
+      "primaryAttribute": 1,
+      "name": "Riki",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Disabler"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Stealth Assassin",
+        "sa"
+      ]
+    },
+    {
+      "id": 33,
+      "key": "npc_dota_hero_enigma",
+      "primaryAttribute": 3,
+      "name": "Enigma",
+      "roles": [
+        "Disabler",
+        "Initiator",
+        "Pusher"
+      ],
+      "ranged": true,
+      "aliases": []
+    },
+    {
+      "id": 34,
+      "key": "npc_dota_hero_tinker",
+      "primaryAttribute": 2,
+      "name": "Tinker",
+      "roles": [
+        "Carry",
+        "Nuker",
+        "Pusher"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Boush"
+      ]
+    },
+    {
+      "id": 35,
+      "key": "npc_dota_hero_sniper",
+      "primaryAttribute": 1,
+      "name": "Sniper",
+      "roles": [
+        "Carry",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Kardel Sharpeye"
+      ]
+    },
+    {
+      "id": 36,
+      "key": "npc_dota_hero_necrolyte",
+      "primaryAttribute": 2,
+      "name": "Necrophos",
+      "roles": [
+        "Carry",
+        "Nuker",
+        "Durable",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Rotundjere"
+      ]
+    },
+    {
+      "id": 37,
+      "key": "npc_dota_hero_warlock",
+      "primaryAttribute": 2,
+      "name": "Warlock",
+      "roles": [
+        "Support",
+        "Initiator",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "wl",
+        "Demnok Lannik"
+      ]
+    },
+    {
+      "id": 38,
+      "key": "npc_dota_hero_beastmaster",
+      "primaryAttribute": 3,
+      "name": "Beastmaster",
+      "roles": [
+        "Initiator",
+        "Disabler",
+        "Durable",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "bm"
+      ]
+    },
+    {
+      "id": 39,
+      "key": "npc_dota_hero_queenofpain",
+      "primaryAttribute": 2,
+      "name": "Queen of Pain",
+      "roles": [
+        "Carry",
+        "Nuker",
+        "Escape"
+      ],
+      "ranged": true,
+      "aliases": [
+        "qop",
+        "Akasha"
+      ]
+    },
+    {
+      "id": 40,
+      "key": "npc_dota_hero_venomancer",
+      "primaryAttribute": 3,
+      "name": "Venomancer",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Initiator",
+        "Pusher",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Lesale"
+      ]
+    },
+    {
+      "id": 41,
+      "key": "npc_dota_hero_faceless_void",
+      "primaryAttribute": 1,
+      "name": "Faceless Void",
+      "roles": [
+        "Carry",
+        "Initiator",
+        "Disabler",
+        "Escape",
+        "Durable"
+      ],
+      "ranged": false,
+      "aliases": [
+        "fv"
+      ]
+    },
+    {
+      "id": 42,
+      "key": "npc_dota_hero_skeleton_king",
+      "primaryAttribute": 0,
+      "name": "Wraith King",
+      "roles": [
+        "Carry",
+        "Support",
+        "Durable",
+        "Disabler",
+        "Initiator"
+      ],
+      "ranged": false,
+      "aliases": [
+        "sk",
+        "snk",
+        "wk",
+        "skeleton",
+        "one true king",
+        "Ostarion"
+      ]
+    },
+    {
+      "id": 43,
+      "key": "npc_dota_hero_death_prophet",
+      "primaryAttribute": 3,
+      "name": "Death Prophet",
+      "roles": [
+        "Carry",
+        "Pusher",
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "dp",
+        "Krobelus"
+      ]
+    },
+    {
+      "id": 44,
+      "key": "npc_dota_hero_phantom_assassin",
+      "primaryAttribute": 1,
+      "name": "Phantom Assassin",
+      "roles": [
+        "Carry",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "pa",
+        "mortred",
+        "фантомка",
+        "фантом ассасин",
+        "па"
+      ]
+    },
+    {
+      "id": 45,
+      "key": "npc_dota_hero_pugna",
+      "primaryAttribute": 2,
+      "name": "Pugna",
+      "roles": [
+        "Nuker",
+        "Pusher"
+      ],
+      "ranged": true,
+      "aliases": []
+    },
+    {
+      "id": 46,
+      "key": "npc_dota_hero_templar_assassin",
+      "primaryAttribute": 1,
+      "name": "Templar Assassin",
+      "roles": [
+        "Carry",
+        "Escape"
+      ],
+      "ranged": true,
+      "aliases": [
+        "ta",
+        "Lanaya"
+      ]
+    },
+    {
+      "id": 47,
+      "key": "npc_dota_hero_viper",
+      "primaryAttribute": 1,
+      "name": "Viper",
+      "roles": [
+        "Carry",
+        "Durable",
+        "Initiator",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Netherdrake"
+      ]
+    },
+    {
+      "id": 48,
+      "key": "npc_dota_hero_luna",
+      "primaryAttribute": 1,
+      "name": "Luna",
+      "roles": [
+        "Carry",
+        "Nuker",
+        "Pusher"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Moon Rider"
+      ]
+    },
+    {
+      "id": 49,
+      "key": "npc_dota_hero_dragon_knight",
+      "primaryAttribute": 0,
+      "name": "Dragon Knight",
+      "roles": [
+        "Carry",
+        "Pusher",
+        "Durable",
+        "Disabler",
+        "Initiator",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "dk",
+        "davion",
+        "dragon's blood"
+      ]
+    },
+    {
+      "id": 50,
+      "key": "npc_dota_hero_dazzle",
+      "primaryAttribute": 3,
+      "name": "Dazzle",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": []
+    },
+    {
+      "id": 51,
+      "key": "npc_dota_hero_rattletrap",
+      "primaryAttribute": 0,
+      "name": "Clockwerk",
+      "roles": [
+        "Initiator",
+        "Disabler",
+        "Durable",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Rattletrap",
+        "cw"
+      ]
+    },
+    {
+      "id": 52,
+      "key": "npc_dota_hero_leshrac",
+      "primaryAttribute": 2,
+      "name": "Leshrac",
+      "roles": [
+        "Carry",
+        "Support",
+        "Nuker",
+        "Pusher",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "ts"
+      ]
+    },
+    {
+      "id": 53,
+      "key": "npc_dota_hero_furion",
+      "primaryAttribute": 3,
+      "name": "Nature's Prophet",
+      "roles": [
+        "Carry",
+        "Pusher",
+        "Escape",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "np"
+      ]
+    },
+    {
+      "id": 54,
+      "key": "npc_dota_hero_life_stealer",
+      "primaryAttribute": 0,
+      "name": "Lifestealer",
+      "roles": [
+        "Carry",
+        "Durable",
+        "Escape",
+        "Disabler"
+      ],
+      "ranged": false,
+      "aliases": [
+        "ls",
+        "Naix"
+      ]
+    },
+    {
+      "id": 55,
+      "key": "npc_dota_hero_dark_seer",
+      "primaryAttribute": 2,
+      "name": "Dark Seer",
+      "roles": [
+        "Initiator",
+        "Escape",
+        "Disabler"
+      ],
+      "ranged": false,
+      "aliases": [
+        "ds",
+        "Ishkafel"
+      ]
+    },
+    {
+      "id": 56,
+      "key": "npc_dota_hero_clinkz",
+      "primaryAttribute": 1,
+      "name": "Clinkz",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Pusher"
+      ],
+      "ranged": true,
+      "aliases": []
+    },
+    {
+      "id": 57,
+      "key": "npc_dota_hero_omniknight",
+      "primaryAttribute": 0,
+      "name": "Omniknight",
+      "roles": [
+        "Support",
+        "Durable",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Purist Thunderwrath"
+      ]
+    },
+    {
+      "id": 58,
+      "key": "npc_dota_hero_enchantress",
+      "primaryAttribute": 2,
+      "name": "Enchantress",
+      "roles": [
+        "Support",
+        "Pusher",
+        "Durable",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Aiushtha"
+      ]
+    },
+    {
+      "id": 59,
+      "key": "npc_dota_hero_huskar",
+      "primaryAttribute": 0,
+      "name": "Huskar",
+      "roles": [
+        "Carry",
+        "Durable",
+        "Initiator"
+      ],
+      "ranged": true,
+      "aliases": []
+    },
+    {
+      "id": 60,
+      "key": "npc_dota_hero_night_stalker",
+      "primaryAttribute": 0,
+      "name": "Night Stalker",
+      "roles": [
+        "Carry",
+        "Initiator",
+        "Durable",
+        "Disabler",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "ns",
+        "Balanar"
+      ]
+    },
+    {
+      "id": 61,
+      "key": "npc_dota_hero_broodmother",
+      "primaryAttribute": 1,
+      "name": "Broodmother",
+      "roles": [
+        "Carry",
+        "Pusher",
+        "Escape",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "bm",
+        "Arachnia",
+        "spider"
+      ]
+    },
+    {
+      "id": 62,
+      "key": "npc_dota_hero_bounty_hunter",
+      "primaryAttribute": 1,
+      "name": "Bounty Hunter",
+      "roles": [
+        "Escape",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "bh"
+      ]
+    },
+    {
+      "id": 63,
+      "key": "npc_dota_hero_weaver",
+      "primaryAttribute": 1,
+      "name": "Weaver",
+      "roles": [
+        "Carry",
+        "Escape"
+      ],
+      "ranged": true,
+      "aliases": [
+        "nw",
+        "Skitskurr"
+      ]
+    },
+    {
+      "id": 64,
+      "key": "npc_dota_hero_jakiro",
+      "primaryAttribute": 2,
+      "name": "Jakiro",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Pusher",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "thd",
+        "twin headed dragon"
+      ]
+    },
+    {
+      "id": 65,
+      "key": "npc_dota_hero_batrider",
+      "primaryAttribute": 3,
+      "name": "Batrider",
+      "roles": [
+        "Initiator",
+        "Disabler",
+        "Escape"
+      ],
+      "ranged": true,
+      "aliases": [
+        "br"
+      ]
+    },
+    {
+      "id": 66,
+      "key": "npc_dota_hero_chen",
+      "primaryAttribute": 2,
+      "name": "Chen",
+      "roles": [
+        "Support",
+        "Pusher"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Holy Knight"
+      ]
+    },
+    {
+      "id": 67,
+      "key": "npc_dota_hero_spectre",
+      "primaryAttribute": 1,
+      "name": "Spectre",
+      "roles": [
+        "Carry",
+        "Durable",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Mercurial"
+      ]
+    },
+    {
+      "id": 69,
+      "key": "npc_dota_hero_doom_bringer",
+      "primaryAttribute": 0,
+      "name": "Doom",
+      "roles": [
+        "Carry",
+        "Disabler",
+        "Initiator",
+        "Durable",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "db"
+      ]
+    },
+    {
+      "id": 68,
+      "key": "npc_dota_hero_ancient_apparition",
+      "primaryAttribute": 2,
+      "name": "Ancient Apparition",
+      "roles": [
+        "Support",
+        "Disabler",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "aa"
+      ]
+    },
+    {
+      "id": 70,
+      "key": "npc_dota_hero_ursa",
+      "primaryAttribute": 1,
+      "name": "Ursa",
+      "roles": [
+        "Carry",
+        "Durable",
+        "Disabler"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Ulfsaar"
+      ]
+    },
+    {
+      "id": 71,
+      "key": "npc_dota_hero_spirit_breaker",
+      "primaryAttribute": 0,
+      "name": "Spirit Breaker",
+      "roles": [
+        "Carry",
+        "Initiator",
+        "Disabler",
+        "Durable",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "sb",
+        "Barathrum"
+      ]
+    },
+    {
+      "id": 72,
+      "key": "npc_dota_hero_gyrocopter",
+      "primaryAttribute": 1,
+      "name": "Gyrocopter",
+      "roles": [
+        "Carry",
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Aurel"
+      ]
+    },
+    {
+      "id": 73,
+      "key": "npc_dota_hero_alchemist",
+      "primaryAttribute": 0,
+      "name": "Alchemist",
+      "roles": [
+        "Carry",
+        "Support",
+        "Durable",
+        "Disabler",
+        "Initiator",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Razzil"
+      ]
+    },
+    {
+      "id": 74,
+      "key": "npc_dota_hero_invoker",
+      "primaryAttribute": 2,
+      "name": "Invoker",
+      "roles": [
+        "Carry",
+        "Nuker",
+        "Disabler",
+        "Escape",
+        "Pusher"
+      ],
+      "ranged": true,
+      "aliases": [
+        "kid"
+      ]
+    },
+    {
+      "id": 75,
+      "key": "npc_dota_hero_silencer",
+      "primaryAttribute": 2,
+      "name": "Silencer",
+      "roles": [
+        "Carry",
+        "Support",
+        "Disabler",
+        "Initiator",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Nortrom"
+      ]
+    },
+    {
+      "id": 76,
+      "key": "npc_dota_hero_obsidian_destroyer",
+      "primaryAttribute": 2,
+      "name": "Outworld Destroyer",
+      "roles": [
+        "Carry",
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "od",
+        "Harbinger"
+      ]
+    },
+    {
+      "id": 77,
+      "key": "npc_dota_hero_lycan",
+      "primaryAttribute": 0,
+      "name": "Lycan",
+      "roles": [
+        "Carry",
+        "Pusher",
+        "Durable",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Banehallow",
+        "wolf"
+      ]
+    },
+    {
+      "id": 78,
+      "key": "npc_dota_hero_brewmaster",
+      "primaryAttribute": 3,
+      "name": "Brewmaster",
+      "roles": [
+        "Carry",
+        "Initiator",
+        "Durable",
+        "Disabler",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "bm",
+        "Mangix"
+      ]
+    },
+    {
+      "id": 79,
+      "key": "npc_dota_hero_shadow_demon",
+      "primaryAttribute": 2,
+      "name": "Shadow Demon",
+      "roles": [
+        "Support",
+        "Disabler",
+        "Initiator",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "sd"
+      ]
+    },
+    {
+      "id": 80,
+      "key": "npc_dota_hero_lone_druid",
+      "primaryAttribute": 1,
+      "name": "Lone Druid",
+      "roles": [
+        "Carry",
+        "Pusher",
+        "Durable"
+      ],
+      "ranged": true,
+      "aliases": [
+        "ld",
+        "bear",
+        "Sylla"
+      ]
+    },
+    {
+      "id": 81,
+      "key": "npc_dota_hero_chaos_knight",
+      "primaryAttribute": 0,
+      "name": "Chaos Knight",
+      "roles": [
+        "Carry",
+        "Disabler",
+        "Durable",
+        "Pusher",
+        "Initiator"
+      ],
+      "ranged": false,
+      "aliases": [
+        "ck"
+      ]
+    },
+    {
+      "id": 82,
+      "key": "npc_dota_hero_meepo",
+      "primaryAttribute": 3,
+      "name": "Meepo",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Nuker",
+        "Disabler",
+        "Initiator",
+        "Pusher"
+      ],
+      "ranged": false,
+      "aliases": [
+        "geomancer",
+        "meepwn"
+      ]
+    },
+    {
+      "id": 83,
+      "key": "npc_dota_hero_treant",
+      "primaryAttribute": 0,
+      "name": "Treant Protector",
+      "roles": [
+        "Support",
+        "Initiator",
+        "Durable",
+        "Disabler",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": []
+    },
+    {
+      "id": 84,
+      "key": "npc_dota_hero_ogre_magi",
+      "primaryAttribute": 0,
+      "name": "Ogre Magi",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Disabler",
+        "Durable",
+        "Initiator"
+      ],
+      "ranged": false,
+      "aliases": [
+        "om"
+      ]
+    },
+    {
+      "id": 85,
+      "key": "npc_dota_hero_undying",
+      "primaryAttribute": 0,
+      "name": "Undying",
+      "roles": [
+        "Support",
+        "Durable",
+        "Disabler",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Dirge"
+      ]
+    },
+    {
+      "id": 86,
+      "key": "npc_dota_hero_rubick",
+      "primaryAttribute": 2,
+      "name": "Rubick",
+      "roles": [
+        "Support",
+        "Disabler",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "rubick"
+      ]
+    },
+    {
+      "id": 87,
+      "key": "npc_dota_hero_disruptor",
+      "primaryAttribute": 2,
+      "name": "Disruptor",
+      "roles": [
+        "Support",
+        "Disabler",
+        "Nuker",
+        "Initiator"
+      ],
+      "ranged": true,
+      "aliases": [
+        "disruptor"
+      ]
+    },
+    {
+      "id": 88,
+      "key": "npc_dota_hero_nyx_assassin",
+      "primaryAttribute": 3,
+      "name": "Nyx Assassin",
+      "roles": [
+        "Disabler",
+        "Nuker",
+        "Initiator",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "na"
+      ]
+    },
+    {
+      "id": 89,
+      "key": "npc_dota_hero_naga_siren",
+      "primaryAttribute": 1,
+      "name": "Naga Siren",
+      "roles": [
+        "Carry",
+        "Support",
+        "Pusher",
+        "Disabler",
+        "Initiator",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "naga",
+        "Slithice"
+      ]
+    },
+    {
+      "id": 90,
+      "key": "npc_dota_hero_keeper_of_the_light",
+      "primaryAttribute": 2,
+      "name": "Keeper of the Light",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "keeper",
+        "ezalor",
+        "kotl"
+      ]
+    },
+    {
+      "id": 91,
+      "key": "npc_dota_hero_wisp",
+      "primaryAttribute": 3,
+      "name": "Io",
+      "roles": [
+        "Support",
+        "Escape",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "wisp"
+      ]
+    },
+    {
+      "id": 92,
+      "key": "npc_dota_hero_visage",
+      "primaryAttribute": 3,
+      "name": "Visage",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Durable",
+        "Disabler",
+        "Pusher"
+      ],
+      "ranged": true,
+      "aliases": [
+        "visage",
+        "Necrolic"
+      ]
+    },
+    {
+      "id": 93,
+      "key": "npc_dota_hero_slark",
+      "primaryAttribute": 1,
+      "name": "Slark",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Disabler",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "slark"
+      ]
+    },
+    {
+      "id": 94,
+      "key": "npc_dota_hero_medusa",
+      "primaryAttribute": 1,
+      "name": "Medusa",
+      "roles": [
+        "Carry",
+        "Disabler",
+        "Durable"
+      ],
+      "ranged": true,
+      "aliases": [
+        "medusa",
+        "gorgon"
+      ]
+    },
+    {
+      "id": 95,
+      "key": "npc_dota_hero_troll_warlord",
+      "primaryAttribute": 1,
+      "name": "Troll Warlord",
+      "roles": [
+        "Carry",
+        "Pusher",
+        "Disabler",
+        "Durable"
+      ],
+      "ranged": true,
+      "aliases": [
+        "troll",
+        "jahrakal"
+      ]
+    },
+    {
+      "id": 96,
+      "key": "npc_dota_hero_centaur",
+      "primaryAttribute": 0,
+      "name": "Centaur Warrunner",
+      "roles": [
+        "Durable",
+        "Initiator",
+        "Disabler",
+        "Nuker",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "centaur"
+      ]
+    },
+    {
+      "id": 97,
+      "key": "npc_dota_hero_magnataur",
+      "primaryAttribute": 3,
+      "name": "Magnus",
+      "roles": [
+        "Initiator",
+        "Disabler",
+        "Nuker",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "magnataur",
+        "magnus"
+      ]
+    },
+    {
+      "id": 98,
+      "key": "npc_dota_hero_shredder",
+      "primaryAttribute": 0,
+      "name": "Timbersaw",
+      "roles": [
+        "Nuker",
+        "Durable",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Rizzrack",
+        "Shredder",
+        "Timbersaw"
+      ]
+    },
+    {
+      "id": 99,
+      "key": "npc_dota_hero_bristleback",
+      "primaryAttribute": 0,
+      "name": "Bristleback",
+      "roles": [
+        "Carry",
+        "Durable",
+        "Initiator",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Rigwarl",
+        "bb"
+      ]
+    },
+    {
+      "id": 100,
+      "key": "npc_dota_hero_tusk",
+      "primaryAttribute": 0,
+      "name": "Tusk",
+      "roles": [
+        "Initiator",
+        "Disabler",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Tuskarr",
+        "Ymir"
+      ]
+    },
+    {
+      "id": 101,
+      "key": "npc_dota_hero_skywrath_mage",
+      "primaryAttribute": 2,
+      "name": "Skywrath Mage",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "dragonus",
+        "sm",
+        "Dragonus"
+      ]
+    },
+    {
+      "id": 102,
+      "key": "npc_dota_hero_abaddon",
+      "primaryAttribute": 3,
+      "name": "Abaddon",
+      "roles": [
+        "Support",
+        "Carry",
+        "Durable"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Abaddon"
+      ]
+    },
+    {
+      "id": 103,
+      "key": "npc_dota_hero_elder_titan",
+      "primaryAttribute": 0,
+      "name": "Elder Titan",
+      "roles": [
+        "Initiator",
+        "Disabler",
+        "Nuker",
+        "Durable"
+      ],
+      "ranged": false,
+      "aliases": [
+        "TC",
+        "Cairne",
+        "et"
+      ]
+    },
+    {
+      "id": 104,
+      "key": "npc_dota_hero_legion_commander",
+      "primaryAttribute": 0,
+      "name": "Legion Commander",
+      "roles": [
+        "Carry",
+        "Disabler",
+        "Initiator",
+        "Durable",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Tresdin",
+        "Legion",
+        "lc"
+      ]
+    },
+    {
+      "id": 106,
+      "key": "npc_dota_hero_ember_spirit",
+      "primaryAttribute": 1,
+      "name": "Ember Spirit",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Nuker",
+        "Disabler",
+        "Initiator"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Xin",
+        "Ember",
+        "es"
+      ]
+    },
+    {
+      "id": 107,
+      "key": "npc_dota_hero_earth_spirit",
+      "primaryAttribute": 0,
+      "name": "Earth Spirit",
+      "roles": [
+        "Nuker",
+        "Escape",
+        "Disabler",
+        "Initiator",
+        "Durable"
+      ],
+      "ranged": false,
+      "aliases": [
+        "es",
+        "Kaolin",
+        "Earth"
+      ]
+    },
+    {
+      "id": 109,
+      "key": "npc_dota_hero_terrorblade",
+      "primaryAttribute": 1,
+      "name": "Terrorblade",
+      "roles": [
+        "Carry",
+        "Pusher",
+        "Nuker"
+      ],
+      "ranged": false,
+      "aliases": [
+        "tb"
+      ]
+    },
+    {
+      "id": 110,
+      "key": "npc_dota_hero_phoenix",
+      "primaryAttribute": 0,
+      "name": "Phoenix",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Initiator",
+        "Escape",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "ph"
+      ]
+    },
+    {
+      "id": 111,
+      "key": "npc_dota_hero_oracle",
+      "primaryAttribute": 2,
+      "name": "Oracle",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Disabler",
+        "Escape"
+      ],
+      "ranged": true,
+      "aliases": [
+        "ora",
+        "Nerif"
+      ]
+    },
+    {
+      "id": 105,
+      "key": "npc_dota_hero_techies",
+      "primaryAttribute": 3,
+      "name": "Techies",
+      "roles": [
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "Squee",
+        "Spleen",
+        "Spoon"
+      ]
+    },
+    {
+      "id": 112,
+      "key": "npc_dota_hero_winter_wyvern",
+      "primaryAttribute": 2,
+      "name": "Winter Wyvern",
+      "roles": [
+        "Support",
+        "Disabler",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "ww",
+        "Auroth"
+      ]
+    },
+    {
+      "id": 113,
+      "key": "npc_dota_hero_arc_warden",
+      "primaryAttribute": 3,
+      "name": "Arc Warden",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Nuker"
+      ],
+      "ranged": true,
+      "aliases": [
+        "zet",
+        "aw"
+      ]
+    },
+    {
+      "id": 108,
+      "key": "npc_dota_hero_abyssal_underlord",
+      "primaryAttribute": 0,
+      "name": "Underlord",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Disabler",
+        "Durable",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": [
+        "PitLord",
+        "Azgalor",
+        "ul"
+      ]
+    },
+    {
+      "id": 114,
+      "key": "npc_dota_hero_monkey_king",
+      "primaryAttribute": 1,
+      "name": "Monkey King",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Disabler",
+        "Initiator"
+      ],
+      "ranged": false,
+      "aliases": [
+        "mk",
+        "Sun Wukong"
+      ]
+    },
+    {
+      "id": 120,
+      "key": "npc_dota_hero_pangolier",
+      "primaryAttribute": 3,
+      "name": "Pangolier",
+      "roles": [
+        "Carry",
+        "Nuker",
+        "Disabler",
+        "Durable",
+        "Escape",
+        "Initiator"
+      ],
+      "ranged": false,
+      "aliases": [
+        "ar"
+      ]
+    },
+    {
+      "id": 119,
+      "key": "npc_dota_hero_dark_willow",
+      "primaryAttribute": 2,
+      "name": "Dark Willow",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Disabler",
+        "Escape"
+      ],
+      "ranged": true,
+      "aliases": [
+        "dw",
+        "Mireska"
+      ]
+    },
+    {
+      "id": 121,
+      "key": "npc_dota_hero_grimstroke",
+      "primaryAttribute": 2,
+      "name": "Grimstroke",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Disabler",
+        "Escape"
+      ],
+      "ranged": true,
+      "aliases": [
+        "gs"
+      ]
+    },
+    {
+      "id": 129,
+      "key": "npc_dota_hero_mars",
+      "primaryAttribute": 0,
+      "name": "Mars",
+      "roles": [
+        "Carry",
+        "Initiator",
+        "Disabler",
+        "Durable"
+      ],
+      "ranged": false,
+      "aliases": [
+        "mars"
+      ]
+    },
+    {
+      "id": 126,
+      "key": "npc_dota_hero_void_spirit",
+      "primaryAttribute": 3,
+      "name": "Void Spirit",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Void",
+        "VS",
+        "Inai"
+      ]
+    },
+    {
+      "id": 128,
+      "key": "npc_dota_hero_snapfire",
+      "primaryAttribute": 3,
+      "name": "Snapfire",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Disabler",
+        "Escape"
+      ],
+      "ranged": true,
+      "aliases": [
+        "snap",
+        "mortimer"
+      ]
+    },
+    {
+      "id": 123,
+      "key": "npc_dota_hero_hoodwink",
+      "primaryAttribute": 1,
+      "name": "Hoodwink",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Escape",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "squirrel",
+        "hw"
+      ]
+    },
+    {
+      "id": 135,
+      "key": "npc_dota_hero_dawnbreaker",
+      "primaryAttribute": 0,
+      "name": "Dawnbreaker",
+      "roles": [
+        "Carry",
+        "Durable"
+      ],
+      "ranged": false,
+      "aliases": [
+        "Dawnbreaker",
+        "Valora"
+      ]
+    },
+    {
+      "id": 136,
+      "key": "npc_dota_hero_marci",
+      "primaryAttribute": 3,
+      "name": "Marci",
+      "roles": [
+        "Support",
+        "Carry",
+        "Initiator",
+        "Disabler",
+        "Escape"
+      ],
+      "ranged": false,
+      "aliases": []
+    },
+    {
+      "id": 137,
+      "key": "npc_dota_hero_primal_beast",
+      "primaryAttribute": 0,
+      "name": "Primal Beast",
+      "roles": [
+        "Initiator",
+        "Durable",
+        "Disabler"
+      ],
+      "ranged": false,
+      "aliases": [
+        "pb"
+      ]
+    },
+    {
+      "id": 138,
+      "key": "npc_dota_hero_muerta",
+      "primaryAttribute": 2,
+      "name": "Muerta",
+      "roles": [
+        "Carry",
+        "Nuker",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": []
+    },
+    {
+      "id": 131,
+      "key": "npc_dota_hero_ringmaster",
+      "primaryAttribute": 2,
+      "name": "Ringmaster",
+      "roles": [
+        "Support",
+        "Nuker",
+        "Escape",
+        "Disabler"
+      ],
+      "ranged": true,
+      "aliases": [
+        "rm",
+        "marionetto",
+        "cogliostro"
+      ]
+    },
+    {
+      "id": 145,
+      "key": "npc_dota_hero_kez",
+      "primaryAttribute": 1,
+      "name": "Kez",
+      "roles": [
+        "Carry",
+        "Escape",
+        "Disabler"
+      ],
+      "ranged": false,
+      "aliases": [
+        "bird samurai",
+        "kestrel"
+      ]
+    },
+    {
+      "id": 150,
+      "key": "npc_dota_hero_bex",
+      "primaryAttribute": 2,
+      "name": "Bex & Bogg",
+      "roles": ["Support", "Disabler", "Nuker", "Escape", "Initiator"],
+      "ranged": true,
+      "aliases": ["bex", "bogg", "бекс", "бекс и богг", "векс и богг"]
+    },
+    {
+      "id": 155,
+      "key": "npc_dota_hero_largo",
+      "primaryAttribute": 0,
+      "name": "Largo",
+      "roles": [
+        "Durable",
+        "Disabler",
+        "Support"
+      ],
+      "ranged": false,
+      "aliases": [
+        "bard_frog"
+      ]
+    }
+  ],
+  "items": {
+    "blink": {
+      "name": "Blink Dagger",
+      "cost": 2250,
+      "components": [],
+      "id": 1
+    },
+    "overwhelming_blink": {
+      "name": "Overwhelming Blink",
+      "cost": 6800,
+      "components": [
+        "blink",
+        "reaver"
+      ],
+      "id": 600
+    },
+    "swift_blink": {
+      "name": "Swift Blink",
+      "cost": 6800,
+      "components": [
+        "blink",
+        "eagle"
+      ],
+      "id": 603
+    },
+    "arcane_blink": {
+      "name": "Arcane Blink",
+      "cost": 6800,
+      "components": [
+        "blink",
+        "mystic_staff"
+      ],
+      "id": 604
+    },
+    "recipe_arcane_blink": {
+      "name": "Arcane Blink Recipe",
+      "cost": 1750,
+      "components": [],
+      "id": 606
+    },
+    "recipe_swift_blink": {
+      "name": "Swift Blink Recipe",
+      "cost": 1750,
+      "components": [],
+      "id": 607
+    },
+    "recipe_overwhelming_blink": {
+      "name": "Overwhelming Blink Recipe",
+      "cost": 1750,
+      "components": [],
+      "id": 608
+    },
+    "quelling_blade": {
+      "name": "Quelling Blade",
+      "cost": 100,
+      "components": [],
+      "id": 11
+    },
+    "faerie_fire": {
+      "name": "Faerie Fire",
+      "cost": 65,
+      "components": [],
+      "id": 237
+    },
+    "infused_raindrop": {
+      "name": "Infused Raindrops",
+      "cost": 225,
+      "components": [],
+      "id": 265
+    },
+    "wind_lace": {
+      "name": "Wind Lace",
+      "cost": 225,
+      "components": [],
+      "id": 244
+    },
+    "ring_of_protection": {
+      "name": "Ring of Protection",
+      "cost": 175,
+      "components": [],
+      "id": 12
+    },
+    "moon_shard": {
+      "name": "Moon Shard",
+      "cost": 4000,
+      "components": [
+        "hyperstone",
+        "hyperstone"
+      ],
+      "id": 247
+    },
+    "gauntlets": {
+      "name": "Gauntlets of Strength",
+      "cost": 140,
+      "components": [],
+      "id": 13
+    },
+    "slippers": {
+      "name": "Slippers of Agility",
+      "cost": 140,
+      "components": [],
+      "id": 14
+    },
+    "mantle": {
+      "name": "Mantle of Intelligence",
+      "cost": 140,
+      "components": [],
+      "id": 15
+    },
+    "branches": {
+      "name": "Iron Branch",
+      "cost": 55,
+      "components": [],
+      "id": 16
+    },
+    "circlet": {
+      "name": "Circlet",
+      "cost": 155,
+      "components": [],
+      "id": 20
+    },
+    "crown": {
+      "name": "Crown",
+      "cost": 450,
+      "components": [],
+      "id": 261
+    },
+    "ring_of_regen": {
+      "name": "Ring of Regen",
+      "cost": 175,
+      "components": [],
+      "id": 27
+    },
+    "sobi_mask": {
+      "name": "Sage's Mask",
+      "cost": 175,
+      "components": [],
+      "id": 28
+    },
+    "boots": {
+      "name": "Boots of Speed",
+      "cost": 500,
+      "components": [],
+      "id": 29
+    },
+    "magic_stick": {
+      "name": "Magic Stick",
+      "cost": 200,
+      "components": [],
+      "id": 34
+    },
+    "recipe_magic_wand": {
+      "name": "Magic Wand Recipe",
+      "cost": 150,
+      "components": [],
+      "id": 35
+    },
+    "magic_wand": {
+      "name": "Magic Wand",
+      "cost": 460,
+      "components": [
+        "magic_stick",
+        "branches",
+        "branches"
+      ],
+      "id": 36
+    },
+    "ghost": {
+      "name": "Ghost Scepter",
+      "cost": 1500,
+      "components": [],
+      "id": 37
+    },
+    "clarity": {
+      "name": "Clarity",
+      "cost": 60,
+      "components": [],
+      "id": 38
+    },
+    "enchanted_mango": {
+      "name": "Enchanted Mango",
+      "cost": 65,
+      "components": [],
+      "id": 216
+    },
+    "blood_grenade": {
+      "name": "Blood Grenade",
+      "cost": 50,
+      "components": [],
+      "id": 1123
+    },
+    "flask": {
+      "name": "Healing Salve",
+      "cost": 100,
+      "components": [],
+      "id": 39
+    },
+    "bottle": {
+      "name": "Bottle",
+      "cost": 675,
+      "components": [],
+      "id": 41
+    },
+    "ward_observer": {
+      "name": "Observer Ward",
+      "cost": 0,
+      "components": [],
+      "id": 42
+    },
+    "ward_sentry": {
+      "name": "Sentry Ward",
+      "cost": 50,
+      "components": [],
+      "id": 43
+    },
+    "tango": {
+      "name": "Tango",
+      "cost": 90,
+      "components": [],
+      "id": 44
+    },
+    "recipe_travel_boots": {
+      "name": "Boots of Travel Recipe",
+      "cost": 2000,
+      "components": [],
+      "id": 47
+    },
+    "travel_boots": {
+      "name": "Boots of Travel",
+      "cost": 2500,
+      "components": [
+        "boots"
+      ],
+      "id": 48
+    },
+    "travel_boots_2": {
+      "name": "Boots of Travel 2",
+      "cost": 4500,
+      "components": [
+        "travel_boots",
+        "recipe_travel_boots"
+      ],
+      "id": 220
+    },
+    "phase_boots": {
+      "name": "Phase Boots",
+      "cost": 1450,
+      "components": [
+        "boots",
+        "chainmail",
+        "blades_of_attack"
+      ],
+      "id": 50
+    },
+    "ring_of_health": {
+      "name": "Ring of Health",
+      "cost": 700,
+      "components": [],
+      "id": 56
+    },
+    "fluffy_hat": {
+      "name": "Fluffy Hat",
+      "cost": 250,
+      "components": [],
+      "id": 593
+    },
+    "power_treads": {
+      "name": "Power Treads",
+      "cost": 1400,
+      "components": [
+        "boots",
+        "gloves",
+        "belt_of_strength"
+      ],
+      "id": 63,
+      "recipes": [
+        [
+          "boots",
+          "gloves",
+          "belt_of_strength"
+        ],
+        [
+          "boots",
+          "gloves",
+          "robe"
+        ],
+        [
+          "boots",
+          "gloves",
+          "boots_of_elves"
+        ]
+      ]
+    },
+    "recipe_phylactery": {
+      "name": "Phylactery Recipe",
+      "cost": 200,
+      "components": [],
+      "id": 1106
+    },
+    "phylactery": {
+      "name": "Phylactery",
+      "cost": 2600,
+      "components": [
+        "pers",
+        "diadem"
+      ],
+      "id": 1107
+    },
+    "angels_demise": {
+      "name": "Khanda",
+      "cost": 5600,
+      "components": [
+        "phylactery",
+        "soul_booster"
+      ],
+      "id": 1808
+    },
+    "recipe_caduceus": {
+      "name": "Caduceus Recipe",
+      "cost": 600,
+      "components": [],
+      "id": 1954
+    },
+    "caduceus": {
+      "name": "Caduceus",
+      "cost": 5400,
+      "components": [
+        "force_staff",
+        "phylactery"
+      ],
+      "id": 1955
+    },
+    "recipe_hand_of_midas": {
+      "name": "Hand of Midas Recipe",
+      "cost": 1750,
+      "components": [],
+      "id": 64
+    },
+    "hand_of_midas": {
+      "name": "Hand of Midas",
+      "cost": 2200,
+      "components": [
+        "gloves"
+      ],
+      "id": 65
+    },
+    "recipe_witch_blade": {
+      "name": "Witch Blade Recipe",
+      "cost": 650,
+      "components": [],
+      "id": 533
+    },
+    "witch_blade": {
+      "name": "Witch Blade",
+      "cost": 2775,
+      "components": [
+        "oblivion_staff",
+        "chainmail"
+      ],
+      "id": 534
+    },
+    "recipe_bracer": {
+      "name": "Bracer Recipe",
+      "cost": 210,
+      "components": [],
+      "id": 72
+    },
+    "bracer": {
+      "name": "Bracer",
+      "cost": 505,
+      "components": [
+        "circlet",
+        "gauntlets"
+      ],
+      "id": 73
+    },
+    "recipe_wraith_band": {
+      "name": "Wraith Band Recipe",
+      "cost": 210,
+      "components": [],
+      "id": 74
+    },
+    "wraith_band": {
+      "name": "Wraith Band",
+      "cost": 505,
+      "components": [
+        "circlet",
+        "slippers"
+      ],
+      "id": 75
+    },
+    "recipe_null_talisman": {
+      "name": "Null Talisman Recipe",
+      "cost": 210,
+      "components": [],
+      "id": 76
+    },
+    "null_talisman": {
+      "name": "Null Talisman",
+      "cost": 505,
+      "components": [
+        "circlet",
+        "mantle"
+      ],
+      "id": 77
+    },
+    "recipe_mekansm": {
+      "name": "Mekansm Recipe",
+      "cost": 850,
+      "components": [],
+      "id": 78
+    },
+    "mekansm": {
+      "name": "Mekansm",
+      "cost": 1775,
+      "components": [
+        "headdress",
+        "chainmail"
+      ],
+      "id": 79
+    },
+    "vladmir": {
+      "name": "Vladmir's Offering",
+      "cost": 2200,
+      "components": [
+        "buckler",
+        "ring_of_basilius",
+        "lifesteal",
+        "blades_of_attack"
+      ],
+      "id": 81
+    },
+    "ristuls_devotion": {
+      "name": "Ristul's Devotion",
+      "cost": 3800,
+      "components": [
+        "vladmir",
+        "splintmail",
+        "voodoo_mask"
+      ],
+      "id": 1944
+    },
+    "wraith_pact": {
+      "name": "Wraith Pact",
+      "cost": 3800,
+      "components": [
+        "vladmir",
+        "point_booster"
+      ],
+      "id": 908
+    },
+    "recipe_buckler": {
+      "name": "Buckler Recipe",
+      "cost": 250,
+      "components": [],
+      "id": 85
+    },
+    "recipe_ring_of_basilius": {
+      "name": "Ring of Basilius Recipe",
+      "cost": 250,
+      "components": [],
+      "id": 87
+    },
+    "ring_of_basilius": {
+      "name": "Ring of Basilius",
+      "cost": 425,
+      "components": [
+        "sobi_mask"
+      ],
+      "id": 88
+    },
+    "recipe_holy_locket": {
+      "name": "Holy Locket Recipe",
+      "cost": 1340,
+      "components": [],
+      "id": 268
+    },
+    "holy_locket": {
+      "name": "Holy Locket",
+      "cost": 2250,
+      "components": [
+        "magic_wand",
+        "crown"
+      ],
+      "id": 269
+    },
+    "recipe_pipe": {
+      "name": "Pipe of Insight Recipe",
+      "cost": 675,
+      "components": [],
+      "id": 89
+    },
+    "pipe": {
+      "name": "Pipe of Insight",
+      "cost": 3725,
+      "components": [
+        "ring_of_tarrasque",
+        "cloak",
+        "shawl"
+      ],
+      "id": 90
+    },
+    "recipe_urn_of_shadows": {
+      "name": "Urn of Shadows Recipe",
+      "cost": 370,
+      "components": [],
+      "id": 91
+    },
+    "urn_of_shadows": {
+      "name": "Urn of Shadows",
+      "cost": 875,
+      "components": [
+        "sobi_mask",
+        "ring_of_protection",
+        "circlet"
+      ],
+      "id": 92
+    },
+    "recipe_headdress": {
+      "name": "Headdress Recipe",
+      "cost": 250,
+      "components": [],
+      "id": 93
+    },
+    "headdress": {
+      "name": "Headdress",
+      "cost": 425,
+      "components": [
+        "ring_of_regen"
+      ],
+      "id": 94
+    },
+    "recipe_sheepstick": {
+      "name": "Scythe of Vyse Recipe",
+      "cost": 700,
+      "components": [],
+      "id": 95
+    },
+    "sheepstick": {
+      "name": "Scythe of Vyse",
+      "cost": 5200,
+      "components": [
+        "mystic_staff",
+        "tiara_of_selemene"
+      ],
+      "id": 96
+    },
+    "recipe_orchid": {
+      "name": "Orchid Malevolence Recipe",
+      "cost": 300,
+      "components": [],
+      "id": 97
+    },
+    "orchid": {
+      "name": "Orchid Malevolence",
+      "cost": 3275,
+      "components": [
+        "oblivion_staff",
+        "claymore"
+      ],
+      "id": 98
+    },
+    "recipe_bloodthorn": {
+      "name": "Bloodthorn Recipe",
+      "cost": 1350,
+      "components": [],
+      "id": 245
+    },
+    "bloodthorn": {
+      "name": "Bloodthorn",
+      "cost": 6250,
+      "components": [
+        "orchid",
+        "oblivion_staff"
+      ],
+      "id": 250
+    },
+    "echo_sabre": {
+      "name": "Echo Sabre",
+      "cost": 2700,
+      "components": [
+        "ogre_axe",
+        "broadsword",
+        "void_stone"
+      ],
+      "id": 252
+    },
+    "recipe_cyclone": {
+      "name": "Eul's Scepter Recipe",
+      "cost": 675,
+      "components": [],
+      "id": 99
+    },
+    "cyclone": {
+      "name": "Eul's Scepter of Divinity",
+      "cost": 2600,
+      "components": [
+        "staff_of_wizardry",
+        "void_stone",
+        "wind_lace"
+      ],
+      "id": 100
+    },
+    "recipe_wind_waker": {
+      "name": "Wind Waker Recipe",
+      "cost": 1400,
+      "components": [],
+      "id": 612
+    },
+    "wind_waker": {
+      "name": "Wind Waker",
+      "cost": 6800,
+      "components": [
+        "cyclone",
+        "mystic_staff"
+      ],
+      "id": 610
+    },
+    "recipe_aether_lens": {
+      "name": "Aether Lens Recipe",
+      "cost": 600,
+      "components": [],
+      "id": 233
+    },
+    "aether_lens": {
+      "name": "Aether Lens",
+      "cost": 2100,
+      "components": [
+        "energy_booster",
+        "void_stone"
+      ],
+      "id": 232
+    },
+    "recipe_force_staff": {
+      "name": "Force Staff Recipe",
+      "cost": 950,
+      "components": [],
+      "id": 101
+    },
+    "force_staff": {
+      "name": "Force Staff",
+      "cost": 2200,
+      "components": [
+        "staff_of_wizardry",
+        "fluffy_hat"
+      ],
+      "id": 102
+    },
+    "recipe_hurricane_pike": {
+      "name": "Hurricane Pike Recipe",
+      "cost": 350,
+      "components": [],
+      "id": 262
+    },
+    "hurricane_pike": {
+      "name": "Hurricane Pike",
+      "cost": 4550,
+      "components": [
+        "force_staff",
+        "dragon_lance"
+      ],
+      "id": 263
+    },
+    "recipe_dagon": {
+      "name": "Dagon Recipe",
+      "cost": 1100,
+      "components": [],
+      "id": 103
+    },
+    "dagon_5": {
+      "name": "Dagon",
+      "cost": 7400,
+      "components": [
+        "dagon_4",
+        "recipe_dagon"
+      ],
+      "id": 204
+    },
+    "recipe_necronomicon": {
+      "name": "Necronomicon Recipe",
+      "cost": 1250,
+      "components": [],
+      "id": 105
+    },
+    "ultimate_scepter": {
+      "name": "Aghanim's Scepter",
+      "cost": 4200,
+      "components": [
+        "point_booster",
+        "staff_of_wizardry",
+        "ogre_axe",
+        "blade_of_alacrity"
+      ],
+      "id": 108
+    },
+    "recipe_ultimate_scepter_2": {
+      "name": "Aghanim's Blessing Recipe",
+      "cost": 1600,
+      "components": [],
+      "id": 270
+    },
+    "ultimate_scepter_2": {
+      "name": "Aghanim's Blessing",
+      "cost": 5800,
+      "components": [
+        "ultimate_scepter"
+      ],
+      "id": 271
+    },
+    "aghanims_shard": {
+      "name": "Aghanim's Shard",
+      "cost": 1400,
+      "components": [],
+      "id": 609
+    },
+    "recipe_refresher": {
+      "name": "Refresher Orb Recipe",
+      "cost": 1600,
+      "components": [],
+      "id": 109
+    },
+    "refresher": {
+      "name": "Refresher Orb",
+      "cost": 5000,
+      "components": [
+        "ring_of_tarrasque",
+        "tiara_of_selemene"
+      ],
+      "id": 110
+    },
+    "recipe_assault": {
+      "name": "Assault Cuirass Recipe",
+      "cost": 1300,
+      "components": [],
+      "id": 111
+    },
+    "assault": {
+      "name": "Assault Cuirass",
+      "cost": 5125,
+      "components": [
+        "buckler",
+        "hyperstone",
+        "platemail"
+      ],
+      "id": 112
+    },
+    "recipe_heart": {
+      "name": "Heart of Tarrasque Recipe",
+      "cost": 800,
+      "components": [],
+      "id": 113
+    },
+    "heart": {
+      "name": "Heart of Tarrasque",
+      "cost": 5300,
+      "components": [
+        "reaver",
+        "ring_of_tarrasque"
+      ],
+      "id": 114
+    },
+    "recipe_black_king_bar": {
+      "name": "Black King Bar Recipe",
+      "cost": 1450,
+      "components": [],
+      "id": 115
+    },
+    "black_king_bar": {
+      "name": "Black King Bar",
+      "cost": 4050,
+      "components": [
+        "mithril_hammer",
+        "ogre_axe"
+      ],
+      "id": 116
+    },
+    "recipe_shivas_guard": {
+      "name": "Shiva's Guard Recipe",
+      "cost": 1250,
+      "components": [],
+      "id": 118
+    },
+    "shivas_guard": {
+      "name": "Shiva's Guard",
+      "cost": 4500,
+      "components": [
+        "platemail",
+        "splintmail",
+        "chasm_stone"
+      ],
+      "id": 119
+    },
+    "bloodstone": {
+      "name": "Bloodstone",
+      "cost": 4700,
+      "components": [
+        "veil_of_discord",
+        "soul_booster"
+      ],
+      "id": 121
+    },
+    "recipe_sphere": {
+      "name": "Linken's Sphere Recipe",
+      "cost": 600,
+      "components": [],
+      "id": 122
+    },
+    "sphere": {
+      "name": "Linken's Sphere",
+      "cost": 4800,
+      "components": [
+        "pers",
+        "ultimate_orb",
+        "recipe_sphere"
+      ],
+      "id": 123
+    },
+    "recipe_lotus_orb": {
+      "name": "Lotus Orb Recipe",
+      "cost": 250,
+      "components": [],
+      "id": 221
+    },
+    "lotus_orb": {
+      "name": "Lotus Orb",
+      "cost": 3850,
+      "components": [
+        "pers",
+        "platemail",
+        "energy_booster"
+      ],
+      "id": 226
+    },
+    "recipe_meteor_hammer": {
+      "name": "Meteor Hammer Recipe",
+      "cost": 300,
+      "components": [],
+      "id": 222
+    },
+    "meteor_hammer": {
+      "name": "Meteor Hammer",
+      "cost": 2750,
+      "components": [
+        "kaya",
+        "crown"
+      ],
+      "id": 223
+    },
+    "recipe_starforge": {
+      "name": "Starforge Recipe",
+      "cost": 450,
+      "components": [],
+      "id": 1945
+    },
+    "starforge": {
+      "name": "Starforge",
+      "cost": 6000,
+      "components": [
+        "meteor_hammer",
+        "ultimate_orb"
+      ],
+      "id": 1946
+    },
+    "nullifier": {
+      "name": "Nullifier",
+      "cost": 4350,
+      "components": [
+        "relic",
+        "splintmail"
+      ],
+      "id": 225
+    },
+    "recipe_aeon_disk": {
+      "name": "Aeon Disk Recipe",
+      "cost": 1200,
+      "components": [],
+      "id": 255
+    },
+    "aeon_disk": {
+      "name": "Aeon Disk",
+      "cost": 3000,
+      "components": [
+        "vitality_booster",
+        "energy_booster"
+      ],
+      "id": 256
+    },
+    "recipe_kaya": {
+      "name": "Kaya Recipe",
+      "cost": 550,
+      "components": [],
+      "id": 258
+    },
+    "kaya": {
+      "name": "Kaya",
+      "cost": 2000,
+      "components": [
+        "staff_of_wizardry",
+        "robe"
+      ],
+      "id": 259
+    },
+    "recipe_spirit_vessel": {
+      "name": "Spirit Vessel Recipe",
+      "cost": 850,
+      "components": [],
+      "id": 266
+    },
+    "spirit_vessel": {
+      "name": "Spirit Vessel",
+      "cost": 2725,
+      "components": [
+        "urn_of_shadows",
+        "diadem"
+      ],
+      "id": 267
+    },
+    "recipe_essence_distiller": {
+      "name": "Essence Distiller Recipe",
+      "cost": 150,
+      "components": [],
+      "id": 1851
+    },
+    "essence_distiller": {
+      "name": "Essence Distiller",
+      "cost": 1775,
+      "components": [
+        "urn_of_shadows",
+        "chainmail",
+        "wizard_hat"
+      ],
+      "id": 1852
+    },
+    "vanguard": {
+      "name": "Vanguard",
+      "cost": 1700,
+      "components": [
+        "vitality_booster",
+        "ring_of_health"
+      ],
+      "id": 125
+    },
+    "recipe_crimson_guard": {
+      "name": "Crimson Guard Recipe",
+      "cost": 625,
+      "components": [],
+      "id": 243
+    },
+    "crimson_guard": {
+      "name": "Crimson Guard",
+      "cost": 3725,
+      "components": [
+        "vanguard",
+        "buckler",
+        "helm_of_iron_will"
+      ],
+      "id": 242
+    },
+    "recipe_blade_mail": {
+      "name": "Blade Mail Recipe",
+      "cost": 400,
+      "components": [],
+      "id": 126
+    },
+    "blade_mail": {
+      "name": "Blade Mail",
+      "cost": 2350,
+      "components": [
+        "broadsword",
+        "splintmail"
+      ],
+      "id": 127
+    },
+    "recipe_eternal_shroud": {
+      "name": "Eternal Shroud Recipe",
+      "cost": 900,
+      "components": [],
+      "id": 691
+    },
+    "eternal_shroud": {
+      "name": "Eternal Shroud",
+      "cost": 3900,
+      "components": [
+        "cloak",
+        "ogre_axe",
+        "vitality_booster"
+      ],
+      "id": 692
+    },
+    "recipe_consecrated_wraps": {
+      "name": "Consecrated Wraps Recipe",
+      "cost": 700,
+      "components": [],
+      "id": 1853
+    },
+    "consecrated_wraps": {
+      "name": "Consecrated Wraps",
+      "cost": 2600,
+      "components": [
+        "vitality_booster",
+        "shawl",
+        "crown"
+      ],
+      "id": 1854
+    },
+    "recipe_crellas_crozier": {
+      "name": "Crella's Crozier Recipe",
+      "cost": 300,
+      "components": [],
+      "id": 1855
+    },
+    "crellas_crozier": {
+      "name": "Crella's Crozier",
+      "cost": 4800,
+      "components": [
+        "ghost",
+        "soul_booster"
+      ],
+      "id": 1856
+    },
+    "recipe_monkey_king_bar": {
+      "name": "Monkey King Bar Recipe",
+      "cost": 900,
+      "components": [],
+      "id": 134
+    },
+    "monkey_king_bar": {
+      "name": "Monkey King Bar",
+      "cost": 5000,
+      "components": [
+        "demon_edge",
+        "blitz_knuckles",
+        "quarterstaff"
+      ],
+      "id": 135
+    },
+    "radiance": {
+      "name": "Radiance",
+      "cost": 4700,
+      "components": [
+        "relic",
+        "talisman_of_evasion"
+      ],
+      "id": 137
+    },
+    "butterfly": {
+      "name": "Butterfly",
+      "cost": 5000,
+      "components": [
+        "eagle",
+        "talisman_of_evasion",
+        "quarterstaff"
+      ],
+      "id": 139
+    },
+    "recipe_greater_crit": {
+      "name": "Daedalus Recipe",
+      "cost": 1000,
+      "components": [],
+      "id": 140
+    },
+    "greater_crit": {
+      "name": "Daedalus",
+      "cost": 5200,
+      "components": [
+        "lesser_crit",
+        "demon_edge"
+      ],
+      "id": 141
+    },
+    "recipe_basher": {
+      "name": "Skull Basher Recipe",
+      "cost": 825,
+      "components": [],
+      "id": 142
+    },
+    "basher": {
+      "name": "Skull Basher",
+      "cost": 2875,
+      "components": [
+        "mithril_hammer",
+        "belt_of_strength"
+      ],
+      "id": 143
+    },
+    "recipe_bfury": {
+      "name": "Battle Fury Recipe",
+      "cost": 400,
+      "components": [],
+      "id": 144
+    },
+    "bfury": {
+      "name": "Battle Fury",
+      "cost": 3900,
+      "components": [
+        "pers",
+        "broadsword",
+        "broadsword",
+        "quelling_blade"
+      ],
+      "id": 145
+    },
+    "recipe_manta": {
+      "name": "Manta Style Recipe",
+      "cost": 1550,
+      "components": [],
+      "id": 146
+    },
+    "manta": {
+      "name": "Manta Style",
+      "cost": 4550,
+      "components": [
+        "yasha",
+        "diadem"
+      ],
+      "id": 147
+    },
+    "recipe_lesser_crit": {
+      "name": "Crystalys Recipe",
+      "cost": 200,
+      "components": [],
+      "id": 148
+    },
+    "recipe_dragon_lance": {
+      "name": "Dragon Lance Recipe",
+      "cost": 550,
+      "components": [],
+      "id": 234
+    },
+    "dragon_lance": {
+      "name": "Dragon Lance",
+      "cost": 2000,
+      "components": [
+        "blade_of_alacrity",
+        "belt_of_strength"
+      ],
+      "id": 236
+    },
+    "recipe_armlet": {
+      "name": "Armlet of Mordiggian Recipe",
+      "cost": 625,
+      "components": [],
+      "id": 150
+    },
+    "armlet": {
+      "name": "Armlet of Mordiggian",
+      "cost": 2500,
+      "components": [
+        "helm_of_iron_will",
+        "gloves",
+        "blades_of_attack"
+      ],
+      "id": 151
+    },
+    "invis_sword": {
+      "name": "Shadow Blade",
+      "cost": 3250,
+      "components": [
+        "claymore",
+        "blitz_knuckles",
+        "shadow_amulet"
+      ],
+      "id": 152
+    },
+    "recipe_silver_edge": {
+      "name": "Silver Edge Recipe",
+      "cost": 250,
+      "components": [],
+      "id": 248
+    },
+    "silver_edge": {
+      "name": "Silver Edge",
+      "cost": 5700,
+      "components": [
+        "invis_sword",
+        "demon_edge"
+      ],
+      "id": 249
+    },
+    "sange_and_yasha": {
+      "name": "Sange and Yasha",
+      "cost": 4000,
+      "components": [
+        "sange",
+        "yasha"
+      ],
+      "id": 154
+    },
+    "kaya_and_sange": {
+      "name": "Kaya and Sange",
+      "cost": 4000,
+      "components": [
+        "kaya",
+        "sange"
+      ],
+      "id": 273
+    },
+    "yasha_and_kaya": {
+      "name": "Yasha and Kaya",
+      "cost": 4000,
+      "components": [
+        "yasha",
+        "kaya"
+      ],
+      "id": 277
+    },
+    "satanic": {
+      "name": "Satanic",
+      "cost": 5050,
+      "components": [
+        "reaver",
+        "claymore",
+        "lifesteal"
+      ],
+      "id": 156
+    },
+    "recipe_mjollnir": {
+      "name": "Mjollnir Recipe",
+      "cost": 550,
+      "components": [],
+      "id": 157
+    },
+    "mjollnir": {
+      "name": "Mjollnir",
+      "cost": 5500,
+      "components": [
+        "maelstrom",
+        "hyperstone"
+      ],
+      "id": 158
+    },
+    "skadi": {
+      "name": "Eye of Skadi",
+      "cost": 5900,
+      "components": [
+        "ultimate_orb",
+        "ultimate_orb",
+        "orb_of_frost"
+      ],
+      "id": 160
+    },
+    "recipe_sange": {
+      "name": "Sange Recipe",
+      "cost": 550,
+      "components": [],
+      "id": 161
+    },
+    "sange": {
+      "name": "Sange",
+      "cost": 2000,
+      "components": [
+        "ogre_axe",
+        "belt_of_strength"
+      ],
+      "id": 162
+    },
+    "recipe_helm_of_the_dominator": {
+      "name": "Helm of the Dominator Recipe",
+      "cost": 1125,
+      "components": [],
+      "id": 163
+    },
+    "helm_of_the_dominator": {
+      "name": "Helm of the Dominator",
+      "cost": 2550,
+      "components": [
+        "helm_of_iron_will",
+        "crown"
+      ],
+      "id": 164
+    },
+    "recipe_helm_of_the_overlord": {
+      "name": "Helm of the Overlord Recipe",
+      "cost": 300,
+      "components": [],
+      "id": 633
+    },
+    "helm_of_the_overlord": {
+      "name": "Helm of the Overlord",
+      "cost": 5650,
+      "components": [
+        "helm_of_the_dominator",
+        "ultimate_orb"
+      ],
+      "id": 635
+    },
+    "recipe_maelstrom": {
+      "name": "Maelstrom Recipe",
+      "cost": 900,
+      "components": [],
+      "id": 165
+    },
+    "maelstrom": {
+      "name": "Maelstrom",
+      "cost": 2950,
+      "components": [
+        "mithril_hammer",
+        "gloves"
+      ],
+      "id": 166
+    },
+    "recipe_gungir": {
+      "name": "Gleipnir Recipe",
+      "cost": 300,
+      "components": [],
+      "id": 1565
+    },
+    "gungir": {
+      "name": "Gleipnir",
+      "cost": 4650,
+      "components": [
+        "rod_of_atos",
+        "point_booster",
+        "chasm_stone"
+      ],
+      "id": 1466
+    },
+    "desolator": {
+      "name": "Desolator",
+      "cost": 3500,
+      "components": [
+        "mithril_hammer",
+        "mithril_hammer",
+        "blight_stone"
+      ],
+      "id": 168
+    },
+    "recipe_yasha": {
+      "name": "Yasha Recipe",
+      "cost": 550,
+      "components": [],
+      "id": 169
+    },
+    "yasha": {
+      "name": "Yasha",
+      "cost": 2000,
+      "components": [
+        "blade_of_alacrity",
+        "boots_of_elves"
+      ],
+      "id": 170
+    },
+    "mask_of_madness": {
+      "name": "Mask of Madness",
+      "cost": 1800,
+      "components": [
+        "lifesteal",
+        "quarterstaff"
+      ],
+      "id": 172
+    },
+    "recipe_diffusal_blade": {
+      "name": "Diffusal Blade Recipe",
+      "cost": 1050,
+      "components": [],
+      "id": 173
+    },
+    "diffusal_blade": {
+      "name": "Diffusal Blade",
+      "cost": 2500,
+      "components": [
+        "blade_of_alacrity",
+        "robe"
+      ],
+      "id": 174
+    },
+    "recipe_disperser": {
+      "name": "Disperser Recipe",
+      "cost": 800,
+      "components": [],
+      "id": 1096
+    },
+    "disperser": {
+      "name": "Disperser",
+      "cost": 6100,
+      "components": [
+        "diffusal_blade",
+        "eagle"
+      ],
+      "id": 1097
+    },
+    "recipe_ethereal_blade": {
+      "name": "Ethereal Blade Recipe",
+      "cost": 900,
+      "components": [],
+      "id": 175
+    },
+    "ethereal_blade": {
+      "name": "Ethereal Blade",
+      "cost": 5200,
+      "components": [
+        "ultimate_orb",
+        "ghost"
+      ],
+      "id": 176
+    },
+    "recipe_soul_ring": {
+      "name": "Soul Ring Recipe",
+      "cost": 350,
+      "components": [],
+      "id": 177
+    },
+    "soul_ring": {
+      "name": "Soul Ring",
+      "cost": 805,
+      "components": [
+        "ring_of_protection",
+        "gauntlets",
+        "gauntlets"
+      ],
+      "id": 178
+    },
+    "recipe_arcane_boots": {
+      "name": "Arcane Boots Recipe",
+      "cost": 325,
+      "components": [],
+      "id": 179
+    },
+    "arcane_boots": {
+      "name": "Arcane Boots",
+      "cost": 1500,
+      "components": [
+        "boots",
+        "ring_of_basilius",
+        "wizard_hat"
+      ],
+      "id": 180
+    },
+    "recipe_octarine_core": {
+      "name": "Octarine Core Recipe",
+      "cost": 400,
+      "components": [],
+      "id": 228
+    },
+    "octarine_core": {
+      "name": "Octarine Core",
+      "cost": 5100,
+      "components": [
+        "soul_booster",
+        "tiara_of_selemene"
+      ],
+      "id": 235
+    },
+    "orb_of_venom": {
+      "name": "Orb of Venom",
+      "cost": 350,
+      "components": [],
+      "id": 181
+    },
+    "blight_stone": {
+      "name": "Orb of Blight",
+      "cost": 300,
+      "components": [],
+      "id": 240
+    },
+    "orb_of_corrosion": {
+      "name": "Orb of Corrosion",
+      "cost": 880,
+      "components": [
+        "orb_of_frost",
+        "blight_stone",
+        "slippers",
+        "slippers"
+      ],
+      "id": 569
+    },
+    "orb_of_frost": {
+      "name": "Orb of Frost",
+      "cost": 300,
+      "components": [],
+      "id": 1575
+    },
+    "recipe_falcon_blade": {
+      "name": "Falcon Blade Recipe",
+      "cost": 250,
+      "components": [],
+      "id": 599
+    },
+    "falcon_blade": {
+      "name": "Falcon Blade",
+      "cost": 1125,
+      "components": [
+        "blades_of_attack",
+        "fluffy_hat",
+        "sobi_mask"
+      ],
+      "id": 596
+    },
+    "mage_slayer": {
+      "name": "Mage Slayer",
+      "cost": 3100,
+      "components": [
+        "pers",
+        "cloak",
+        "blades_of_attack",
+        "orb_of_venom"
+      ],
+      "id": 598
+    },
+    "recipe_ancient_janggo": {
+      "name": "Drum of Endurance Recipe",
+      "cost": 525,
+      "components": [],
+      "id": 184
+    },
+    "ancient_janggo": {
+      "name": "Drum of Endurance",
+      "cost": 1625,
+      "components": [
+        "headdress",
+        "belt_of_strength",
+        "wind_lace"
+      ],
+      "id": 185
+    },
+    "boots_of_bearing": {
+      "name": "Boots of Bearing",
+      "cost": 4225,
+      "components": [
+        "tranquil_boots",
+        "ancient_janggo",
+        "ring_of_tarrasque"
+      ],
+      "id": 931
+    },
+    "recipe_solar_crest": {
+      "name": "Solar Crest Recipe",
+      "cost": 600,
+      "components": [],
+      "id": 227
+    },
+    "solar_crest": {
+      "name": "Solar Crest",
+      "cost": 2575,
+      "components": [
+        "pavise",
+        "chainmail",
+        "wind_lace"
+      ],
+      "id": 229
+    },
+    "recipe_pavise": {
+      "name": "Pavise Recipe",
+      "cost": 575,
+      "components": [],
+      "id": 1127
+    },
+    "smoke_of_deceit": {
+      "name": "Smoke of Deceit",
+      "cost": 50,
+      "components": [],
+      "id": 188
+    },
+    "recipe_veil_of_discord": {
+      "name": "Veil of Discord Recipe",
+      "cost": 350,
+      "components": [],
+      "id": 189
+    },
+    "veil_of_discord": {
+      "name": "Veil of Discord",
+      "cost": 1700,
+      "components": [
+        "voodoo_mask",
+        "robe",
+        "fluffy_hat"
+      ],
+      "id": 190
+    },
+    "recipe_devastator": {
+      "name": "Parasma Recipe",
+      "cost": 400,
+      "components": [],
+      "id": 1805
+    },
+    "devastator": {
+      "name": "Parasma",
+      "cost": 5975,
+      "components": [
+        "witch_blade",
+        "mystic_staff"
+      ],
+      "id": 1806
+    },
+    "recipe_guardian_greaves": {
+      "name": "Guardian Greaves Recipe",
+      "cost": 1075,
+      "components": [],
+      "id": 230
+    },
+    "guardian_greaves": {
+      "name": "Guardian Greaves",
+      "cost": 4350,
+      "components": [
+        "arcane_boots",
+        "mekansm"
+      ],
+      "id": 231
+    },
+    "recipe_rod_of_atos": {
+      "name": "Rod of Atos Recipe",
+      "cost": 250,
+      "components": [],
+      "id": 205
+    },
+    "rod_of_atos": {
+      "name": "Rod of Atos",
+      "cost": 2250,
+      "components": [
+        "staff_of_wizardry",
+        "vitality_booster"
+      ],
+      "id": 206
+    },
+    "recipe_iron_talon": {
+      "name": "Iron Talon Recipe",
+      "cost": 125,
+      "components": [],
+      "id": 238
+    },
+    "recipe_abyssal_blade": {
+      "name": "Abyssal Blade Recipe",
+      "cost": 1275,
+      "components": [],
+      "id": 207
+    },
+    "abyssal_blade": {
+      "name": "Abyssal Blade",
+      "cost": 6150,
+      "components": [
+        "basher",
+        "dragon_lance"
+      ],
+      "id": 208
+    },
+    "recipe_heavens_halberd": {
+      "name": "Heaven's Halberd Recipe",
+      "cost": 425,
+      "components": [],
+      "id": 209
+    },
+    "heavens_halberd": {
+      "name": "Heaven's Halberd",
+      "cost": 2400,
+      "components": [
+        "ogre_axe",
+        "helm_of_iron_will"
+      ],
+      "id": 210
+    },
+    "recipe_skypiercer": {
+      "name": "Skypiercer Recipe",
+      "cost": 300,
+      "components": [],
+      "id": 1947
+    },
+    "skypiercer": {
+      "name": "Skypiercer",
+      "cost": 6000,
+      "components": [
+        "heavens_halberd",
+        "sange",
+        "talisman_of_evasion"
+      ],
+      "id": 1948
+    },
+    "tranquil_boots": {
+      "name": "Tranquil Boots",
+      "cost": 900,
+      "components": [
+        "boots",
+        "wind_lace",
+        "ring_of_regen"
+      ],
+      "id": 214
+    },
+    "recipe_glimmer_cape": {
+      "name": "Glimmer Cape Recipe",
+      "cost": 800,
+      "components": [],
+      "id": 253
+    },
+    "glimmer_cape": {
+      "name": "Glimmer Cape",
+      "cost": 2150,
+      "components": [
+        "shadow_amulet",
+        "shawl"
+      ],
+      "id": 254
+    },
+    "recipe_trident": {
+      "name": "Trident Recipe",
+      "cost": 1,
+      "components": [],
+      "id": 275
+    },
+    "harpoon": {
+      "name": "Harpoon",
+      "cost": 4700,
+      "components": [
+        "echo_sabre",
+        "dragon_lance"
+      ],
+      "id": 939
+    },
+    "recipe_specialists_array": {
+      "name": "Specialist's Array Recipe",
+      "cost": 550,
+      "components": [],
+      "id": 1715
+    },
+    "specialists_array": {
+      "name": "Specialist's Array",
+      "cost": 2550,
+      "components": [
+        "blade_of_alacrity",
+        "broadsword"
+      ],
+      "id": 1076
+    },
+    "recipe_hydras_breath": {
+      "name": "Hydra's Breath Recipe",
+      "cost": 1000,
+      "components": [],
+      "id": 1857
+    },
+    "hydras_breath": {
+      "name": "Hydra's Breath",
+      "cost": 5900,
+      "components": [
+        "specialists_array",
+        "dragon_lance",
+        "orb_of_venom",
+        ""
+      ],
+      "id": 1858
+    },
+    "reaver": {
+      "name": "Reaver",
+      "cost": 2800,
+      "components": [],
+      "id": 53
+    },
+    "eagle": {
+      "name": "Eaglesong",
+      "cost": 2800,
+      "components": [],
+      "id": 52
+    },
+    "mystic_staff": {
+      "name": "Mystic Staff",
+      "cost": 2800,
+      "components": [],
+      "id": 58
+    },
+    "hyperstone": {
+      "name": "Hyperstone",
+      "cost": 2000,
+      "components": [],
+      "id": 55
+    },
+    "chainmail": {
+      "name": "Chainmail",
+      "cost": 500,
+      "components": [],
+      "id": 4
+    },
+    "blades_of_attack": {
+      "name": "Blades of Attack",
+      "cost": 450,
+      "components": [],
+      "id": 2
+    },
+    "gloves": {
+      "name": "Gloves of Haste",
+      "cost": 450,
+      "components": [],
+      "id": 25
+    },
+    "belt_of_strength": {
+      "name": "Belt of Strength",
+      "cost": 450,
+      "components": [],
+      "id": 17
+    },
+    "pers": {
+      "name": "Perseverance",
+      "cost": 1400,
+      "components": [
+        "ring_of_health",
+        "void_stone"
+      ],
+      "id": 69
+    },
+    "diadem": {
+      "name": "Diadem",
+      "cost": 1000,
+      "components": [],
+      "id": 1122
+    },
+    "soul_booster": {
+      "name": "Soul Booster",
+      "cost": 3000,
+      "components": [
+        "point_booster",
+        "vitality_booster",
+        "energy_booster"
+      ],
+      "id": 129
+    },
+    "oblivion_staff": {
+      "name": "Oblivion Staff",
+      "cost": 1625,
+      "components": [
+        "blitz_knuckles",
+        "robe",
+        "sobi_mask"
+      ],
+      "id": 67
+    },
+    "buckler": {
+      "name": "Buckler",
+      "cost": 425,
+      "components": [
+        "ring_of_protection"
+      ],
+      "id": 86
+    },
+    "lifesteal": {
+      "name": "Morbid Mask",
+      "cost": 900,
+      "components": [],
+      "id": 26
+    },
+    "splintmail": {
+      "name": "Splintmail",
+      "cost": 950,
+      "components": [],
+      "id": 1847
+    },
+    "voodoo_mask": {
+      "name": "Voodoo Mask",
+      "cost": 650,
+      "components": [],
+      "id": 473
+    },
+    "point_booster": {
+      "name": "Point Booster",
+      "cost": 1200,
+      "components": [],
+      "id": 60
+    },
+    "ring_of_tarrasque": {
+      "name": "Ring of Tarrasque",
+      "cost": 1700,
+      "components": [],
+      "id": 279
+    },
+    "cloak": {
+      "name": "Cloak",
+      "cost": 900,
+      "components": [],
+      "id": 31
+    },
+    "shawl": {
+      "name": "Shawl",
+      "cost": 450,
+      "components": [],
+      "id": 1848
+    },
+    "tiara_of_selemene": {
+      "name": "Tiara of Selemene",
+      "cost": 1700,
+      "components": [],
+      "id": 1802
+    },
+    "claymore": {
+      "name": "Claymore",
+      "cost": 1350,
+      "components": [],
+      "id": 5
+    },
+    "ogre_axe": {
+      "name": "Ogre Axe",
+      "cost": 1000,
+      "components": [],
+      "id": 21
+    },
+    "broadsword": {
+      "name": "Broadsword",
+      "cost": 1000,
+      "components": [],
+      "id": 3
+    },
+    "void_stone": {
+      "name": "Void Stone",
+      "cost": 700,
+      "components": [],
+      "id": 57
+    },
+    "staff_of_wizardry": {
+      "name": "Staff of Wizardry",
+      "cost": 1000,
+      "components": [],
+      "id": 23
+    },
+    "energy_booster": {
+      "name": "Energy Booster",
+      "cost": 800,
+      "components": [],
+      "id": 59
+    },
+    "blade_of_alacrity": {
+      "name": "Blade of Alacrity",
+      "cost": 1000,
+      "components": [],
+      "id": 22
+    },
+    "platemail": {
+      "name": "Platemail",
+      "cost": 1400,
+      "components": [],
+      "id": 9
+    },
+    "mithril_hammer": {
+      "name": "Mithril Hammer",
+      "cost": 1600,
+      "components": [],
+      "id": 8
+    },
+    "chasm_stone": {
+      "name": "Chasm Stone",
+      "cost": 900,
+      "components": [],
+      "id": 1872
+    },
+    "ultimate_orb": {
+      "name": "Ultimate Orb",
+      "cost": 2800,
+      "components": [],
+      "id": 24
+    },
+    "relic": {
+      "name": "Sacred Relic",
+      "cost": 3400,
+      "components": [],
+      "id": 54
+    },
+    "vitality_booster": {
+      "name": "Vitality Booster",
+      "cost": 1000,
+      "components": [],
+      "id": 61
+    },
+    "robe": {
+      "name": "Robe of the Magi",
+      "cost": 450,
+      "components": [],
+      "id": 19
+    },
+    "wizard_hat": {
+      "name": "Wizard Hat",
+      "cost": 250,
+      "components": [],
+      "id": 1849
+    },
+    "helm_of_iron_will": {
+      "name": "Helm of Iron Will",
+      "cost": 975,
+      "components": [],
+      "id": 6
+    },
+    "demon_edge": {
+      "name": "Demon Edge",
+      "cost": 2200,
+      "components": [],
+      "id": 51
+    },
+    "blitz_knuckles": {
+      "name": "Blitz Knuckles",
+      "cost": 1000,
+      "components": [],
+      "id": 485
+    },
+    "quarterstaff": {
+      "name": "Quarterstaff",
+      "cost": 900,
+      "components": [],
+      "id": 10
+    },
+    "talisman_of_evasion": {
+      "name": "Talisman of Evasion",
+      "cost": 1300,
+      "components": [],
+      "id": 32
+    },
+    "lesser_crit": {
+      "name": "Crystalys",
+      "cost": 2000,
+      "components": [
+        "claymore",
+        "blades_of_attack"
+      ],
+      "id": 149
+    },
+    "shadow_amulet": {
+      "name": "Shadow Amulet",
+      "cost": 900,
+      "components": [],
+      "id": 215
+    },
+    "boots_of_elves": {
+      "name": "Band of Elvenskin",
+      "cost": 450,
+      "components": [],
+      "id": 18
+    },
+    "pavise": {
+      "name": "Pavise",
+      "cost": 1250,
+      "components": [
+        "wizard_hat",
+        "fluffy_hat",
+        "ring_of_protection"
+      ],
+      "id": 1128
+    },
+    "dust": {
+      "name": "Dust of Appearance",
+      "cost": 80,
+      "components": [],
+      "id": 40
+    },
+    "cornucopia": {
+      "name": "Cornucopia",
+      "cost": 1200,
+      "components": [],
+      "id": 1125
+    },
+    "dagon_4": {
+      "name": "Dagon",
+      "cost": 6300,
+      "components": [
+        "dagon_3",
+        "recipe_dagon"
+      ],
+      "id": 203
+    },
+    "dagon_3": {
+      "name": "Dagon",
+      "cost": 5200,
+      "components": [
+        "dagon_2",
+        "recipe_dagon"
+      ],
+      "id": 202
+    },
+    "dagon_2": {
+      "name": "Dagon",
+      "cost": 4100,
+      "components": [
+        "dagon",
+        "recipe_dagon"
+      ],
+      "id": 201
+    },
+    "dagon": {
+      "name": "Dagon",
+      "cost": 3000,
+      "components": [
+        "point_booster",
+        "crown",
+        "wizard_hat"
+      ],
+      "id": 104
+    }
+  }
+}

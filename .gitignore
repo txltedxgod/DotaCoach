@@ -1,0 +1,15 @@
+bin/
+obj/
+publish/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+*.jsonl
+*.env
+.env*
+*.key
+*.pem
+__pycache__/
+STATE.md

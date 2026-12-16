@@ -1,0 +1,128 @@
+antimage|bfury manta basher|Пока Battle Fury собирается, держи безопасный маршрут между волной и лагерями. Blink оставляй на выход.
+axe|phase_boots blink blade_mail|Ищи Berserker’s Call после того, как соперник потратил мобильность. Против дабл-рейнджа на линии сохраняй здоровье.
+bane|tranquil_boots glimmer_cape aether_lens|Перед Fiend’s Grip выбери угол, откуда тебя сложно прервать. Nightmare можно оставить на сейв союзника.
+bloodseeker|phase_boots maelstrom black_king_bar|Применяй Rupture по герою, которого команда может добить, и перекрывай отход через Blood Rite.
+crystal_maiden|tranquil_boots glimmer_cape force_staff|Замедли нескольких Nova, затем придержи Frostbite для цели, которая пытается уйти.
+drow_ranger|power_treads dragon_lance manta|Держи дистанцию до ближайшего врага. Gust удобнее сохранять на прыжок в тебя.
+earthshaker|arcane_boots blink force_staff|Сохраняй Blink до позиции без входящего урона. Fissure может перекрыть отход, даже если ты далеко.
+juggernaut|phase_boots mjollnir manta|Перед Omnislash дождись, пока цель отойдёт от волны. Healing Ward веди позади команды.
+mirana|arcane_boots force_staff glimmer_cape|Пускай Arrow после союзного контроля. Если драка ещё не началась, держи прыжок для смены позиции.
+nevermore|power_treads dragon_lance black_king_bar|При фарме держи безопасный угол для нескольких Shadowraze. Requiem планируй под контроль союзника.
+morphling|power_treads manta skadi|Держи запас силы перед входом в туман. Waveform трать вперёд, когда у тебя есть безопасный выход.
+phantom_lancer|power_treads diffusal_blade manta|Пока нет Diffusal, фарми рядом с безопасными волнами. Doppelganger береги против опасного контроля.
+puck|witch_blade blink octarine_core|Делай заход под Dream Coil, когда союзники рядом. Phase Shift оставляй для уклонения от ключевого ответа.
+pudge|arcane_boots blink aghanims_shard|Hook проще попасть по цели, закреплённой союзным контролем. Dismember начинай из позиции, где тебя не собьют.
+razor|phase_boots eternal_shroud black_king_bar|Static Link используй на цель, рядом с которой реально продержишься. Не уходи за ней в одиночку под обзор врага.
+sand_king|arcane_boots blink black_king_bar|Готовь Epicenter из укрытия. Burrowstrike сохраняй для входа, если команде нечем начать драку.
+storm_spirit|orchid black_king_bar kaya_and_sange|Перед Ball Lightning оставь ману на обратный прыжок. Входи коротким прыжком, если цель уже под контролем.
+sven|power_treads mask_of_madness black_king_bar|God’s Strength используй на драку или объект, до которого команда успеет дойти. Storm Hammer береги до удобной цели.
+tiny|blink echo_sabre black_king_bar|Avalanche и Toss трать по одной цели, если команде хватает урона. С Blink подходи через туман.
+vengefulspirit|arcane_boots force_staff ultimate_scepter|Nether Swap держи для важной цели или сейва кора. Wave of Terror проверь проход перед заходом.
+windrunner|phase_boots maelstrom black_king_bar|Перед Shackleshot ищи дерево или вторую цель за врагом. Focus Fire давай, когда тебя не выдавят с позиции.
+zuus|arcane_boots kaya yasha_and_kaya|Подсвети опасный проход Lightning Bolt перед заходом. Heavenly Jump оставляй для отхода от ближних героев.
+kunkka|phase_boots blade_mail black_king_bar|Готовь Torrent под возврат X Marks the Spot. Корабль ценен, когда в радиусе есть несколько союзников.
+lina|power_treads dragon_lance black_king_bar|Перед дракой набери Fiery Soul на безопасной волне. Light Strike Array надёжнее после чужого стана.
+lich|tranquil_boots glimmer_cape force_staff|Frost Shield давай союзнику, по которому уже бьют с руки. Chain Frost ищет соседние цели.
+lion|tranquil_boots blink force_staff|С Blink сначала фиксируй героя, который может уйти или спасти союзника. Finger трать на гарантированное добивание.
+shadow_shaman|arcane_boots blink aether_lens|Когда драка выиграна, веди команду к башне с Mass Serpent Ward. Shackles используй из укрытия.
+slardar|phase_boots blink black_king_bar|Подготовь Bash на крипах перед заходом. Corrosive Haze держи на цели, которую сейчас фокусирует команда.
+tidehunter|arcane_boots blink pipe|Перед Ravage проверь, что союзники в радиусе продолжения. Anchor Smash помогает пережить размен против атак.
+witch_doctor|tranquil_boots glimmer_cape aghanims_shard|Maledict вешай на цель перед общим уроном. Death Ward ставь из тумана или после вражеского контроля.
+riki|power_treads diffusal_blade manta|С Smoke Screen закрывай путь ухода или заставляй потратить сейв. Оставляй цель для обратного Blink Strike.
+enigma|arcane_boots blink black_king_bar|Проверь, кто может прервать Black Hole. Пока ульт недоступен, используй эйдолонов для давления на безопасной линии.
+tinker|arcane_boots blink aether_lens|Перед Rearm уйди за деревья или на возвышенность. Держи маршрут отхода с учётом позиции союзников.
+sniper|power_treads dragon_lance hurricane_pike|Shrapnel используй на подходы противника и держи дистанцию. Pike оставляй на героя, который прыгнет в тебя.
+necrolyte|phase_boots radiance eternal_shroud|Ghost Shroud береги против физического фокуса. Reaper’s Scythe трать после урона команды, когда цель можно добить.
+warlock|arcane_boots glimmer_cape aghanims_shard|Fatal Bonds давай до массового урона. Chaotic Offering придержи под плотный вход соперника.
+beastmaster|helm_of_the_dominator helm_of_the_overlord blink|Веди подконтрольного крипа отдельно для разведки. Primal Roar используй по центральной цели, затем дави строения.
+queenofpain|witch_blade kaya_and_sange black_king_bar|Blink вперёд используй с планом выхода. Sonic Wave особенно ценна, когда враги стоят вдоль одной линии.
+venomancer|arcane_boots spirit_vessel force_staff|Ставь Plague Wards на безопасные подходы и возвышенности. Gale давай по пути, куда враг собирается бежать.
+faceless_void|power_treads maelstrom black_king_bar|Перед Chronosphere проверь, кто из твоих союзников может наносить урон внутрь. Time Walk береги под ответный фокус.
+skeleton_king|phase_boots radiance blink|Проверь готовность Reincarnation перед входом. Скелетов выпускай, когда можно быстро продвинуть волну к башне.
+death_prophet|arcane_boots eternal_shroud black_king_bar|С Exorcism выбирай драку возле объекта. Перед входом дай союзникам время подойти.
+phantom_assassin|power_treads bfury black_king_bar|До первого большого предмета бери безопасные волны. Прыжок на кора делай, когда опасный контроль уже потрачен.
+pugna|arcane_boots aether_lens glimmer_cape|Nether Ward ставь с краю драки, где его сложнее достать. Decrepify согласуй с физическим уроном союзников.
+templar_assassin|power_treads desolator blink|Разложи Psionic Traps на маршруте к объекту. Перед выходом на башню обнови Refraction.
+viper|power_treads dragon_lance black_king_bar|Nethertoxin размещай там, где цель задержит союзный контроль. Следи за боковыми подходами, пока давишь линию.
+luna|power_treads manta butterfly|Фарми цепочкой между волной и лагерями. Для Eclipse ищи момент, когда рядом с целью мало других юнитов.
+dragon_knight|power_treads blink black_king_bar|С Elder Dragon Form дави башню или иди вместе с командой. Стан с Blink держи под приоритетную цель.
+dazzle|arcane_boots glimmer_cape aether_lens|Держи дистанцию, с которой достаёт Shallow Grave. Shadow Wave используй, когда рядом с целью стоят союзные юниты.
+rattletrap|phase_boots blade_mail force_staff|Hookshot проще начать из бокового угла. Cogs ставь так, чтобы команда могла продолжить фокус.
+leshrac|arcane_boots bloodstone black_king_bar|Прежде чем влетать с Pulse Nova, проверь ману и возможность остаться рядом с целями. Edict используй у башни после зачистки волны.
+furion|power_treads orchid black_king_bar|Перед телепортом оцени, кто может быстро прийти на линию. После вынужденной реакции врага смещайся к команде.
+life_stealer|phase_boots radiance armlet|Rage сохраняй под заметный магический ответ. Договорись с союзником, если собираешься входить через Infest.
+dark_seer|arcane_boots guardian_greaves blink|Ищи Vacuum под союзный массовый контроль. Surge оставляй на союзника, если сам уже занял позицию.
+clinkz|power_treads orchid desolator|Обходи обзоры перед первым выстрелом. После раскрытия позиции держи путь отхода.
+omniknight|arcane_boots guardian_greaves lotus_orb|Guardian Angel береги к моменту, когда начинается физический фокус. Держись в радиусе сейва кора.
+enchantress|power_treads dragon_lance force_staff|Бей Impetus с безопасной дистанции. Контролируемого крипа веди отдельно, когда нужно разведать проход.
+huskar|armlet heavens_halberd black_king_bar|Перед Life Break проверь лечение союзников и контроль врагов. Armlet переключай лишь в безопасное окно.
+night_stalker|phase_boots blink black_king_bar|Во время ночи заходи с фланга вместе с командой. Crippling Fear держи по герою, который должен ответить заклинанием.
+broodmother|power_treads orchid black_king_bar|Дави рядом с паутиной и откатывайся, когда враги пропадают. Паучков не подставляй под массовый урон.
+bounty_hunter|phase_boots spirit_vessel solar_crest|Раздай Track до убийства и держись возле союзников. В опасный район заходи с планом выхода.
+weaver|power_treads maelstrom dragon_lance|Shukuchi оставляй на выход из фокуса. Time Lapse используй до контроля, если заметил опасный заход.
+jakiro|arcane_boots force_staff aghanims_shard|Ice Path ставь на путь отхода или после союзного стана. Используй Liquid Fire, когда к башне подошла волна.
+batrider|boots blink force_staff|Прежде чем прыгнуть с Lasso, выбери направление, куда потянешь цель. Покажи команде, откуда заходишь.
+chen|arcane_boots mekansm guardian_greaves|Веди армию отдельной группой, чтобы не потерять всех крипов в одном заклинании. Hand of God держи на общий размен.
+spectre|power_treads radiance manta|Пока команда видит потенциальную цель, фарми безопасный участок. Перед глобальным подключением оцени, куда уйдёшь после прыжка.
+doom_bringer|phase_boots blink black_king_bar|Doom держи на герое, от чьих кнопок зависит драка. Подведи команду ближе, прежде чем раскрывать Blink.
+ancient_apparition|tranquil_boots aether_lens glimmer_cape|Ice Blast отправляй в прогнозируемую точку драки. Cold Feet сильнее вместе с союзным замедлением или станом.
+ursa|phase_boots bfury blink|Бери объект, когда игрой уже открыто безопасное окно. Enrage и Blink оставляй на размен с опасной целью.
+spirit_breaker|phase_boots invis_sword black_king_bar|Оцени конец маршрута перед Charge. Отмени разгон, если союзники отступили и цель ушла под защиту.
+gyrocopter|power_treads ultimate_scepter satanic|Flak Cannon используй, когда можешь безопасно стоять и бить. Call Down перекрывай путь отхода.
+alchemist|phase_boots radiance black_king_bar|Под Chemical Rage ускоряй безопасный фарм. После Radiance и защитного слота собирай команду на объект.
+invoker|witch_blade orchid black_king_bar|Оставь готовый сейв перед опасным входом. Sun Strike согласуй под фиксированный союзный стан.
+silencer|arcane_boots force_staff refresher|Global Silence береги на чужой вход или на момент, когда союзник начал драку. Держись глубже первой линии.
+obsidian_destroyer|power_treads dragon_lance blink|Astral оставь на решающую цель или сейв союзника. Не запирай врага, по которому уже летит урон команды.
+lycan|helm_of_the_dominator helm_of_the_overlord assault|Волчьей разведкой проверь проход перед давлением. Shapeshift используй, когда есть цель или объект.
+brewmaster|urn_of_shadows spirit_vessel blink|Primal Split нажимай до того, как тебя запрут контролем. Заранее раскидай группы для панд.
+shadow_demon|arcane_boots aether_lens ultimate_scepter|Перед Disruption реши, нужен ли сейв союзника или подготовка контроля. Не закрывай цель на пике урона команды.
+lone_druid|phase_boots mask_of_madness desolator|Основные атакующие предметы отдай медведю. Держи героя позади, чтобы врагу пришлось выбирать цель.
+chaos_knight|power_treads armlet black_king_bar|Проверь, чем враг развеет или быстро убьёт иллюзии. Reality Rift давай, когда цель можно быстро сфокусировать.
+meepo|power_treads dragon_lance blink|Следи за здоровьем самого уязвимого Meepo. Сначала фиксируй цель сеткой, затем подтягивай остальных.
+treant|tranquil_boots blink lotus_orb|С деревьев проверяй безопасные подходы. Overgrowth используй, когда союзники готовы реализовать удержание.
+ogre_magi|arcane_boots solar_crest force_staff|Поддерживай Bloodlust на коре перед его выходом на объект. Fireblast оставляй на опасную цель.
+undying|arcane_boots guardian_greaves pipe|Tombstone ставь в месте, куда противнику нужно отдельно идти. Decay старайся попадать по нескольким.
+rubick|arcane_boots aether_lens blink|Держись вне первой линии и заранее выбери, какое вражеское заклинание хочешь украсть.
+disruptor|arcane_boots glimmer_cape ultimate_scepter|Подмечай, откуда пришла цель для Glimpse. Static Storm ставь вместе с удержанием союзников.
+nyx_assassin|arcane_boots blink dagon_5|Vendetta используй для обхода, когда команда сможет подхватить. Carapace сохраняй под предсказуемый урон.
+naga_siren|power_treads manta heart|Отправляй иллюзии на соседние безопасные волны. Song можно оставить на отход или согласованный вход команды.
+keeper_of_the_light|tranquil_boots force_staff spirit_vessel|Illuminate заряжай сбоку от линии. Chakra Magic отдавай союзнику, которому она нужна для следующего размена.
+wisp|mekansm holy_locket guardian_greaves|До Relocate договорись с партнёром. Перед возвращением оцени позицию, в которую вы оба попадёте.
+visage|vladmir helm_of_the_dominator assault|Фамильяров держи отдельной группой. После выигранной драки используй их для давления на башню.
+slark|power_treads diffusal_blade ultimate_scepter|Dark Pact готовь до ожидаемого контроля. Если остался без выхода, разорви контакт до следующего захода.
+medusa|power_treads manta butterfly|Воспринимай ману как основной запас выживания. Stone Gaze используй, когда враг уже привязался к драке.
+troll_warlord|phase_boots bfury black_king_bar|Battle Trance включай, когда рядом нужная цель и есть шанс её удержать. Сохрани защиту под магический ответ.
+centaur|phase_boots blink pipe|Сам начинай только при готовности команды. Stampede держи и для вывода союзников из плохой драки.
+magnataur|arcane_boots blink force_staff|До Reverse Polarity убедись, что союзники видят вход. Skewer планируй к своей команде.
+shredder|arcane_boots kaya_and_sange eternal_shroud|Проверь ближайшее дерево перед входом. Считай доступную ману, чтобы осталась возможность уехать на Chain.
+bristleback|phase_boots bloodstone ultimate_scepter|Держи врага сбоку или сзади во время отхода. Перед затяжной дракой оцени предметы на Break и запас маны.
+tusk|phase_boots blink force_staff|Snowball может и начать драку, и спасти союзника. Выбирай назначение до того, как войдёшь в опасный радиус.
+skywrath_mage|arcane_boots rod_of_atos aether_lens|Mystic Flare используй под фиксирующий контроль. Держись так, чтобы после прокаста можно было уйти.
+abaddon|arcane_boots holy_locket guardian_greaves|Aphotic Shield трать на важный контроль. Borrowed Time учитывай перед входом в первый ряд.
+elder_titan|phase_boots echo_sabre force_staff|Проведи Astral Spirit через несколько юнитов. Echo Stomp начинай там, где союзники успеют продолжить.
+legion_commander|phase_boots blade_mail blink|Для Duel выбирай цель, до которой дотягиваются союзники. Press the Attack сохраняй под опасный контроль.
+ember_spirit|phase_boots maelstrom black_king_bar|Оставь Fire Remnant для выхода перед заходом на линию. Цепляй цель после того, как враг показал путь отхода.
+earth_spirit|urn_of_shadows spirit_vessel black_king_bar|Сохрани камень на выход или вторую часть комбинации. Начинай катиться из зоны без обзора.
+terrorblade|power_treads manta skadi|С Metamorphosis дави башню или принимай драку. Перед Sunder проверь, до какой цели дотянешься.
+phoenix|tranquil_boots spirit_vessel aghanims_shard|Перед Supernova замедли атаки опасных героев Fire Spirits. Ставь яйцо там, где союзники могут его прикрыть.
+oracle|arcane_boots aether_lens glimmer_cape|False Promise держи на том, кто переживёт задержанный урон с последующим лечением. Держи позицию в глубине.
+techies|arcane_boots force_staff aether_lens|Ставь мины на маршруты к конкретному объекту. Blast Off используй, когда союзники смогут подхватить.
+winter_wyvern|arcane_boots aether_lens blink|Winter’s Curse лучше по цели рядом с сильными атакующими союзниками врага. Cold Embrace береги под физический урон.
+arc_warden|hand_of_midas maelstrom mjollnir|Используй Tempest Double для опасной волны. Основного героя держи там, где есть путь назад.
+abyssal_underlord|arcane_boots guardian_greaves pipe|Pit of Malice размещай на узком проходе или под союзный контроль. Открывай путь команде после зачистки волны.
+monkey_king|phase_boots diffusal_blade black_king_bar|Прежде чем ставить Wukong’s Command, проверь выходы из зоны. Jingu удобнее набирать до большого входа.
+pangolier|arcane_boots diffusal_blade blink|Перед Rolling Thunder выбери маршрут со стенами для разворота. Swashbuckle береги, если может понадобиться отход.
+dark_willow|tranquil_boots aether_lens glimmer_cape|Bramble Maze накрывай выходы. Terrorize используй, чтобы сорвать вход или отжать участок под объект.
+grimstroke|arcane_boots aether_lens force_staff|Ink Swell давай тому, кто сейчас входит. Soulbind особенно ценен, когда команда готова дать направленные заклинания.
+mars|phase_boots blink black_king_bar|Arena помогает закрыть узкий выход. Перед Spear найди стену, дерево или край арены за целью.
+void_spirit|witch_blade ultimate_scepter black_king_bar|Оставляй один Astral Step на отход. Aether Remnant ставь туда, куда цель движется.
+snapfire|arcane_boots force_staff aether_lens|Mortimer Kisses включай из безопасной позиции после чужого контроля. Cookie можно оставить на сейв.
+hoodwink|arcane_boots maelstrom aether_lens|Bushwhack ставь там, где рядом есть дерево. Sharpshooter заряжай, когда цель удерживается.
+dawnbreaker|phase_boots echo_sabre black_king_bar|Договорись о цели для Solar Guardian, пока фармишь. После приземления перекрывай путь отхода.
+marci|phase_boots blink black_king_bar|Перед Rebound проверь доступную союзную цель для прыжка. Unleash трать, когда есть возможность непрерывно бить.
+primal_beast|phase_boots blink black_king_bar|С Trample держись на пути движения цели. Pulverize начинай после того, как противник потратил прерывание.
+muerta|power_treads maelstrom black_king_bar|The Calling ставь на узкий проход. Pierce the Veil нажимай, если сможешь остаться в радиусе атаки.
+ringmaster|arcane_boots aether_lens force_staff|Escape Act держи для героя под фокусом. Tame the Beasts заряжай из позиции, где тебя не собьют.
+kez|phase_boots bfury black_king_bar|Планируй смену оружия заранее и сохраняй мобильную кнопку для выхода. Входи после того, как враг покажет контроль.
+largo|arcane_boots guardian_greaves force_staff|Держись в радиусе поддержки союзников. Заранее займи укрытие перед долгим применением способностей.
+bex|arcane_boots force_staff glimmer_cape|Начинай с Cosmic Horrors по группе врагов. Используй Eldritch Grasp на союзнике, которого атакуют вблизи.

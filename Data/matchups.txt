@@ -1,0 +1,128 @@
+antimage|Mobility Physical TargetLock|Blink уводит его из драки, Mana Break наказывает за долгий размен. Учти Counterspell перед точечным контролем.
+axe|Piercing Physical|Berserker’s Call ловит вокруг Axe и проходит через BKB. Держись вне первой цели и не стой вплотную к союзнику.
+bane|TargetLock Piercing Control|Fiend’s Grip держит одну цель через BKB. Оставь прерывание или союзника с сейвом вне захвата.
+bloodseeker|Leash Silence Physical|Под Rupture замри на безопасной позиции. Рывок или Force может стоить здоровья.
+crystal_maiden|Magic Control|Разрывай дистанцию от Freezing Field и оставь прерывание канала.
+drow_ranger|Physical Silence|Сломай дистанцию и линию обзора, Gust может сорвать ответный прыжок.
+earthshaker|Control Magic|Против Echo Slam разойдись с союзниками и крипами. Оставь выход после Fissure.
+juggernaut|Physical Mobility|Omnislash делится между подходящими целями. Ghost прикроет от ударов, пока он доступен.
+mirana|Control Mobility Invisible|Свежий обзор и крип перед тобой помогают против Arrow. Leap усложняет погоню.
+nevermore|Magic Physical Control|Разнеси пики урона Shadowraze и Requiem. Если Shadow Fiend уже играет с руки, защита от атак становится важнее.
+morphling|Healing Physical Mobility|Attribute Shift и Waveform помогают пережить первый заход. Дай контроль до следующей смены атрибутов.
+phantom_lancer|Illusions Mobility|Чисти группы копий и сохраняй контроль на настоящего PL после Doppelganger.
+puck|Leash Mobility Silence|Под Dream Coil не пересекай границу без плана. При атаке на Puck держи контроль на выход из Phase Shift.
+pudge|TargetLock Piercing Magic|Держи крипов между собой и Hook. Точечный сейв или прерывание важны против Dismember.
+razor|Leash Physical|Разрывай Static Link дистанцией как можно раньше, пока Razor не украл много урона.
+sand_king|Control Magic Invisible|Burrowstrike и Epicenter опасны по группе. Обзор нужен, если Sand Storm скрывает подход.
+storm_spirit|Mobility Magic Control|Дай мгновенный контроль, пока Storm виден между прыжками.
+sven|Physical Control|Отойди на время God’s Strength. Не давай Sven бить нескольких героев в одной точке.
+tiny|Magic Control Physical|Avalanche и Toss дают быстрый прокаст. Стой дальше от маршрута его прыжка.
+vengefulspirit|TargetLock Control Physical|Оставляй безопасный угол после Swap и следи за Stun, когда тебя переставили.
+windrunner|Evasion Mobility Control|Атаки мажут во время Windrun. Дай заклинание или точность, а контроль оставь на попытку уйти.
+zuus|Magic|Магический урон приходит издалека. Заранее выйди из фокуса на низком HP.
+kunkka|Control Magic Physical|Разойдись до Torrent и корабля. Учитывай возврат через X Marks the Spot.
+lina|Magic Physical Control|Различай прокаст и сборку с руки. Против Laguna и стана оставь защиту к её первому заходу.
+lich|Magic Control|Разойдись с союзником и крипами, чтобы Chain Frost не прыгал между целями.
+lion|Control Magic|Держись вне первого Blink-Hex и оставь кнопку защиты до его инициации.
+shadow_shaman|TargetLock Control|Блок или сейв важен против Hex и Shackles. Канал можно сорвать с безопасной дистанции.
+slardar|Physical Control|Corrosive Haze снижает броню. Снимаемый эффект можно пережить развеиванием и сменой позиции.
+tidehunter|Control Magic|Разойдись до Ravage. Оставь повторный контроль после срабатывания Kraken Shell.
+witch_doctor|Magic Physical Control|Выходи из Death Ward и прерывай канал с края. Не собирайся плотной группой под Cask.
+riki|Invisible Silence Physical|Захвати детект и выходи из Smoke Screen. Следи за тем, может ли текущий эффект остановить твой отход.
+enigma|Piercing Illusions|Black Hole проходит через BKB. Сохрани героя с прерыванием за пределами зоны.
+tinker|Magic Mobility|Дожимай после потраченного перемещения или сейва. Для далёких заходов заранее подними обзор.
+sniper|Physical|Защищайся от повторных дальних атак: обрывай обзор и готовь способ добраться или отойти.
+necrolyte|Healing Save Magic|Ghost Shroud и лечение укрепляют Necrophos. Магический урон в Shroud и ограничение восстановления решают разные задачи.
+warlock|Illusions Control Magic|Разойдись под Fatal Bonds, а массовую зачистку оставь для големов и волны.
+beastmaster|Illusions TargetLock Piercing|Контроль через Primal Roar и давление призывами требуют разных ответов. Держи дистанцию от линии Roar.
+queenofpain|Magic Mobility|Не стой на одной линии под Sonic Wave. Лови QoP после Blink.
+venomancer|Magic Control|Выйди из зоны вардов и затяжного урона. Развеивание полезно для снимаемых эффектов.
+faceless_void|Piercing Physical Mobility|Оставайся вне Chronosphere и отдай свой сейв снаружи. BKB и Force не вытащат пойманного.
+skeleton_king|Physical Illusions|Проверь Reincarnation и готовность команды к второй жизни. Против скелетов нужна зачистка волны.
+death_prophet|Silence Physical Healing|Не затягивай драку под Exorcism и Spirit Siphon. Выходи из зоны и возвращайся после ульта.
+phantom_assassin|Physical Evasion Mobility|Разделяй физический фокус после Phantom Strike и промахи из-за Immaterial.
+pugna|Save Magic Healing|Decrepify делает цель неудобной для атак, а Nether Ward наказывает за дорогие заклинания. Убери или обойди защиту перед фокусом.
+templar_assassin|Physical Invisible|Сними заряды Refraction серией попаданий и держи детект против Meld.
+viper|Magic Control|Избегай затяжного размена в зоне Viper. Строй защиту по типу урона и береги выход.
+luna|Physical Magic Illusions|Отделяй Eclipse от атак и отскоков. При фокусе руками разрывай обзор и дальность.
+dragon_knight|Physical Control|Не давай Dragon Knight начать с точечного стана на уязвимом герое. Учитывай давление Dragon Form на вышки.
+dazzle|Save Healing|Отследи Shallow Grave и лечащие способности. Переключись на другую цель, пока Grave держит первую.
+rattletrap|Control Physical|Держи крипов или союзника на линии Hookshot. Force помогает выходить из Cogs при доступном перемещении.
+leshrac|Magic Healing|Не стой под продолжительным уроном рядом с Leshrac. Защити команду от магии и ограничь вампиризм, если он уже есть.
+furion|Illusions Physical Mobility|Готовь выход из Sprout и зачистку Treants. Следи за телепортом на отрезанную линию.
+life_stealer|Physical Healing|Кайть во время Rage и контролируй после него. Затяжной размен помогает его восстановлению.
+dark_seer|Illusions Control|Разойдись против Vacuum и Wall. Не тяни бой в зоне копий.
+clinkz|Invisible Physical|Детект и отход после открытия Clinkz полезнее погони в туман. Учитывай урон атак и призывов.
+omniknight|Save Healing|Раздели вражеский сейв и лечение. Отложи физический фокус, пока цель под Guardian Angel.
+enchantress|Evasion Illusions Healing|Untouchable замедляет твои атаки, поэтому заходи заклинаниями или через Break. Сохраняй зачистку для управляемого крипа.
+huskar|Healing Passive Physical|Ограничь реген или выключи Berserker’s Blood через Break. Не корми его затяжным разменом на низком HP.
+night_stalker|Silence Physical Mobility|Выходи из зоны Crippling Fear. Развеивание поможет только там, где сайленс не накладывается снова.
+broodmother|Illusions Physical Healing|Возьми зачистку пауков и не дерись в паутине без обзора и выхода.
+bounty_hunter|Invisible Physical|Держи детект для подхода и снимай Track, если есть подходящее развеивание.
+weaver|Invisible Mobility Physical|Раскрой Weaver на месте драки и контролируй после Shukuchi, до Time Lapse.
+gyrocopter|Magic Physical Illusions|Разойдись под Call Down и не давай Flak Cannon бить всю команду. Выходи из зоны Rocket Barrage.
+jakiro|Magic Control|Не стой вдоль Ice Path или Macropyre. Подготовь выход поперёк зоны.
+batrider|TargetLock Piercing Mobility|Flaming Lasso меняет позицию одной цели. Держи блок или сейв вне радиуса Blink.
+chen|Illusions Healing|Зачищай крипов и ограничивай лечение, если быстрый бурст регулярно выживает после Hand of God.
+spectre|Passive Physical Mobility|Не принимай изоляцию против Desolate. Break помогает против пассивок, но сперва проверь, как команда переживает её заход.
+doom_bringer|TargetLock Piercing|Doom запрещает лечение. Блокируй прямой каст, прячь важную цель и выходи до инициации.
+ancient_apparition|Magic Control|Под Ice Blast рассчитывай на выход и барьеры. Лечение не вернёт здоровье, пока эффект действует.
+ursa|Physical Healing Mobility|Разорви дистанцию до накопления Fury Swipes. Enrage сильно мешает первому заходу.
+spirit_breaker|TargetLock Piercing Mobility|Сдвинься к союзникам, когда видишь Charge. Сохрани точечный сейв или контроль на момент контакта.
+alchemist|Healing Physical|Ограничь восстановление Chemical Rage и сокращай длительность размена.
+invoker|Magic Control|Избегай связки Tornado с остальным прокастом. Учитывай чистый Sun Strike на низком HP.
+silencer|Silence Control|Сохрани подходящее развеивание на Global Silence. Если начинается драка, нажимай после наложения снимаемого эффекта.
+obsidian_destroyer|TargetLock Magic|Astral изолирует цель и крадёт максимум маны. Не группируйся против Sanity’s Eclipse и учитывай чистые Orb.
+lycan|Illusions Physical Mobility|Нужна зачистка волков и других призывов. Не убегай в одиночку под Shapeshift без сейва.
+brewmaster|Illusions Control|Проверь, можешь ли быстро разойтись до Split. Контроль и зачистка помогают против нескольких духов.
+shadow_demon|Save Control Magic|Следи за Disruption и Demonic Purge. Сохрани ответ на повторный вход после изгнания.
+lone_druid|Illusions Physical|Разделяй фокус на медведя и героя. Не стой в зоне Root под повторными ударами.
+chaos_knight|Illusions Physical Control|Сначала переживи быстрый фокус Reality Rift, затем чисти копии массовым уроном.
+meepo|Illusions Control Physical|Несколько Meepo держат цепочкой Root. Массовый контроль и урон ценнее долгих атак по одному телу.
+treant|Invisible Control Healing|Проверяй деревья, когда Treant может скрываться. Оставь выход или развеивание на Overgrowth, где применимо.
+ogre_magi|Magic Control|Держи запас HP на Multicast, готовь ответ на коротких интервалах.
+undying|Illusions Healing|Учитывай Tombstone в размене и выбирай, можно ли быстро её снести. Отходи от затяжного фокуса под Decay.
+rubick|Control Magic|Не отдавай ключевую способность под Spell Steal без плана. Держи дистанцию от Telekinesis.
+disruptor|Control Silence TargetLock|Следи за точкой возврата Glimpse. Выходи до Static Storm и Kinetic Field, особенно при угрозе мута.
+nyx_assassin|Invisible Magic Control|Обзор до захода и запас HP против первого прокаста. Не бей в Spiked Carapace на автомате.
+naga_siren|Illusions Control|Чисти копии и занимай безопасную позицию к окончанию Song of the Siren.
+keeper_of_the_light|Magic Control|Меняй линию относительно Illuminate. Держи защиту для затяжного магического урона по группе.
+wisp|Healing Save|Io держит одну цель через Tether и сейвит через Relocate. Реши заранее, кого команда может дожать.
+visage|Illusions Physical Control|Прикрывайся от частых атак Familiars и не стой в серии посадок.
+slark|Leash Mobility Physical|Force не является надёжным выходом из Pounce. Пережидай Shadow Dance, вместо попытки раскрыть его обычным Dust.
+medusa|ManaShield Physical|Сжигай ману для давления на Mana Shield. Разойдись или отвернись во время Stone Gaze.
+troll_warlord|Physical Control|Кайть во время Battle Trance и оставь защиту до его серии атак.
+centaur|Control Physical Magic|Разойдись под Blink-Stomp. Не догоняй вслепую под Stampede.
+magnataur|Piercing Control|Reverse Polarity проходит через BKB. Для контрзахода держись в стороне от первого захвата.
+shredder|Passive Magic Mobility|Держи дистанцию от чистого урона и не оценивай его как обычного магического прокастера. Break ограничивает Reactive Armor.
+bristleback|Passive Healing Physical|Бей спереди или готовь окно Break. Не затягивай размен под нарастающими Quill Spray.
+tusk|Control Physical Save|Учитывай задержку Snowball и изоляцию Shards. Держи запас дистанции для выхода.
+skywrath_mage|Magic Silence|Снимай снимаемый Ancient Seal или выходи из Mystic Flare. Барьер помогает против самого прокаста.
+abaddon|Save Healing|Переключайся на другую цель на время Borrowed Time. Пробивай сейвы и щиты в отдельное окно.
+elder_titan|Control Magic Physical|Не стой в линии Earth Splitter после Stomp. Учитывай потерю базовой брони и магрезиста от Natural Order.
+legion_commander|TargetLock Piercing Physical|Прямой Duel можно заблокировать, но использованный поздно предмет не спасёт. Держи второй сейв на союзника.
+ember_spirit|Mobility Magic|Лови Ember между Remnants. Учитывай снимаемый контроль и защитный Flame Guard.
+earth_spirit|Control Silence Magic|Разойдись при Magnetize и держи сейв до Roll и сайленса.
+terrorblade|Illusions Physical Save|Различай настоящего Terrorblade и копии. Учитывай окно Sunder перед добиванием.
+phoenix|Magic Control|Реши сразу, хватает ли безопасных атак на Supernova. Иначе выйди из зоны.
+oracle|Save Healing|Под False Promise цель получает отсроченный результат урона, а начальный каст снимает эффекты. Следи за окончанием и лечением.
+techies|Magic Control|Проверяй узкие проходы и держи магический барьер до взрыва. Не скучивайся.
+winter_wyvern|Save Piercing Magic|Cold Embrace закрывает физический урон. Разойдись, чтобы Winter’s Curse не обратила атаки союзников против тебя.
+arc_warden|Illusions Physical Evasion|Не затягивай бой с Tempest Double. Если атаки снаружи Magnetic Field мажут, измени угол или добавь точность.
+abyssal_underlord|Control Magic|Выйди из Firestorm и не возвращайся в Pit под повторный Root.
+monkey_king|Physical Control Mobility|Выходи из Wukong’s Command и не давай набрать серию Jingu по одной цели.
+pangolier|Control Mobility|Не стой у стены в траектории Rolling Thunder. Лови Pango до раскрутки или после остановки.
+dark_willow|Control Magic Save|Выйди из Bramble Maze и учитывай недоступность Willow для обычных атак в Shadow Realm.
+grimstroke|Control Silence Magic|Разойдись против Soulbind и держи ответ на Phantom’s Embrace.
+mars|Control Physical|Держи угол вне Arena и не стой на линии Spear до стены.
+void_spirit|Mobility Magic Control|Оставь контроль на выход из Dissimilate или после потраченного Astral Step.
+snapfire|Magic Physical Control|Выйди из зоны Mortimer Kisses и ищи способ сорвать канал.
+hoodwink|Control Magic Mobility|Не стой рядом с деревом под Bushwhack. Для погони удерживай контроль до её отхода через лес.
+dawnbreaker|Healing Control Physical|Учитывай вход Solar Guardian в середине драки. Сохрани выход из зоны посадки.
+marci|Physical Control Healing|Разрывай дистанцию после прыжка, особенно под серией Unleash.
+primal_beast|TargetLock Piercing Control|Оставь сейв или прерывание для Pulverize. Не стой на траектории Onslaught.
+muerta|MagicAttacks Silence Physical|Muerta может атаковать этериальные цели даже вне ульта. Держи магическую защиту или отход.
+ringmaster|Save Control Magic|Учитывай Escape Act на цели и контроль зоны от Wheel of Wonder.
+kez|Physical Mobility Control|Отходи от серий атак после Grappling Claw. Переоцени фокус, когда Kez меняет стойку.
+largo|Healing Control Save|Следи за лечебной песней и базовым развеиванием Catchy Lick. Не стой в пульсах Frogstomp.
+bex|Control Magic Mobility|Разорви связь Eldritch Grasp до притягивания. Выходи из конуса Shriek of Shuggoth.
