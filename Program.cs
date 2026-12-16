@@ -131,19 +131,21 @@ static class Program
             return 0;
         }
         using var mutex = new Mutex(true, "Local\\DotaCoach-Local", out var first);
+        var earlyPrefs = Preferences.Load();
+        Loc.Set(earlyPrefs.Language);
         if (!first)
         {
-            MessageBox.Show("Dota Coach уже запущен. Открой настройки на панели задач.", "Dota Coach");
+            MessageBox.Show(Loc.T("Dota Coach is already running. Open settings from the taskbar.", "Dota Coach уже запущено. Відкрийте налаштування на панелі завдань."), "Dota Coach");
             return 0;
         }
-        var prefs = Preferences.Load();
+        var prefs = earlyPrefs;
         Receiver? receiver = new(prefs.Token, catalog: catalog);
         try { receiver.StartAsync().GetAwaiter().GetResult(); }
         catch (IOException error)
         {
             receiver.DisposeAsync().AsTask().GetAwaiter().GetResult();
             receiver = null;
-            MessageBox.Show($"Не удалось открыть локальный порт {Receiver.Port}. {error.Message}\nДемо доступно.", "Dota Coach");
+            MessageBox.Show(Loc.T($"Could not open local port {Receiver.Port}. {error.Message}\nDemo mode is available.", $"Не вдалося відкрити локальний порт {Receiver.Port}. {error.Message}\nДоступний деморежим."), "Dota Coach");
         }
         try
         {
@@ -649,8 +651,10 @@ static class Program
         }
 
         var attackResponse = Recalculate(DeathCause.Attacks, state, pa, qop, enigma).Buy;
-        Assert(attackResponse.Title == "Ghost Scepter" && attackResponse.Evidence?.StartsWith("Твоя оценка: С руки.") == true,
+        Assert(attackResponse.Title == "Ghost Scepter" && attackResponse.Evidence?.Contains(DeathCause.Attacks.Label()) == true,
             "Attack report prioritizes the physical save");
+        Assert(Loc.Normalize("ru") == "en" && Loc.Normalize("uk") == "uk" && Loc.Normalize("en") == "en",
+            "Locale normalization maps unsupported locales to en");
         Assert(Recalculate(DeathCause.Spells, state, pa, qop, enigma).Buy.Title == "Glimmer Cape",
             "Spell report prioritizes the magic barrier in the same match");
         Assert(Recalculate(DeathCause.Control, state, pa, qop, enigma).Buy.Title == "Aeon Disk",

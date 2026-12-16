@@ -49,6 +49,8 @@ sealed class Preferences
     public bool TurboTimers { get; set; }
     public bool UsePlayHistory { get; set; } = true;
     public Dictionary<string, string[]> PersonalBuilds { get; set; } = new(StringComparer.Ordinal);
+    public string Language { get; set; } = "en";
+    public bool Welcomed { get; set; }
 
     public static Preferences Load()
     {
@@ -70,6 +72,7 @@ sealed class Preferences
                 prefs.DraftTargets ??= new(StringComparer.Ordinal);
                 prefs.DraftPick ??= AutoDraft.Pick;
                 prefs.DraftBans ??= [.. AutoDraft.Bans];
+                prefs.Language = Loc.Normalize(prefs.Language);
                 return prefs;
             }
         }

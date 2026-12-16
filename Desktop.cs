@@ -927,6 +927,7 @@ sealed class SettingsWindow : Window
         this.catalog = catalog;
         this.prefs = prefs;
         this.receiver = receiver;
+        Loc.Set(prefs.Language);
         Theme.MotionEnabled = prefs.SmoothInterface ?? SystemParameters.ClientAreaAnimation;
         Theme.ApplyPalette(prefs.Monochrome);
         coach = new(catalog) { UseHistory = prefs.UsePlayHistory, PersonalBuilds = prefs.PersonalBuilds };
@@ -934,7 +935,7 @@ sealed class SettingsWindow : Window
         autoStarterBuy = new(catalog, prefs);
         intel = new(catalog, coach);
         tools = new(catalog);
-        copyReport = Theme.Button("Копировать разбор", CopyMatchReport);
+        copyReport = Theme.Button(Loc.T("Copy review", "Копіювати розбір"), CopyMatchReport);
         overlay = new(catalog);
         overlay.SetScale(prefs.HudScale);
         sliderSave.Tick += (_, _) => { sliderSave.Stop(); Save(); };
@@ -980,14 +981,28 @@ sealed class SettingsWindow : Window
         DockPanel.SetDock(connection, Dock.Bottom);
         rail.Children.Add(connection);
         var appearance = new StackPanel();
-        Theme.Add(appearance, Theme.Label("Оформление", 16, Theme.Text, true));
-        var palette = Check("Монохром", prefs.Monochrome, active =>
+        Theme.Add(appearance, Theme.Label(Loc.T("Appearance & Language", "Оформлення та мова"), 16, Theme.Text, true));
+        var palette = Check(Loc.T("Monochrome", "Монохром"), prefs.Monochrome, active =>
         {
             prefs.Monochrome = active;
             Theme.ApplyPalette(active);
         });
-        palette.ToolTip = "Выключи, чтобы вернуться к классической теме.";
+        palette.ToolTip = Loc.T("Disable to return to the classic theme.", "Вимкніть, щоб повернутися до класичної теми.");
         Theme.Add(appearance, palette, 5);
+        var langNotice = Theme.Label("", 11, Theme.Muted);
+        var langSelect = Theme.Combo(new[] { "English", "Українська" });
+        langSelect.SelectedIndex = Loc.IsUk ? 1 : 0;
+        langSelect.SelectionChanged += (_, _) =>
+        {
+            var next = langSelect.SelectedIndex == 1 ? "uk" : "en";
+            if (string.Equals(prefs.Language, next, StringComparison.OrdinalIgnoreCase)) return;
+            prefs.Language = next;
+            Loc.Set(next);
+            Save();
+            langNotice.Text = Loc.T("Language saved. Reopen Dota Coach to apply everywhere.", "Мову збережено. Перезапустіть Dota Coach для повного застосування.");
+        };
+        Theme.Add(appearance, Theme.Row(Theme.Label(Loc.T("Interface language", "Мова інтерфейсу"), 12, Theme.Text), langSelect), 8);
+        Theme.Add(appearance, langNotice, 4);
         var navigation = new StackPanel();
         var menu = new ScrollViewer { Content = navigation, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         menu.Resources[typeof(ScrollBar)] = Theme.ScrollBarStyle();
@@ -996,7 +1011,7 @@ sealed class SettingsWindow : Window
         Grid.SetColumn(content, 1);
         shell.Children.Add(content);
         var head = new DockPanel { Margin = new Thickness(24, 17, 24, 16) };
-        toggle = Theme.Button("Показать карточку", () => SetPanel(!panelOn));
+        toggle = Theme.Button(Loc.T("Show card", "Показати картку"), () => SetPanel(!panelOn));
         toggle.ToolTip = "Ctrl+Shift+F9";
         toggle.VerticalAlignment = VerticalAlignment.Center;
         DockPanel.SetDock(toggle, Dock.Right);
@@ -1016,7 +1031,16 @@ sealed class SettingsWindow : Window
         scroll.Resources[typeof(ScrollBar)] = Theme.ScrollBarStyle();
         content.Children.Add(scroll);
         StackPanel[] sections = [new(), new(), new(), new(), trainerSection, new(), new(), new()];
-        string[] names = ["Оверлей", "Звук", "Драфт", "Журнал", "Тренер", "В игре", "Настройки", "Разбор"];
+        string[] names = [
+            Loc.T("Overlay", "Оверлей"),
+            Loc.T("Audio", "Звук"),
+            Loc.T("Draft", "Драфт"),
+            Loc.T("Journal", "Журнал"),
+            Loc.T("Coach", "Тренер"),
+            Loc.T("In-Game", "У грі"),
+            Loc.T("Settings", "Налаштування"),
+            Loc.T("Review", "Розбір")
+        ];
         string[] icons = ["\uE7F4", "\uE767", "\uE8D4", "\uE81C", "\uE9D9", "\uE7FC", "\uE713", "\uE9D2"];
         var tabs = new (Button Button, Border Marker)[sections.Length];
         var offsets = new double[sections.Length];
@@ -1753,7 +1777,60 @@ sealed class SettingsWindow : Window
         Theme.Add(sections[4], Theme.Panel(playerCard, new Thickness(16)), 16);
 
         Theme.Add(page, panelStatus, 13);
-        Content = shell;
+        var rootHost = new Grid();
+        rootHost.Children.Add(shell);
+        if (!prefs.Welcomed && Application.Current?.MainWindow is null)
+        {
+            var splashLayer = new Grid
+            {
+                Background = Theme.Background,
+                Cursor = Cursors.Hand,
+                Focusable = true
+            };
+            var wordPanel = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            var word = Loc.T("Welcome", "Вітаю");
+            for (int i = 0; i < word.Length; i++)
+            {
+                var ch = new TextBlock
+                {
+                    Text = word[i].ToString(),
+                    FontSize = 36,
+                    FontWeight = FontWeights.Bold,
+                    Foreground = Theme.Text,
+                    Opacity = Theme.MotionEnabled ? 0 : 1
+                };
+                if (Theme.MotionEnabled)
+                {
+                    var anim = new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(320))
+                    {
+                        BeginTime = TimeSpan.FromMilliseconds(i * 90),
+                        EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
+                    };
+                    ch.BeginAnimation(OpacityProperty, anim);
+                }
+                wordPanel.Children.Add(ch);
+            }
+            splashLayer.Children.Add(wordPanel);
+            rootHost.Children.Add(splashLayer);
+            var splashTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(Theme.MotionEnabled ? 2500 : 400) };
+            void DismissSplash()
+            {
+                splashTimer.Stop();
+                if (!prefs.Welcomed) { prefs.Welcomed = true; Save(); }
+                rootHost.Children.Remove(splashLayer);
+            }
+            splashTimer.Tick += (_, _) => DismissSplash();
+            splashLayer.MouseLeftButtonDown += (_, _) => DismissSplash();
+            splashLayer.TouchDown += (_, _) => DismissSplash();
+            PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape && rootHost.Children.Contains(splashLayer)) { DismissSplash(); e.Handled = true; } };
+            Loaded += (_, _) => splashTimer.Start();
+        }
+        Content = rootHost;
         Activated += (_, _) => SyncPlacement();
         setupMessage.Text = prefs.GamePath is null
             ? "Нажми «Настроить Dota 2», чтобы установить конфиг."
