@@ -186,7 +186,7 @@ static class GameSetup
 
     public static string Install(string root, string token)
     {
-        if (!IsGame(root)) throw new DirectoryNotFoundException("Укажи папку dota 2 beta из библиотеки Steam.");
+        if (!IsGame(root)) throw new DirectoryNotFoundException(Loc.T("Specify the 'dota 2 beta' folder from your Steam library.", "Вкажи теку 'dota 2 beta' з бібліотеки Steam."));
         var directory = Path.Combine(root, @"game\dota\cfg\gamestate_integration");
         Directory.CreateDirectory(directory);
         var path = Path.Combine(directory, "gamestate_integration_dota_coach_local.cfg");

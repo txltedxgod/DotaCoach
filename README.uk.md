@@ -1,4 +1,4 @@
-# DotaCoach
+# Dota Coach
 
 [English](README.md) · [Українська](README.uk.md)
 

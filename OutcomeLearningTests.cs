@@ -71,10 +71,10 @@ static class OutcomeLearningTests
                 "Neither stale nor future inventory enters the comparison");
             var coach = new Coach(catalog) { History = history };
             var advice = coach.Explain(axe, state, Position.Offlane, Threat.Auto);
-            Check(advice.Buy.ItemKey == "blade_mail" && advice.Buy.Category == "По результатам твоих игр",
+            Check(advice.Buy.ItemKey == "blade_mail" && advice.Buy.Category == Loc.T("From your matches", "За результатами твоїх ігор"),
                 "Positive outcome evidence promotes Blade Mail over the default Blink");
-            Check(advice.Buy.Evidence?.Contains("2 побед / 0 пораж.") == true
-                && advice.Action != "Смени маршрут фарма", "Advice explains its actual evidence without farm nagging");
+            Check(advice.Buy.Evidence?.Contains(Loc.T("2W / 0L", "2 пер. / 0 пор.")) == true
+                && advice.Action != Loc.T("Change farm route", "Зміни маршрут фарму"), "Advice explains its actual evidence without farm nagging");
             var matched = history.Evidence(state, Position.Offlane, "blade_mail", [lion.Key]);
             Check(matched.OpponentMatched && matched.WithCount == 2 && matched.WithoutCount == 2,
                 "Opponent matching requires usable comparison groups on both sides");
@@ -184,7 +184,7 @@ static class OutcomeLearningTests
             var advice = coach.Explain(axe, state, Position.Offlane, Threat.Magic);
             Check(advice.Buy.ItemKey == "black_king_bar",
                 "Losing games with BKB do not remove a defensive answer to current magic danger");
-            Check(advice.Buy.Evidence?.Contains("0 побед / 2 пораж.") == true,
+            Check(advice.Buy.Evidence?.Contains(Loc.T("0W / 2L", "0 пер. / 2 пор.")) == true,
                 "Counter advice can show unfavorable history without treating association as causation");
         }
     }

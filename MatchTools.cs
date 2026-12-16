@@ -15,12 +15,15 @@ record Objective(string Name, int First, int Interval, int Last = int.MaxValue)
 
 sealed class MatchTools(Catalog catalog)
 {
-    internal static readonly Objective[] Objectives =
+    internal static Objective[] Objectives =>
     [
-        new("Водяные руны", 120, 120, 240), new("Руна силы", 360, 120),
-        new("Руны богатства", 0, 240), new("Лотосы", 180, 180),
-        new("Святилище мудрости", 420, 420), new("Осадная волна", 300, 300),
-        new("Первый Tormentor", 900, 0)
+        new(Loc.T("Water Runes", "Водяні руни"), 120, 120, 240),
+        new(Loc.T("Power Rune", "Руна сили"), 360, 120),
+        new(Loc.T("Bounty Runes", "Руни багатства"), 0, 240),
+        new(Loc.T("Lotuses", "Лотоси"), 180, 180),
+        new(Loc.T("Shrine of Wisdom", "Святилище мудрості"), 420, 420),
+        new(Loc.T("Siege Wave", "Осадна хвиля"), 300, 300),
+        new(Loc.T("First Tormentor", "Перший Tormentor"), 900, 0)
     ];
     private readonly Queue<(int Clock, int Gold, int? Hits)> economy = new();
     private readonly List<(int Clock, string[] Nearby)> deaths = [];
@@ -80,9 +83,9 @@ sealed class MatchTools(Catalog catalog)
     {
         var objective = ForMode(baseObjective, turbo);
         if (Next(objective, clock) is not int next)
-            return new ToolLine(objective.Name, objective.Interval == 0 ? "Первый тайминг прошёл" : "Первые два тайминга прошли");
+            return new ToolLine(objective.Name, objective.Interval == 0 ? Loc.T("First timing passed", "Перший таймінг минув") : Loc.T("First two timings passed", "Перші два таймінги минули"));
         int wait = next - clock;
-        return new ToolLine(objective.Name, wait == 0 ? $"Сейчас · {Clock(next)}" : $"{Clock(next)} · через {Clock(wait)}", wait <= 20);
+        return new ToolLine(objective.Name, wait == 0 ? Loc.T($"Now · {Clock(next)}", $"Зараз · {Clock(next)}") : Loc.T($"{Clock(next)} · in {Clock(wait)}", $"{Clock(next)} · через {Clock(wait)}"), wait <= 20);
     }).ToArray();
 
     public string Upcoming(int clock, bool turbo)
@@ -90,22 +93,22 @@ sealed class MatchTools(Catalog catalog)
         var next = Objectives.Select(baseObjective => ForMode(baseObjective, turbo))
             .Select(o => (o.Name, At: Next(o, clock))).Where(o => o.At - clock is >= 0 and <= 18)
             .OrderBy(o => o.At).FirstOrDefault();
-        return next.At is int at ? at == clock ? $"{next.Name} · сейчас" : $"{next.Name} · через {at - clock} с" : "";
+        return next.At is int at ? at == clock ? Loc.T($"{next.Name} · now", $"{next.Name} · зараз") : Loc.T($"{next.Name} · in {at - clock}s", $"{next.Name} · через {at - clock} с") : "";
     }
 
     private static Objective ForMode(Objective objective, bool turbo)
     {
         if (!turbo) return objective;
-        return objective.Name switch
+        return (objective.First, objective.Interval) switch
         {
-            "Лотосы" or "Святилище мудрости" => objective with { First = objective.First / 2, Interval = objective.Interval / 2 },
-            "Первый Tormentor" => objective with { First = 450 },
+            (180, 180) or (420, 420) => objective with { First = objective.First / 2, Interval = objective.Interval / 2 },
+            (900, 0) => objective with { First = 450 },
             _ => objective
         };
     }
 
     private static int? Next(Objective objective, int clock) =>
-        objective.Name == "Осадная волна" && clock >= 1800
+        objective.First == 300 && objective.Interval == 300 && clock >= 1800
             ? (objective with { First = 1800, Interval = 150 }).Next(clock)
             : objective.Next(clock);
 
@@ -120,10 +123,11 @@ sealed class MatchTools(Catalog catalog)
         }
         string timing = advice?.Buy.Shortfall is > 0 and int missing && goldRate is > 0 and int perMinute
             ? $"{advice.Buy.Title} · ≈ {Clock((int)Math.Min(35999, Math.Ceiling(missing * 60.0 / perMinute)))}"
-            : advice is null ? "Жду совет по покупке"
-            : advice.Buy.Detail.StartsWith("Хватает") ? $"{advice.Buy.Title} · золота хватает"
+            : advice is null ? Loc.T("Waiting for buy advice", "Очікую на пораду щодо купівлі")
+            : advice.Buy.Detail.StartsWith("Хватает") || advice.Buy.Detail.StartsWith("Enough gold") || advice.Buy.Detail.StartsWith("Вистачає")
+                ? Loc.T($"{advice.Buy.Title} · enough gold", $"{advice.Buy.Title} · золота вистачає")
             : advice.Buy.Shortfall is not > 0 ? advice.Buy.Detail
-            : $"До {advice.Buy.Title} не хватает {advice.Buy.Shortfall:N0} зол.";
+            : Loc.T($"Need {advice.Buy.Shortfall:N0} more gold for {advice.Buy.Title}", $"До {advice.Buy.Title} бракує {advice.Buy.Shortfall:N0} зол.");
         int? cost = state.BuybackCost > 0 ? state.BuybackCost : buybackCost;
         int? spendable = cost is int price && state.Gold is int gold ? Math.Max(0, gold - price) : null;
         var nearby = Nearby(state, 1450).ToArray();
@@ -133,42 +137,48 @@ sealed class MatchTools(Catalog catalog)
         string[] saves = ["black_king_bar", "ghost", "force_staff", "hurricane_pike", "manta", "cyclone", "wind_waker", "glimmer_cape", "lotus_orb", "guardian_greaves", "pavise", "solar_crest"];
         string ready = string.Join(", ", saves.Where(k => state.ReadyItems?.Contains(k) == true).Select(ItemName));
         string recharge = string.Join(", ", saves.Where(k => state.Cooldowns?.GetValueOrDefault(k) > 0)
-            .Select(k => $"{ItemName(k)} {state.Cooldowns![k]}с"));
+            .Select(k => Loc.T($"{ItemName(k)} {state.Cooldowns![k]}s", $"{ItemName(k)} {state.Cooldowns![k]}с")));
+        string hitsDelta = lastHits is int delta
+            ? Loc.T($" · +{delta} in {clock - first.Clock}s", $" · +{delta} за {clock - first.Clock} с")
+            : "";
         return
         [
-            new("Добивания", state.LastHits is int total && clock > 0
-                ? $"{total} · {total * 60.0 / clock:0.0}/мин{(lastHits is int delta ? $" · +{delta} за {clock - first.Clock} с" : "")}" : "Жду данные"),
-            new("Темп накопления", goldRate is int rate ? $"{rate:+#;-#;0} зол./мин с учётом трат" : "Нужно 25 с данных"),
-            new("До покупки", timing),
-            new("Выкуп", state.BuybackCooldown > 0 ? $"Готов через {Clock(state.BuybackCooldown.Value)}"
-                : state.BuybackCooldown != 0 || spendable is null ? "Жду цену и кулдаун"
-                : state.Gold < cost ? $"Не хватает {cost - state.Gold:N0} зол."
-                : $"{cost:N0} зол. · после резерва {spendable:N0}"),
-            new("Место в инвентаре", activeSlots.HasValue ? $"{activeSlots}/6 занято" : "Жду слоты", activeSlots == 6),
-            new("Число героев рядом", state.Alive == true && Team(state) > 0 && state.X.HasValue && state.Y.HasValue && state.Units is not null
-                ? $"{own} своих · {enemy} видимых врагов" : "Жду данные карты", state.Alive == true && enemy > own),
-            new("Сейвы", ready.Length > 0 ? $"Готовы: {ready}" : recharge.Length > 0 ? recharge : "Готовых сейвов в данных нет"),
-            new("Телепорт", state.TeleportCharges is int charges ? $"{charges} шт. · {(state.TeleportReady ? "готов" : "сейчас недоступен")}" : "Жду данные", state.TeleportCharges == 0),
-            new("Обзор и детект", state.Vision is { } vision
-                ? $"{vision.Observers} Observer · {vision.Sentries} Sentry · {vision.Dust} Dust{(vision.Gem ? " · Gem" : "")}" : "Жду активные слоты")
+            new(Loc.T("Last hits", "Добивання"), state.LastHits is int total && clock > 0
+                ? $"{total} · {total * 60.0 / clock:0.0}/{Loc.T("min", "хв")}{hitsDelta}"
+                : Loc.T("Waiting for data", "Очікую дані")),
+            new(Loc.T("Gold pace", "Темп накопичення"), goldRate is int rate
+                ? Loc.T($"{rate:+#;-#;0} gold/min incl. spending", $"{rate:+#;-#;0} зол./хв з урахуванням витрат")
+                : Loc.T("Need 25s of data", "Потрібно 25 с даних")),
+            new(Loc.T("Until purchase", "До покупки"), timing),
+            new(Loc.T("Buyback", "Викуп"), state.BuybackCooldown > 0 ? Loc.T($"Ready in {Clock(state.BuybackCooldown.Value)}", $"Готовий через {Clock(state.BuybackCooldown.Value)}")
+                : state.BuybackCooldown != 0 || spendable is null ? Loc.T("Waiting for cost and cooldown", "Очікую ціну й перезарядку")
+                : state.Gold < cost ? Loc.T($"Need {cost - state.Gold:N0} more gold", $"Бракує {cost - state.Gold:N0} зол.")
+                : Loc.T($"{cost:N0} gold · {spendable:N0} spare after reserve", $"{cost:N0} зол. · після резерву {spendable:N0}")),
+            new(Loc.T("Inventory slots", "Місце в інвентарі"), activeSlots.HasValue ? Loc.T($"{activeSlots}/6 used", $"{activeSlots}/6 зайнято") : Loc.T("Waiting for slots", "Очікую слоти"), activeSlots == 6),
+            new(Loc.T("Nearby heroes", "Герої поруч"), state.Alive == true && Team(state) > 0 && state.X.HasValue && state.Y.HasValue && state.Units is not null
+                ? Loc.T($"{own} allies · {enemy} visible enemies", $"{own} своїх · {enemy} видимих ворогів") : Loc.T("Waiting for map data", "Очікую дані карти"), state.Alive == true && enemy > own),
+            new(Loc.T("Saves", "Сейви"), ready.Length > 0 ? Loc.T($"Ready: {ready}", $"Готові: {ready}") : recharge.Length > 0 ? recharge : Loc.T("No ready saves in data", "Готових сейвів у даних немає")),
+            new(Loc.T("Teleport", "Телепорт"), state.TeleportCharges is int charges ? Loc.T($"{charges} · {(state.TeleportReady ? "ready" : "unavailable now")}", $"{charges} шт. · {(state.TeleportReady ? "готовий" : "зараз недоступний")}") : Loc.T("Waiting for data", "Очікую дані"), state.TeleportCharges == 0),
+            new(Loc.T("Vision & detection", "Огляд і детект"), state.Vision is { } vision
+                ? $"{vision.Observers} Observer · {vision.Sentries} Sentry · {vision.Dust} Dust{(vision.Gem ? " · Gem" : "")}" : Loc.T("Waiting for active slots", "Очікую активні слоти"))
         ];
     }
 
     public ToolLine[] Recap()
     {
-        var recent = deaths.TakeLast(5).Select(e => $"{Clock(e.Clock)} · {(e.Nearby.Length > 0 ? string.Join(", ", e.Nearby) : "рядом никого не было видно")}");
+        var recent = deaths.TakeLast(5).Select(e => $"{Clock(e.Clock)} · {(e.Nearby.Length > 0 ? string.Join(", ", e.Nearby) : Loc.T("no enemies visible nearby", "поруч нікого не було видно"))}");
         var repeated = deaths.SelectMany(e => e.Nearby).GroupBy(x => x).Where(g => g.Count() > 1)
             .OrderByDescending(g => g.Count()).ThenBy(g => g.Key).Take(4).Select(g => $"{g.Key} ×{g.Count()}");
         var items = acquisitions.TakeLast(6).Select(e => $"{Clock(e.Clock)} · {e.Item}");
         return
         [
-            new("Смерти в записи", deaths.Count == 0 ? "Пока нет" : $"{deaths.Count} наблюдалось\n{string.Join("\n", recent)}"),
-            new("Часто были рядом", TextOr(repeated, "Пока нет повторов")),
-            new("Появление крупных предметов", TextOr(items, "Пока нет изменений закупа"))
+            new(Loc.T("Recorded deaths", "Смерті в записі"), deaths.Count == 0 ? Loc.T("None yet", "Поки немає") : Loc.T($"{deaths.Count} observed\n{string.Join("\n", recent)}", $"{deaths.Count} зафіксовано\n{string.Join("\n", recent)}")),
+            new(Loc.T("Frequently nearby", "Часто були поруч"), TextOr(repeated, Loc.T("No repeats yet", "Поки немає повторів"))),
+            new(Loc.T("Major items acquired", "Поява великих предметів"), TextOr(items, Loc.T("No purchase changes yet", "Поки немає змін у закупі")))
         ];
     }
 
-    public string Report() => previous is null ? "Пока нет данных матча." : new StringBuilder("Dota Coach · ")
+    public string Report() => previous is null ? Loc.T("No match data yet.", "Поки немає даних матчу.") : new StringBuilder("Dota Coach · ")
         .AppendLine(Name(previous.Hero)).AppendLine(Clock(previous.Seconds ?? 0))
         .AppendJoin(Environment.NewLine + Environment.NewLine, Recap().Select(row => $"{row.Label}\n{row.Value}")).ToString();
 

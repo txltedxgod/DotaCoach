@@ -23,9 +23,13 @@ record ItemEvidence(int Wins, int Losses, int WithoutWins, int WithoutLosses, bo
     public int Score => !Comparable ? 0 : (int)Math.Clamp(Math.Round(12 *
         ((double)Wins / WithCount - (double)WithoutWins / WithoutCount)
         * Math.Min(WithCount, WithoutCount) / (Math.Min(WithCount, WithoutCount) + 2)), -4, 4);
-    public string Describe() => $"К этой минуте: с предметом {Wins} побед / {Losses} пораж., " +
-        $"без него {WithoutWins} побед / {WithoutLosses} пораж. " + (OpponentMatched ? "Есть общий соперник. " : "") +
-        (!Comparable ? "Мало данных для сравнения." : "");
+    public string Describe() => Loc.T(
+        $"By this minute: with item {Wins}W / {Losses}L, without it {WithoutWins}W / {WithoutLosses}L. " +
+        (OpponentMatched ? "Common opponent matched. " : "") +
+        (!Comparable ? "Not enough data to compare." : ""),
+        $"На цю хвилину: з предметом {Wins} пер. / {Losses} пор., без нього {WithoutWins} пер. / {WithoutLosses} пор. " +
+        (OpponentMatched ? "Є спільний суперник. " : "") +
+        (!Comparable ? "Замало даних для порівняння." : ""));
 }
 
 sealed class PlayHistory

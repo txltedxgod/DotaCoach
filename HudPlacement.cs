@@ -80,10 +80,10 @@ static class OverlayWindowNative
         Marshal.SetLastPInvokeError(0);
         int previous = SetWindowLong(window, ExtendedStyle, style | PassThrough);
         int error = Marshal.GetLastPInvokeError();
-        if (previous == 0 && error != 0) throw new Win32Exception(error, "Не удалось пропустить клики через карточку.");
+        if (previous == 0 && error != 0) throw new Win32Exception(error, Loc.T("Failed to make the overlay card click-through.", "Не вдалося зробити картку прозорою для кліків."));
         if (!SetWindowPos(window, 0, 0, 0, 0, 0, NoSize | NoMove | NoZOrder | NoActivate | FrameChanged))
-            throw new Win32Exception(Marshal.GetLastPInvokeError(), "Не удалось обновить стиль окна карточки.");
-        if (!PassesInput(window)) throw new InvalidOperationException("Windows не применила прозрачность карточки для мыши.");
+            throw new Win32Exception(Marshal.GetLastPInvokeError(), Loc.T("Failed to update the overlay card window style.", "Не вдалося оновити стиль вікна картки."));
+        if (!PassesInput(window)) throw new InvalidOperationException(Loc.T("Windows did not apply mouse transparency to the overlay card.", "Windows не застосувала прозорість картки для миші."));
     }
 
     public static bool PassesInput(nint window) => (GetWindowLong(window, ExtendedStyle) & PassThrough) == PassThrough;

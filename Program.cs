@@ -23,8 +23,9 @@ static class Program
         if (args is ["--review-check", var reviewReport])
         {
             var loaded = new MatchReview(MatchReplay.DefaultFolder).Load(catalog, null, CancellationToken.None);
-            File.WriteAllText(reviewReport, $"Читаемых матчей: {loaded.Games.Length}; кадров: {loaded.Games.Sum(game => game.Frames.Length)}; " +
-                $"эпизодов: {loaded.Games.Sum(game => MatchReview.Events(game, catalog).Count())}; пропусков: {loaded.Skipped}");
+            File.WriteAllText(reviewReport, Loc.T(
+                $"Readable matches: {loaded.Games.Length}; frames: {loaded.Games.Sum(game => game.Frames.Length)}; events: {loaded.Games.Sum(game => MatchReview.Events(game, catalog).Count())}; skipped: {loaded.Skipped}",
+                $"Читаних матчів: {loaded.Games.Length}; кадрів: {loaded.Games.Sum(game => game.Frames.Length)}; епізодів: {loaded.Games.Sum(game => MatchReview.Events(game, catalog).Count())}; пропусків: {loaded.Skipped}"));
             return loaded.Games.Length == 0 ? 1 : 0;
         }
         if (args is ["--history-check", var reportFile])
@@ -65,10 +66,15 @@ static class Program
         }
         if (args is ["--self-test", var report])
         {
+            var priorLanguage = Loc.Current;
             try
             {
-                SelfTest(catalog).GetAwaiter().GetResult();
-                File.WriteAllText(report, $"PASS · {catalog.Data.Heroes.Length} heroes and matchup profiles, coaching, match tools, 7.42 schedules, EN/RU auto-accept, autodraft, match review, ready gate, HTTP integration and WAV resources");
+                foreach (var lang in new[] { "en", "uk" })
+                {
+                    Loc.Set(lang);
+                    SelfTest(catalog).GetAwaiter().GetResult();
+                }
+                File.WriteAllText(report, $"PASS · {catalog.Data.Heroes.Length} heroes and matchup profiles, coaching, match tools, 7.42 schedules, EN/UK UI, EN/RU auto-accept, autodraft, match review, ready gate, HTTP integration and WAV resources");
                 return 0;
             }
             catch (Exception error)
@@ -76,6 +82,7 @@ static class Program
                 File.WriteAllText(report, error.ToString());
                 return 1;
             }
+            finally { Loc.Set(priorLanguage); }
         }
         if (args is ["--motion-check", var motionReport])
         {
@@ -207,7 +214,7 @@ static class Program
         Assert(Pick(caught, Threat.Healing).Detail.Contains("Ogre Axe"), "Control overrides offensive draft counter");
         Assert(Pick(caught, Threat.Healing, Position.Support).Detail.Contains("Fluffy Hat"), "Support control response");
         Assert(Pick(caught with { ShoppingControl = false, ShoppingSilence = true }, Threat.Auto).Title.Contains("Eul"), "Observed silence");
-        Assert(Pick(caught with { Seconds = 1700, BuybackCooldown = 0, BuybackCost = 1800, Gold = 1850 }, Threat.Auto).Detail.StartsWith("Копи"), "Reactive purchase respects reserve");
+        Assert(Pick(caught with { Seconds = 1700, BuybackCooldown = 0, BuybackCost = 1800, Gold = 1850 }, Threat.Auto).Detail.StartsWith(Loc.T("Save for", "Збирай на")), "Reactive purchase respects reserve");
         var am = catalog.Find("npc_dota_hero_antimage")!;
         var stalled = lane with { Seconds = 740, UnderPressure = false, LastHits = 12, RecentFarmRate = 1 };
         Assert(coach.Explain(am, stalled, Position.Carry, Threat.Illusions).Buy.Title == "Battle Fury", "Protect farming timing without an imperative route message");
@@ -226,9 +233,9 @@ static class Program
         Assert(React(burst with { Health = 12, WandCharges = 2, ReadyItems = ["magic_stick"] }).Voice == "stick", "Use remaining charges at critical HP");
         var escape = burst with { Hero = am.Key, ReadySpells = ["antimage_blink"] };
         Advice Escape(Status snapshot) => coach.Explain(am, snapshot, Position.Carry, Threat.Auto);
-        Assert(Escape(escape).Action == "Блинк назад" && Escape(escape with { Rooted = true }).Action != "Блинк назад"
-            && Escape(escape with { Silenced = true }).Action != "Блинк назад", "Escape availability");
-        Assert(React(burst with { Health = 47 }).Action == "Сбрось фокус", "Pressure before mana and ultimate cooldown");
+        Assert(Escape(escape).Action == Loc.T("Blink back", "Блінк назад") && Escape(escape with { Rooted = true }).Action != Loc.T("Blink back", "Блінк назад")
+            && Escape(escape with { Silenced = true }).Action != Loc.T("Blink back", "Блінк назад"), "Escape availability");
+        Assert(React(burst with { Health = 47 }).Action == Loc.T("Drop focus", "Скинь фокус"), "Pressure before mana and ultimate cooldown");
         Assert(React(demo with { Mana = 12, MaxMana = 0 }).Voice != "mana", "No mana pool");
         Assert(React(demo with { Mana = 12, ReadyItems = ["clarity"] }).ActionItem == "clarity", "Use Clarity during safe recovery");
         Assert(React(demo with { Seconds = 1800, BuybackCooldown = 0, BuybackCost = 1800, Gold = 1100 }).Buy.Why.Contains(1100.ToString("N0")), "Partial buyback saved");
@@ -236,9 +243,9 @@ static class Program
         var defense = demo with { AncientHp = 3000, TeleportReady = true, UltimateCooldown = 50 };
         siege.Observe(defense, stamp);
         var attacked = siege.Observe(defense with { AncientHp = 2800 }, stamp.AddSeconds(1))!;
-        Assert(React(attacked).Action == "Защити трон" && React(attacked).Why.Contains("Телепорт готов"), "Defend observed Ancient damage");
-        Assert(!React(attacked with { Rooted = true }).Why.Contains("Телепорт готов"), "Root prevents TP call");
-        Assert(React(attacked with { Alive = false, BuybackCooldown = 0, BuybackCost = 500 }).Why.Contains("Выкуп доступен"), "Consider buyback under siege");
+        Assert(React(attacked).Action == Loc.T("Defend the Ancient", "Захисти трон") && React(attacked).Why.Contains(Loc.T("Teleport is ready", "Телепорт готовий")), "Defend observed Ancient damage");
+        Assert(!React(attacked with { Rooted = true }).Why.Contains(Loc.T("Teleport is ready", "Телепорт готовий")), "Root prevents TP call");
+        Assert(React(attacked with { Alive = false, BuybackCooldown = 0, BuybackCost = 500 }).Why.Contains(Loc.T("Buyback is ready", "Викуп доступний")), "Consider buyback under siege");
         Assert(!siege.Observe(defense with { AncientHp = 2800, Seconds = defense.Seconds + 7 }, stamp.AddSeconds(7))!.BaseUnderAttack, "Expire siege");
         Assert(!siege.Observe(defense with { AncientHp = null }, stamp.AddSeconds(8))!.BaseUnderAttack, "Unknown Ancient telemetry");
         using var mapPacket = JsonDocument.Parse("""
@@ -254,7 +261,7 @@ static class Program
         Assert(rotationHistory.Observe(rotationState, stamp)!.Gank is null, "Confirm map signal");
         Assert(rotationHistory.Observe(rotationState, stamp.AddSeconds(1))!.Gank is null, "Brief marker overlap does not trigger a rotation");
         var openGank = rotationHistory.Observe(rotationState, stamp.AddSeconds(2))!;
-        Assert(React(openGank).Action == "Ганг: Sniper · мид" && React(openGank).Why.Contains("Lion"), "Visible target and allied support");
+        Assert(React(openGank).Action == Loc.T("Gank: Sniper · mid", "Ганг: Sniper · мід") && React(openGank).Why.Contains("Lion"), "Visible target and allied support");
         Assert(rotationHistory.Observe(rotationState with { Units = [seenUnits[0]] }, stamp.AddSeconds(3))!.Gank is null, "Drop lost target");
         Assert(TeamMap.Find(rotationState with { Units = [..seenUnits, new("npc_dota_hero_sven", 3, 415, 490)] }) is null, "No local advantage");
         Assert(TeamMap.Find(rotationState with { EnemySightings = [new(new("npc_dota_hero_sven", 3, 500, 500), 847, 3)] }) is null,
@@ -262,7 +269,7 @@ static class Program
         Assert(TeamMap.Find(rotationState with { Units = [..seenUnits, new("npc_dota_badguys_tower1_mid", 3, 400, 490, true)] }) is null, "Exclude visible tower dive");
         Assert(TeamMap.Find(rotationState with { Health = 30 }) is null && TeamMap.Find(rotationState with { Mana = 10 }) is null
             && TeamMap.Find(rotationState with { UnderPressure = true }) is null && TeamMap.Find(rotationState with { X = 6000 }) is null, "Rotation readiness");
-        Assert(TeamMap.Allies(rotationState).Length == 1 && TeamMap.AllySituation(rotationState, seenUnits[0]).Contains("врагов"), "Local player excluded and visible contact shown");
+        Assert(TeamMap.Allies(rotationState).Length == 1 && TeamMap.AllySituation(rotationState, seenUnits[0]).Contains(Loc.T("enemies", "ворогів")), "Local player excluded and visible contact shown");
         Assert(TeamMap.Find(rotationState with { Side = "dire", Hero = "npc_dota_hero_sven", Units = [new("npc_dota_hero_lion",3,120,120),new("npc_dota_hero_axe",2,380,420)] }) is not null, "Dire orientation");
         var rescueHistory = new MatchTelemetry();
         var rescueState = rotationState with { X = -650, Y = -650, ReadyItems = ["glimmer_cape"],
@@ -273,7 +280,7 @@ static class Program
         var converged = rescueHistory.Observe(oneApproached with { Units = [oneApproached.Units[0],
             oneApproached.Units[1], oneApproached.Units[2] with { X = 900 }] }, stamp.AddSeconds(2))!;
         Assert(React(converged).ActionItem == "glimmer_cape" && React(converged).Action.Contains("Lion"), "Approach and ready save");
-        Assert(React(converged with { ReadyItems = [], ReadySpells = ["axe_berserkers_call"] }).Action.Contains("Проверь подход"), "Conditional counter-initiation");
+        Assert(React(converged with { ReadyItems = [], ReadySpells = ["axe_berserkers_call"] }).Action.Contains(Loc.T("Check approach", "Перевір підхід")), "Conditional counter-initiation");
         var closeBuy = openGank with { InventoryKnown = true, Items = ["phase_boots"], Gold = 2050 };
         Assert(coach.Explain(axe, closeBuy, Position.Carry, Threat.Auto).Action.Contains("200"), "Price of leaving a nearly complete Blink");
         var follow = new RotationFollowup();
@@ -281,11 +288,11 @@ static class Program
         var moving = openGank with { X = -810, Y = -810 };
         follow.Observe(moving, React(moving), stamp.AddSeconds(2), catalog);
         var lost = moving with { Units = [seenUnits[0]], Gank = null };
-        Assert(follow.Observe(lost, React(lost), stamp.AddSeconds(3), catalog).Action != "Перепроверь ганг", "One missing packet cannot cancel a rotation");
-        Assert(follow.Observe(lost, React(lost), stamp.AddSeconds(4), catalog) is { Action: "Перепроверь ганг", Voice: null, Urgent: false },
+        Assert(follow.Observe(lost, React(lost), stamp.AddSeconds(3), catalog).Action != Loc.T("Re-evaluate gank", "Перевір ганг"), "One missing packet cannot cancel a rotation");
+        Assert(follow.Observe(lost, React(lost), stamp.AddSeconds(4), catalog) is { Voice: null, Urgent: false } reassessed && reassessed.Action == Loc.T("Re-evaluate gank", "Перевір ганг"),
             "Sustained loss of visibility yields a quiet, conditional cue");
-        Assert(follow.Observe(lost, React(lost), stamp.AddSeconds(7), catalog).Action != "Перепроверь ганг", "Only one reassessment episode");
-        Assert(new RotationFollowup().Observe(lost,React(lost),stamp,catalog).Action != "Перепроверь ганг", "No unoffered reassessment");
+        Assert(follow.Observe(lost, React(lost), stamp.AddSeconds(7), catalog).Action != Loc.T("Re-evaluate gank", "Перевір ганг"), "Only one reassessment episode");
+        Assert(new RotationFollowup().Observe(lost,React(lost),stamp,catalog).Action != Loc.T("Re-evaluate gank", "Перевір ганг"), "No unoffered reassessment");
         var keyed = converged with { ReadySlots = [null, "glimmer_cape", null, null, null, null] };
         string[] labels = ["Z","X","C","V","B","N"];
         Assert(ItemBinding.Apply(React(keyed), keyed, labels).Action.StartsWith("[X]"), "Key follows slot");
@@ -296,10 +303,10 @@ static class Program
             var j = new DecisionJournal(scratchLog);
             j.Observe("test",openGank,React(openGank),Position.Offlane,Threat.Auto);
             j.Observe("test",openGank with { Seconds = 855 },React(openGank),Position.Offlane,Threat.Auto);
-            j.Rate(j.Read().Single(),"Поздно");
+            j.Rate(j.Read().Single(), Loc.T("Late", "Запізно"));
             j.End();
             var reviewed = new DecisionJournal(scratchLog).Read().Single();
-            Assert(reviewed.End == 855 && reviewed.Rating == "Поздно" && reviewed.Evidence.Contains("здоровье"), "Journal survives restart and deduplicates");
+            Assert(reviewed.End == 855 && reviewed.Rating == Loc.T("Late", "Запізно") && reviewed.Evidence.Contains(Loc.T("health", "здоров'я")), "Journal survives restart and deduplicates");
         }
         finally { File.Delete(scratchLog); }
         var tactical = new MatchTelemetry();
@@ -311,8 +318,8 @@ static class Program
         Assert(!rush.Incoming && rush.LossPerSecond >= 20, "A single approach frame cannot establish incoming movement");
         var observedApproach = tactical.Observe(rush, stamp.AddSeconds(2))!;
         Assert(observedApproach.Incoming && React(observedApproach with { Health = 80, UnderPressure = false })
-            is { Action: "Проверь миникарту", Voice: null, Urgent: false }, "Confirmed movement produces a quiet map observation");
-        Assert(React(observedApproach with { Seconds = 16, Health = 80, UnderPressure = false }).Action != "Проверь миникарту",
+            is { Voice: null, Urgent: false } mapCue && mapCue.Action == Loc.T("Check the minimap", "Перевір мінікарту"), "Confirmed movement produces a quiet map observation");
+        Assert(React(observedApproach with { Seconds = 16, Health = 80, UnderPressure = false }).Action != Loc.T("Check the minimap", "Перевір мінікарту"),
             "Opening movements are not treated as an incoming fight");
         Assert(React(rush with { ReadyItems = ["magic_stick"], WandCharges = 9 }).Voice == "stick", "Predict early item use");
         Assert(React(plain with { Health = 49, ReadyItems = ["magic_stick"], WandCharges = 9 }).Voice != "stick", "Stable HP avoids panic");
@@ -323,25 +330,25 @@ static class Program
             tactical.Observe(plain with { Alive = false },stamp.AddSeconds(n*10+1));
         }
         var revived = tactical.Observe(plain,stamp.AddSeconds(22))!;
-        Assert(revived.SilenceDeaths == 2 && React(revived).Buy.Category == "Повторный сайленс", "Death-pattern counter");
-        Assert(React(plain with { ItemLocations = new() { ["black_king_bar"]="тайник" } }).Action.Contains("тайник"), "Wait for delivery");
-        Assert(React(plain with { UltimateCooldown=15 }).Action.Contains("15 с"), "Next resource window");
+        Assert(revived.SilenceDeaths == 2 && React(revived).Buy.Category == Loc.T("Repeated silence", "Повторний сайленс"), "Death-pattern counter");
+        Assert(React(plain with { ItemLocations = new() { ["black_king_bar"]="stash" } }).Action.Contains(Loc.T("stash", "тайник")), "Wait for delivery");
+        Assert(React(plain with { UltimateCooldown=15 }).Action.Contains(Loc.T("15s", "15 с")), "Next resource window");
         var far = new MapUnit("enemy",3,4500,0);
         var walking = TeamMap.Arrival(plain,far);
         var teleport = TeamMap.Arrival(plain with { TeleportReady=true, Units=[new("tower",2,3600,0,true)] },far);
-        Assert(teleport.Seconds < walking.Seconds && teleport.Route.Contains("ТП"), "TP travel estimate");
+        Assert(teleport.Seconds < walking.Seconds && teleport.Route.Contains(Loc.T("TP", "ТП")), "TP travel estimate");
         Assert(BindingImport.Parse("\"Inventory1\" { \"Key\" \"z\" } \"Inventory2QuickCast\" { \"Key\" \"x\" \"Modifier\" \"alt\" }") is ["Z","ALT+X","","","",""], "Steam slot and modifier import");
         var checkDir=Directory.CreateTempSubdirectory("coach-review-").FullName;
         try
         {
             var testJournal=new DecisionJournal(Path.Combine(checkDir,"journal.txt"));
             var use = plain with { Health=16, ReadyItems=["magic_wand"], WandCharges=9,
-                ItemLocations=new(){["magic_wand"]="инвентарь"}, Cooldowns=new(){["magic_wand"]=0} };
+                ItemLocations=new(){["magic_wand"]="inventory"}, Cooldowns=new(){["magic_wand"]=0} };
             testJournal.Observe("practice",use,React(use),Position.Offlane,Threat.Auto);
             var used=use with { Seconds=651, Health=48, ReadyItems=[], WandCharges=null, Cooldowns=new(){["magic_wand"]=12} };
             testJournal.Observe("practice",used,React(used),Position.Offlane,Threat.Auto);
             testJournal.End();
-            Assert(DecisionJournal.Highlights(testJournal.Read()).First().Outcome?.Contains("применён")==true,"Verified item outcome and recap");
+            Assert(DecisionJournal.Highlights(testJournal.Read()).First().Outcome?.Contains(Loc.T("used", "застосовано"))==true,"Verified item outcome and recap");
             var recording=new MatchReplay(checkDir);
             var replayIntel = new MatchIntel(catalog, coach);
             var replayEnemy = catalog.Search("Bloodseeker")!;
@@ -359,7 +366,7 @@ static class Program
             Record(used, stamp.AddSeconds(1));
             var reportPath=Path.Combine(checkDir,"comparison.txt");
             MatchReplay.Compare(Directory.GetFiles(checkDir,"*.jsonl").Single(),reportPath,catalog);
-            Assert(File.ReadAllText(reportPath).Contains("Кадров: 2, отличающихся решений: 0"),"Record and replay two decisions");
+            Assert(File.ReadAllText(reportPath).Contains(Loc.T("Frames: 2, differing decisions: 0", "Кадрів: 2, відмінних рішень: 0")),"Record and replay two decisions");
         }
         finally { foreach (var path in Directory.GetFiles(checkDir)) File.Delete(path); Directory.Delete(checkDir); }
         var danger = demo with { Health = 19, WandCharges = 12, ReadyItems = ["magic_wand"] };
@@ -371,29 +378,29 @@ static class Program
         Assert(coach.Explain(axe, silence, Position.Offlane, Threat.Auto) is { Voice: "bkb", Urgent: true }, "Urgent BKB");
         Assert(coach.Explain(axe, silence with { Stunned = true }, Position.Offlane, Threat.Auto).Voice != "bkb", "Stun blocks BKB prompt");
         Assert(coach.Explain(axe, silence with { ReadyItems = [] }, Position.Offlane, Threat.Auto).Voice != "bkb", "BKB cooldown");
-        Assert(coach.Explain(axe, danger with { Stunned = true }, Position.Offlane, Threat.Auto).Action == "Отойди после стана", "No item command during a stun");
+        Assert(coach.Explain(axe, danger with { Stunned = true }, Position.Offlane, Threat.Auto).Action == Loc.T("Step back after stun", "Відійди після стану"), "No item command during a stun");
         var late = demo with
         {
             Seconds = 1600, BuybackCooldown = 0, BuybackCost = 1800, Gold = 2450, Items = ["phase_boots"]
         };
         var buyback = coach.Explain(axe, late, Position.Offlane, Threat.Auto);
-        Assert(buyback.Action == "Оставь золото на выкуп" && buyback.Buy.Title == "Blink Dagger"
+        Assert(buyback.Action == Loc.T("Save gold for buyback", "Залиш золото на викуп") && buyback.Buy.Title == "Blink Dagger"
             && buyback.Buy.Detail.Contains(1600.ToString("N0")) && buyback.Why.Contains("650"), "Buyback reserve limits spending");
         Assert(coach.Explain(axe, demo with { Items = ["phase_boots", "wind_waker"] },
             Position.Offlane, Threat.Silence).Buy.Title == "Blink Dagger", "Owned Wind Waker already covers Eul's");
-        Assert(coach.Explain(axe, demo with { Harassed = true }, Position.Offlane, Threat.Auto).Action == "На ближайший размен",
+        Assert(coach.Explain(axe, demo with { Harassed = true }, Position.Offlane, Threat.Auto).Action == Loc.T("For the next trade", "На найближчий розмін"),
             "Laning advice ends after laning");
-        Assert(coach.Explain(axe, demo with { Seconds = 420, Harassed = true }, Position.Offlane, Threat.Auto).Action == "Сохрани линию",
+        Assert(coach.Explain(axe, demo with { Seconds = 420, Harassed = true }, Position.Offlane, Threat.Auto).Action == Loc.T("Hold the lane", "Збережи лінію"),
             "Repeated harass yields recovery and lane advice");
-        Assert(coach.Explain(axe, demo with { RecentControls = 2 }, Position.Offlane, Threat.Auto).Action == "Следующий заход из укрытия",
+        Assert(coach.Explain(axe, demo with { RecentControls = 2 }, Position.Offlane, Threat.Auto).Action == Loc.T("Engage from cover next time", "Наступний захід з укриття"),
             "Repeated control yields positioning advice");
-        Assert(coach.Explain(axe, demo with { LastHits = 17, RecentFarmRate = 1.0 }, Position.Offlane, Threat.Auto).Action != "Смени маршрут фарма",
+        Assert(coach.Explain(axe, demo with { LastHits = 17, RecentFarmRate = 1.0 }, Position.Offlane, Threat.Auto).Action != Loc.T("Change farm route", "Зміни маршрут фарму"),
             "One slow interval cannot produce an imperative farming route");
-        Assert(coach.Explain(axe, demo with { LastHits = 17, RecentFarmRate = 1.0 }, Position.Support, Threat.Auto).Action != "Смени маршрут фарма",
+        Assert(coach.Explain(axe, demo with { LastHits = 17, RecentFarmRate = 1.0 }, Position.Support, Threat.Auto).Action != Loc.T("Change farm route", "Зміни маршрут фарму"),
             "Support is not held to core farm pace");
-        Assert(coach.Explain(axe, demo with { RecentFarmRate = 5, LastHits = 55 }, Position.Offlane, Threat.Auto).Action != "Смени маршрут фарма",
+        Assert(coach.Explain(axe, demo with { RecentFarmRate = 5, LastHits = 55 }, Position.Offlane, Threat.Auto).Action != Loc.T("Change farm route", "Зміни маршрут фарму"),
             "Recovered farm pace clears warning");
-        Assert(MatchIntel.Area(demo) == "лёгкая линия" && MatchIntel.Area(demo with { Side = "dire" }) == "сложная линия"
+        Assert(MatchIntel.Area(demo) == MatchIntel.AreaSafelane && MatchIntel.Area(demo with { Side = "dire" }) == MatchIntel.AreaOfflane
             && MatchIntel.Area(demo with { X = null }) is null, "Lane inference");
         var intel = new MatchIntel(catalog, coach);
         CheckPhysicalMatchups(catalog, coach, intel);
@@ -487,7 +494,7 @@ static class Program
             """);
         var observed = Gsi.Parse(itemsPacket.RootElement);
         Assert(observed is { WandCharges: 1, TeleportCharges: 0 }, "Only ready stick charges count and explicit empty TP is zero");
-        Assert(coach.Explain(axe, observed!, Position.Offlane, Threat.Auto).Action == "Пополнить телепорт", "Empty TP triggers warning");
+        Assert(coach.Explain(axe, observed!, Position.Offlane, Threat.Auto).Action == Loc.T("Restock TP scroll", "Поповни телепорт"), "Empty TP triggers warning");
         Assert((await http.PostAsJsonAsync("/dota", new
         {
             auth = new { token }, map = new { clock_time = 610, game_state = "DOTA_GAMERULES_STATE_DISCONNECT" },
@@ -529,9 +536,10 @@ static class Program
             "Track visible map enemies without draft and preserve encounter across death");
         var fight = intel.Analyze(venge, death, Position.Mid, Threat.Auto, []);
         Assert(fight.Focus == attacker && fight.Priority == Threat.Physical
-            && fight.ThreatEvidence.Contains("потере здоровья"), "Physical threat from recent encounter without claiming a killer");
+            && fight.ThreatEvidence.Contains(Loc.T("health loss", "втрати здоров'я")), "Physical threat from recent encounter without claiming a killer");
         var deathPurchase = coach.Explain(venge, death, fight.Role, fight.Priority, fight.Focus, fight.Matchups).Buy;
-        Assert(deathPurchase is { Title: ghost, Purpose: not null, Evidence: "Здоровье 66% → 0% за 2 с. Рядом: Juggernaut, Queen of Pain." },
+        Assert(deathPurchase is { Title: ghost, Purpose: not null }
+            && deathPurchase.Evidence == Loc.T("Health 66% → 0% in 2s. Nearby: Juggernaut, Queen of Pain.", "Здоров'я 66% → 0% за 2 с. Поруч: Juggernaut, Queen of Pain."),
             "Mid Venge receives a physical save with measured health loss and nearby opponent");
 
         var spread = new MatchTelemetry();
@@ -539,11 +547,11 @@ static class Program
         spread.Observe(state with { Health = 69 }, time.AddSeconds(1));
         var burst = spread.Observe(state with { Health = 34, Seconds = 1203 }, time.AddSeconds(2))!;
         var burstBuy = Against(venge, burst, Position.Mid, attacker).Buy;
-        Assert(burstBuy.Evidence == "Здоровье 82% → 34% за 2 с. Рядом: Juggernaut, Queen of Pain.",
+        Assert(burstBuy.Evidence == Loc.T("Health 82% → 34% in 2s. Nearby: Juggernaut, Queen of Pain.", "Здоров'я 82% → 34% за 2 с. Поруч: Juggernaut, Queen of Pain."),
             "Purchase shows short-window net HP loss across consecutive packets");
-        Assert(Against(venge, burst with { Seconds = 1294 }, Position.Mid, attacker).Buy.Evidence?.Contains("Здоровье") != true,
+        Assert(Against(venge, burst with { Seconds = 1294 }, Position.Mid, attacker).Buy.Evidence?.Contains(Loc.T("Health", "Здоров'я")) != true,
             "Do not show stale purchase evidence");
-        Assert(Against(venge, state, Position.Mid, attacker).Buy.Evidence?.Contains("Здоровье") != true,
+        Assert(Against(venge, state, Position.Mid, attacker).Buy.Evidence?.Contains(Loc.T("Health", "Здоров'я")) != true,
             "A manually chosen opponent alone does not establish health loss");
         Assert(Against(venge, state with { Gold = 497 }, Position.Support, attacker).Buy is { Title: ghost, Shortfall: 1003 },
             "Budget gives exact remaining gold for a standalone save");
@@ -686,30 +694,30 @@ static class Program
             coach.Explain(hero, sample, role, Threat.Auto, opening: new(enemies, named, lane));
 
         var forecast = Plan(axe, state, Position.Offlane, [juggernaut.Id], []);
-        Assert(forecast.Action.Contains($"вероятно {juggernaut.Name}"), "Draft suggestion is marked as a prediction");
+        Assert(forecast.Action.Contains(Loc.T($"likely {juggernaut.Name}", $"імовірно {juggernaut.Name}")), "Draft suggestion is marked as a prediction");
         var physical = Plan(axe, state, Position.Offlane, [juggernaut.Id], [juggernaut.Id]);
-        Assert(physical is { Laning: true } && physical.Action.Contains("Верх") && physical.Action.Contains(juggernaut.Name)
+        Assert(physical is { Laning: true } && physical.Action.Contains(Loc.T("Top", "Верх")) && physical.Action.Contains(juggernaut.Name)
             && physical.Buy.Detail.Contains("Ring of Protection") && physical.Buy.Detail.Contains("Quelling Blade")
-            && physical.Why.Contains("сближение"), "Radiant Axe opening against a melee gap closer");
+            && physical.Why.Contains(Loc.T("gap-close", "зближення")), "Radiant Axe opening against a melee gap closer");
         var magic = Plan(axe, state, Position.Mid, [zeus.Id], [zeus.Id]);
-        Assert(magic.Action.StartsWith("Мид") && magic.Buy.Detail.Contains("Magic Stick")
-            && magic.Why.Contains("сбоку"), "Mid starter and positioning against spell spam");
+        Assert(magic.Action.StartsWith(Loc.T("Mid", "Мід")) && magic.Buy.Detail.Contains("Magic Stick")
+            && magic.Why.Contains(Loc.T("to the side", "збоку")), "Mid starter and positioning against spell spam");
         var spent = Plan(axe, state with { Gold = 140, Items = ["tango", "ring_of_protection"] },
             Position.Offlane, [juggernaut.Id], [juggernaut.Id]);
         Assert(!spent.Buy.Detail.Contains("Tango") && !spent.Buy.Detail.Contains("Ring of Protection")
-            && spent.Buy.Category == "100 из 140 зол.", "Respect purchased items and remaining gold");
+            && spent.Buy.Category == Loc.T("100 of 140g", "100 з 140 зол."), "Respect purchased items and remaining gold");
         var support = Plan(venge, state with { Hero = venge.Key, Side = "dire" }, Position.Support, [], [], OpeningLane.Off);
-        Assert(support.Action.StartsWith("Низ") && support.Buy.Detail.Contains("Observer Ward")
+        Assert(support.Action.StartsWith(Loc.T("Bot", "Низ")) && support.Buy.Detail.Contains("Observer Ward")
             && !support.Buy.Detail.Contains("Quelling Blade"), "Dire support can choose position four");
         var visible = state with
         {
             Seconds = 46, Level = 2, Units = [new(pudge.Key, 3, -3000, 5500), new(juggernaut.Key, 3, 5600, -3800)]
         };
         var updated = Plan(axe, visible, Position.Offlane, [juggernaut.Id], [juggernaut.Id]);
-        Assert(updated.Action.Contains("на линии Pudge") && !updated.Action.Contains(juggernaut.Name) && updated.Why.Contains("Hook")
-            && updated.Buy.Title != "Стартовый закуп", "Visible lane opponents supersede the estimate after opening");
+        Assert(updated.Action.Contains(Loc.T("in lane Pudge", "на лінії Pudge")) && !updated.Action.Contains(juggernaut.Name) && updated.Why.Contains("Hook")
+            && updated.Buy.Title != Loc.T("Starting items", "Стартовий закуп"), "Visible lane opponents supersede the estimate after opening");
         Assert(Plan(axe, state with { Seconds = 181 }, Position.Offlane, [], []).Laning == false, "Opening advice expires");
-        Assert(Plan(axe, state with { Side = null, Gold = null }, Position.Offlane, [], []).Buy.Category.Contains("пример бюджета"),
+        Assert(Plan(axe, state with { Side = null, Gold = null }, Position.Offlane, [], []).Buy.Category.Contains(Loc.T("budget est.", "приклад бюджету")),
             "Mark an estimated budget when the game has no gold data");
     }
 
@@ -734,7 +742,7 @@ static class Program
             "Autopick recommendations respect role and occupied heroes");
         var banTargets = intel.SuggestBans(new(null, allies, [], [], true), Position.Mid, storm.Id);
         Assert(banTargets.Length == 3 && banTargets.All(item => item.Hero.Id != storm.Id && !allies.Contains(item.Hero.Id))
-            && banTargets[0].Score >= banTargets[^1].Score && banTargets[0].Fit == "опасная угроза",
+            && banTargets[0].Score >= banTargets[^1].Score && banTargets[0].Fit == Loc.T("high-risk threat", "небезпечна загроза"),
             "Autoban recommendations rank uncovered threats and exclude the selected pick");
 
         using var select = JsonDocument.Parse("""
@@ -753,11 +761,11 @@ static class Program
             && Gsi.Parse(strategy.RootElement)?.Gold == 550, "Read visible strategy picks and split gold");
         var mid = SettingsWindow.DemoState(storm) with { Seconds = 25, Gold = 600, Items = [], Level = 1, LastHits = 0 };
         var start = coach.Explain(storm, mid, Position.Mid, Threat.Auto, opening: new([], []));
-        Assert(start.Buy.Title == "Стартовый закуп" && start.Buy.Why.Contains("Bottle") && !start.Buy.Detail.Contains("Quelling Blade"),
+        Assert(start.Buy.Title == Loc.T("Starting items", "Стартовий закуп") && start.Buy.Why.Contains("Bottle") && !start.Buy.Detail.Contains("Quelling Blade"),
             "Ranged mid keeps an early Bottle budget");
         var full = coach.Explain(axe, mid with { Hero = axe.Key, OccupiedSlots = 6 }, Position.Offlane,
             Threat.Auto, opening: new([], []));
-        Assert(full.Buy.Category.StartsWith("0 из"), "Full inventory gets no extra starter shopping");
+        Assert(full.Buy.Category.StartsWith(Loc.T("0 of", "0 з")), "Full inventory gets no extra starter shopping");
     }
 
     private static void CheckAutoDraft(Catalog catalog)
@@ -894,10 +902,10 @@ static class Program
         Poll(430, turbo with { Bans = [11, 12] });
         Assert(clicks.Count == 5, "A banned Shadow Fiend gets no input");
         gameDraft.Poll(turbo with { Bans = [11] }, 2, now, now.AddMilliseconds(475), false, () => { });
-        Assert(clicks.Count == 5 && gameDraft.Status.Contains("забанен", StringComparison.Ordinal),
+        Assert(clicks.Count == 5 && gameDraft.Status.Contains(Loc.T("banned", "забанений"), StringComparison.Ordinal),
             "A new draft reports that Shadow Fiend is unavailable before sending any clicks");
         gameDraft.Poll(turbo, 2, now, now.AddMilliseconds(520), false, () => { });
-        Assert(clicks.Count == 5 && gameDraft.Status.Contains("вручную", StringComparison.Ordinal),
+        Assert(clicks.Count == 5 && gameDraft.Status.Contains(Loc.T("manually", "вручну"), StringComparison.Ordinal),
             "The player keeps control even if a later packet omits the reported ban");
 
         gameDraft.Poll(turbo, 3, now, now.AddMilliseconds(565), false, () => { });
@@ -905,7 +913,7 @@ static class Program
             "A new match restores the Shadow Fiend attempt");
         for (int ms = 610; ms <= 3000; ms += 45)
             gameDraft.Poll(turbo, 3, now, now.AddMilliseconds(ms), false, () => { });
-        Assert(clicks.Count == 6 && gameDraft.Status.Contains("вручную", StringComparison.Ordinal),
+        Assert(clicks.Count == 6 && gameDraft.Status.Contains(Loc.T("manually", "вручну"), StringComparison.Ordinal),
             "Without an actionable hero in partial GSI, the portrait is never reselected over manual input");
 
         gameDraft.Poll(turbo, 4, now, now.AddMilliseconds(3050), false, () => { });
@@ -913,8 +921,8 @@ static class Program
         gameDraft.Poll(turbo, 4, now, now.AddMilliseconds(3095), false, () => { });
         gameDraft.Poll(turbo, 4, now, now.AddMilliseconds(3600), false, () => { });
         Assert(clicks.Count == 8 && clicks.Last() == (sf.Action!.X, sf.Action.Y)
-            && gameDraft.Status.Contains("вручную", StringComparison.Ordinal)
-            && !gameDraft.Status.Contains("не подтвердился", StringComparison.Ordinal),
+            && gameDraft.Status.Contains(Loc.T("manually", "вручну"), StringComparison.Ordinal)
+            && !gameDraft.Status.Contains(Loc.T("not confirmed", "не підтвердився"), StringComparison.Ordinal),
             "An unchanged pick button also hands control back without another click");
         bool busy = true;
         selected = null;
@@ -983,7 +991,7 @@ static class Program
             clicks.Count(point => point == (sf.Action!.X, sf.Action.Y)) == 1,
             "Brief focus and phase interruptions do not discard the selected SF card");
         Resume(1550, turbo with { SelectingHero = false, Strategy = true }, "npc_dota_hero_nevermore");
-        Assert(resilient.Status.Contains("подтверждён в планировании", StringComparison.Ordinal),
+        Assert(resilient.Status.Contains(Loc.T("confirmed in strategy", "підтверджено в плануванні"), StringComparison.Ordinal),
             "Strategy reports the actual local pick, not merely a sent click");
 
         Assert(AutoStarterBuy.Missing(["tango", "branches", "branches"], ["branches"])
@@ -1031,7 +1039,7 @@ static class Program
                 Seconds = 595, Gold = 2800, Items = ["phase_boots"], LastHits = 27, RecentFarmRate = 1.0, Turbo = false
             };
             var adapted = personalized.Explain(axe, state, Position.Offlane, Threat.Auto);
-            Assert(adapted.Action != "Смени маршрут фарма" && adapted.Buy.Title == "Blink Dagger",
+            Assert(adapted.Action != Loc.T("Change farm route", "Зміни маршрут фарма") && adapted.Buy.Title == "Blink Dagger",
                 "Unknown outcomes do not promote a frequent purchase or nag about farm");
             personalized.OverpricedPurchases = new HashSet<(string, string)> { (axe.Key, "Blade Mail") };
             var expensive = personalized.Explain(axe, state with { Gold = 1500 }, Position.Offlane, Threat.Auto);
@@ -1040,7 +1048,8 @@ static class Program
             Assert(personalized.Explain(axe, state, Position.Offlane, Threat.Auto).Buy.Title == "Blink Dagger",
                 "History can be disabled independently");
             personalized.PersonalBuilds = new Dictionary<string, string[]> { [axe.Key] = ["blade_mail", "blink"] };
-            Assert(personalized.Explain(axe, state, Position.Offlane, Threat.Auto).Buy is { Title: "Blade Mail", Category: "Твой билд" },
+            Assert(personalized.Explain(axe, state, Position.Offlane, Threat.Auto).Buy is { Title: "Blade Mail" } personalBuy
+                && personalBuy.Category == Loc.T("Your build", "Твій білд"),
                 "Pinned plan survives history being disabled");
         }
         finally
@@ -1059,7 +1068,7 @@ static class Program
         var state = SettingsWindow.DemoState(venge) with
         {
             Seconds = 720, Health = 96, Gold = 3100, Items = ["arcane_boots", "glimmer_cape"],
-            ItemLocations = new() { ["glimmer_cape"] = "рюкзак" }
+            ItemLocations = new() { ["glimmer_cape"] = "backpack" }
         };
         var telemetry = new MatchTelemetry();
         var at = DateTime.UtcNow;
@@ -1072,10 +1081,11 @@ static class Program
         Assert(secondFight.Fights is [_, { HealthLoss: 51, Controlled: true }],
             "Remember two distinct exchanges and retain observed disables");
         var save = coach.Explain(venge, secondFight, Position.Support, Threat.Magic).Buy;
-        Assert(save.Evidence?.Contains("2 разменах") == true && save.SaveCheck?.Contains("вне активных слотов") == true,
+        Assert(save.Evidence?.Contains(Loc.T("2 trades", "2 розмiнах")) == true
+            && save.SaveCheck?.Contains(Loc.T("outside active slots", "поза активними слотами")) == true,
             "Explain repeat control and remind about a save outside the active slots");
-        var cooling = secondFight with { ItemLocations = new() { ["glimmer_cape"] = "инвентарь" }, Cooldowns = new() { ["glimmer_cape"] = 9 } };
-        Assert(coach.Explain(venge, cooling, Position.Support, Threat.Magic).Buy.SaveCheck?.Contains("9 с") == true,
+        var cooling = secondFight with { ItemLocations = new() { ["glimmer_cape"] = "inventory" }, Cooldowns = new() { ["glimmer_cape"] = 9 } };
+        Assert(coach.Explain(venge, cooling, Position.Support, Threat.Magic).Buy.SaveCheck?.Contains(Loc.T("9s", "9 с")) == true,
             "Use the actual item cooldown when available");
         Assert(telemetry.Observe(state with { Seconds = 925 }, at.AddSeconds(205))!.Fights is { Length: 0 },
             "Fight memory expires with game time");
@@ -1096,13 +1106,13 @@ static class Program
         var opening = new OpeningContext([lion.Id], [], OpeningLane.Safe);
         Advice Lane(Status sample) => coach.Explain(venge, sample, Position.Support, Threat.Auto, opening: opening);
         var laneFeed = lane with { Units = [new(sven.Key, 2, 4600, -5300)], EnemySightings = [new(local, 474, 3)] };
-        Assert(Lane(laneFeed).Why.Contains("Сейчас его не видно"), "Describe sustained loss of a visible marker");
+        Assert(Lane(laneFeed).Why.Contains(Loc.T("now missing", "Зараз його не видно")), "Describe sustained loss of a visible marker");
         Assert(!Lane(laneFeed with { Units = [], EnemySightings = [new(local, 474, 3)] }).Laning
             && !Lane(laneFeed with { EnemySightings = [new(local, 474)] }).Laning
             && !Lane(laneFeed with { MapFeed = false }).Laning, "No missing enemy from a weak, empty or stale map sample");
-        Assert(Lane(lane with { Units = [local, new(doom.Key, 3, 4750, -5200)] }).Why.Contains("своей Т1"),
+        Assert(Lane(lane with { Units = [local, new(doom.Key, 3, 4750, -5200)] }).Why.Contains(Loc.T("your T1", "своєї Т1")),
             "Alone into two visible enemies, receive a conservative lane plan");
-        Assert(Lane(lane with { Units = [local, new(sven.Key, 2, 4750, -5200)] }).Why.Contains("один видимый враг"),
+        Assert(Lane(lane with { Units = [local, new(sven.Key, 2, 4750, -5200)] }).Why.Contains(Loc.T("one visible enemy", "один видимий ворог")),
             "Lane advice adjusts with visible allied support");
 
         var directory = Directory.CreateTempSubdirectory("coach-adaptive-").FullName;
@@ -1111,7 +1121,7 @@ static class Program
             var journal = new DecisionJournal(Path.Combine(directory, "feedback.jsonl"));
             var warned = state with { Seconds = 720, Health = 42, UnderPressure = true };
             var baseAdvice = coach.Explain(venge, warned, Position.Support, Threat.Auto);
-            foreach (var (rating, id) in new[] { ("Поздно", "1"), ("Поздно", "2"), ("Дорого", "3"), ("Дорого", "4") })
+            foreach (var (rating, id) in new[] { (Loc.T("Late", "Запізно"), "1"), (Loc.T("Late", "Запізно"), "2"), (Loc.T("Costly", "Дорого"), "3"), (Loc.T("Costly", "Дорого"), "4") })
             {
                 journal.Observe(id, state, baseAdvice, Position.Support, Threat.Auto);
                 journal.End();
@@ -1120,7 +1130,7 @@ static class Program
             var style = new DecisionJournal(Path.Combine(directory, "feedback.jsonl")).ReadStyle();
             Assert(style == new CoachingStyle(true, true), "Repeated ratings survive restart and yield bounded personalization");
             var earlier = coach.Explain(venge, warned, Position.Support, Threat.Auto, style: style);
-            Assert(earlier is { Action: "Отойди", Urgent: true } && !baseAdvice.Urgent,
+            Assert(earlier is { Urgent: true } && earlier.Action == Loc.T("Back off", "Відійди") && !baseAdvice.Urgent,
                 "Late ratings warn earlier only under measured pressure");
         }
         finally
@@ -1133,8 +1143,8 @@ static class Program
     private static void CheckMatchTools(Catalog catalog, Coach coach)
     {
         var tools = new MatchTools(catalog);
-        Assert(tools.Timers(240)[0].Attention && tools.Timers(241)[0].Value.Contains("прошли"), "Water rune schedule ends at four minutes");
-        Assert(tools.Upcoming(405, false) == "Святилище мудрости · через 15 с", "Nearest objective cue");
+        Assert(tools.Timers(240)[0].Attention && tools.Timers(241)[0].Value.Contains(Loc.T("passed", "минули")), "Water rune schedule ends at four minutes");
+        Assert(tools.Upcoming(405, false) == Loc.T("Shrine of Wisdom · in 15s", "Святилище мудрості · через 15 с"), "Nearest objective cue");
         Assert(tools.Timers(899)[6].Value.StartsWith("15:00") && tools.Timers(449, true)[6].Value.StartsWith("7:30"),
             "7.42 Tormentor schedule in standard and Turbo");
         Assert(tools.Timers(1801)[5].Value.StartsWith("32:30"), "7.42 late siege creep cadence");
@@ -1163,7 +1173,7 @@ static class Program
         Assert(tools.Recap()[1].Value.Contains("Phantom Assassin ×2") && tools.Report().Contains("Force Staff"),
             "Record enemy proximity, large item pickup and export the report");
         tools.Observe(2, sample);
-        Assert(tools.Recap()[0].Value == "Пока нет", "New match clears recap");
+        Assert(tools.Recap()[0].Value == Loc.T("None yet", "Поки немає"), "New match clears recap");
     }
 
     private static void CheckQuietVoice(Coach coach, Hero hero, Status sample, DateTime now)
@@ -1289,7 +1299,7 @@ static class Program
             nint behind = new System.Windows.Interop.WindowInteropHelper(backdrop).Handle;
             Assert(OverlayWindowNative.Move(behind, work.Left + 70, work.Top + 85), "Position backing test window");
             var target = OverlayWindowNative.ClientViewport(behind)!.Value;
-            overlay.ShowAdvice("Проверка карточки", null);
+            overlay.ShowAdvice(Loc.T("Card check", "Перевірка картки"), null);
             overlay.Show();
             var hwnd = new System.Windows.Interop.WindowInteropHelper(overlay).Handle;
             Assert(OverlayWindowNative.PassesInput(hwnd), "Native layered, transparent and no-activate styles");
@@ -1313,8 +1323,8 @@ static class Program
                 && OverlayWindowNative.HitAt(actual.Left + 20, actual.Top + 20) == behind, "Scaled overlay remains transparent to mouse input");
             Assert(OverlayWindowNative.Foreground == foreground, "Overlay has not stolen focus");
 
-            var slider = Theme.RangeSlider("Размер карточки", 60, 150, 100, 5);
-            backdrop.Content = Theme.SliderField("Размер карточки", slider);
+            var slider = Theme.RangeSlider(Loc.T("Card size", "Розмір картки"), 60, 150, 100, 5);
+            backdrop.Content = Theme.SliderField(Loc.T("Card size", "Розмір картки"), slider);
             backdrop.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
             var track = (System.Windows.Controls.Primitives.Track)slider.Template.FindName("PART_Track", slider);
             slider.Value = 125;
@@ -1400,22 +1410,22 @@ static class Program
             Items = ["power_treads"], Health = 100, Seconds = 330, SkillPoints = 1, Level = 6,
             AbilityLevels = feed.AbilityLevels, UpgradeUltimate = feed.UpgradeUltimate
         };
-        Assert(Explain(state) is { Action: "Проверь следующий ранг Requiem", ShowReason: true }, "Unspent first ultimate rank");
-        Assert(Explain(state with { Level = 5 }).Action == "Прокачай Shadowraze", "Named skill before ultimate");
+        Assert(Explain(state) is { ShowReason: true } ultAdvice && ultAdvice.Action == Loc.T("Check next Requiem rank", "Перевір наступний ранг Requiem"), "Unspent first ultimate rank");
+        Assert(Explain(state with { Level = 5 }).Action == Loc.T("Level Shadowraze", "Прокачай Shadowraze"), "Named skill before ultimate");
         var learned = new Dictionary<string, int>(feed.AbilityLevels!) { ["nevermore_requiem"] = 1 };
         Assert(Explain(state with { Level = 13, AbilityLevels = learned }).Action.Contains("Requiem"),
             "Missed ultimate window remains available on the next level");
-        Assert(Explain(state with { Level = 6, AbilityLevels = learned }).Action == "Прокачай Shadowraze",
+        Assert(Explain(state with { Level = 6, AbilityLevels = learned }).Action == Loc.T("Level Shadowraze", "Прокачай Shadowraze"),
             "Already learned ultimate rank is not repeated");
-        Assert(Explain(state with { Health = 15 }) is { Urgent: true, Action: "Отойди" }, "Danger overrides skill advice");
-        Assert(Explain(state with { Level = 20, AbilityLevels = null }).Action == "Проверь таланты",
+        Assert(Explain(state with { Health = 15 }) is { Urgent: true } urgentExit && urgentExit.Action == Loc.T("Back off", "Відійди"), "Danger overrides skill advice");
+        Assert(Explain(state with { Level = 20, AbilityLevels = null }).Action == Loc.T("Check talents", "Перевір таланти"),
             "Late skill point without ability data");
         var quiet = state with { SkillPoints = 0, UltimateCooldown = null };
-        Assert(Explain(quiet).Action == "Добей следующую волну", "Lane priority");
-        Assert(Explain(quiet with { Seconds = 500 }).Action == "Забери ближайшую безопасную волну", "Post-lane priority");
-        Assert(Explain(quiet with { Seconds = 650, Turbo = true }).Action == "Подготовь следующую цель", "Turbo midgame priority");
-        Assert(Explain(quiet with { Seconds = 1300, UltimateCooldown = 52 }).Action == "Дождись ульта · 52 с", "Midgame cooldown priority");
-        Assert(Explain(quiet with { Seconds = 2200, BuybackCooldown = 100 }).Why.Contains("перезарядке"), "Late-game buyback priority");
+        Assert(Explain(quiet).Action == Loc.T("Last hit the next wave", "Добий наступну хвилю"), "Lane priority");
+        Assert(Explain(quiet with { Seconds = 500 }).Action == Loc.T("Take the nearest safe wave", "Забери найближчу безпечну хвилю"), "Post-lane priority");
+        Assert(Explain(quiet with { Seconds = 650, Turbo = true }).Action == Loc.T("Set up the next objective", "Підготуй наступну ціль"), "Turbo midgame priority");
+        Assert(Explain(quiet with { Seconds = 1300, UltimateCooldown = 52 }).Action == Loc.T("Wait for ultimate · 52s", "Дочекайся ульта · 52 с"), "Midgame cooldown priority");
+        Assert(Explain(quiet with { Seconds = 2200, BuybackCooldown = 100 }).Why.Contains(Loc.T("cooldown", "перезарядці")), "Late-game buyback priority");
     }
 
     private static void Assert(bool condition, string message)

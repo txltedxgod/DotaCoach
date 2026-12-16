@@ -79,7 +79,7 @@ sealed class MatchResults
                         result = result with { GameMode = result.GameMode ?? previous.GameMode };
                     }
                     else if (previous.Source is "gsi" or "opendota")
-                        throw new InvalidDataException("Результат противоречит сохранённому подтверждённому победителю.");
+                        throw new InvalidDataException(Loc.T("Result conflicts with the saved confirmed winner.", "Результат суперечить збереженому підтвердженому переможцю."));
                 }
             }
             string staging = path + ".tmp";
@@ -165,7 +165,9 @@ sealed class MatchResultTracker(string folder)
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException)
         {
             // Keep the participant binding so the next post-game packet can retry an I/O failure.
-            Error = $"Не удалось сохранить результат матча: {error.Message} (0x{error.HResult:X8})";
+            Error = Loc.T(
+                $"Failed to save match result: {error.Message} (0x{error.HResult:X8})",
+                $"Не вдалося зберегти результат матчу: {error.Message} (0x{error.HResult:X8})");
         }
     }
 

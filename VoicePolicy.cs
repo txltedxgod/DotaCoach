@@ -22,7 +22,9 @@ static class VoicePolicy
         }
 
         if (!optionalEnabled || state.Seconds < 180 || advice.Laning || state.UnderPressure) return null;
-        if (advice.Buy.ItemKey is string key && advice.Buy.Detail.StartsWith("Хватает", StringComparison.Ordinal))
+        if (advice.Buy.ItemKey is string key &&
+            (advice.Buy.Detail.StartsWith("Enough", StringComparison.Ordinal) ||
+             advice.Buy.Detail.StartsWith("Вистачає", StringComparison.Ordinal)))
             return new("buy", key, false);
         if (advice.Voice == "cooldown" && state.UltimateCooldown is >= 6 and <= 12)
             return new("cooldown", "ultimate", false);
