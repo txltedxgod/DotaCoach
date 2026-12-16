@@ -69,7 +69,7 @@ sealed class MatchReplay
     public static void Compare(string path, string report, Catalog catalog)
     {
         if (string.Equals(Path.GetFullPath(path),Path.GetFullPath(report),StringComparison.OrdinalIgnoreCase))
-            throw new IOException("Для отчёта сравнения нужен отдельный файл.");
+            throw new IOException(Loc.T("Comparison report requires a separate file.", "Для звіту порівняння потрібен окремий файл."));
         var coach = new Coach(catalog);
         var firstFrame = File.ReadLines(path).Where(line => !string.IsNullOrWhiteSpace(line))
             .Select(line => JsonSerializer.Deserialize<ReplayFrame>(line)).FirstOrDefault(frame => frame is not null);
@@ -82,13 +82,15 @@ sealed class MatchReplay
         var opponents = new EnemyTracker();
         var plan = new RotationFollowup();
         using var output = new StreamWriter(report);
-        output.WriteLine($"История: {coach.History.Matches} других матчей; текущий матч и его фрагменты исключены по ID, если ID известен.");
+        output.WriteLine(Loc.T(
+            $"History: {coach.History.Matches} other matches; current match and its fragments excluded by ID if known.",
+            $"Історія: {coach.History.Matches} інших матчів; поточний матч і його фрагменти виключено за ID, якщо ID відомий."));
         int total = 0, differences = 0, purchases = 0;
         string? lastPurchaseChange = null;
         DateTime previous = default;
         foreach (var line in File.ReadLines(path))
         {
-            var f = JsonSerializer.Deserialize<ReplayFrame>(line) ?? throw new InvalidDataException("Пустой кадр");
+            var f = JsonSerializer.Deserialize<ReplayFrame>(line) ?? throw new InvalidDataException(Loc.T("Empty frame", "Порожній кадр"));
             if (catalog.Find(f.State.Hero) is not Hero hero) continue;
             if ((f.At-previous).TotalSeconds > 3) plan.Reset();
             var state = f.State;
@@ -111,19 +113,25 @@ sealed class MatchReplay
             var a = plan.Observe(state, current, f.At, catalog);
             total++;
             if (a.Action != f.Action)
-            { differences++; output.WriteLine($"{f.State.Seconds} с | {f.Action} → {a.Action}"); }
+            { differences++; output.WriteLine(Loc.T($"{f.State.Seconds}s | {f.Action} → {a.Action}", $"{f.State.Seconds} с | {f.Action} → {a.Action}")); }
             string? purchaseChange = f.Purchase is not null && f.Purchase != a.Buy.Title
                 ? $"{f.Purchase} → {a.Buy.Title}"
                 : f.Purchase is null && a.Buy.Summary is not null ? a.Buy.Title : null;
             if (purchaseChange is not null && purchaseChange != lastPurchaseChange)
             {
                 purchases++;
-                output.WriteLine($"{f.State.Seconds} с | Покупка · {purchaseChange} · {a.Buy.Detail} · {a.Buy.Evidence}");
+                output.WriteLine(Loc.T(
+                    $"{f.State.Seconds}s | Buy · {purchaseChange} · {a.Buy.Detail} · {a.Buy.Evidence}",
+                    $"{f.State.Seconds} с | Покупка · {purchaseChange} · {a.Buy.Detail} · {a.Buy.Evidence}"));
             }
             lastPurchaseChange = purchaseChange;
             previous = f.At;
         }
-        output.WriteLine($"Кадров: {total}, отличающихся решений: {differences}");
-        if (purchases > 0) output.WriteLine($"Эпизодов с новым советом по покупке: {purchases}");
+        output.WriteLine(Loc.T(
+            $"Frames: {total}, differing decisions: {differences}",
+            $"Кадрів: {total}, відмінних рішень: {differences}"));
+        if (purchases > 0) output.WriteLine(Loc.T(
+            $"Episodes with new purchase advice: {purchases}",
+            $"Епізодів із новою порадою щодо покупки: {purchases}"));
     }
 }

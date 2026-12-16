@@ -19,19 +19,19 @@ sealed partial class Coach
         {
             Position.Mid => OpeningLane.Mid,
             Position.Offlane => OpeningLane.Off,
-            Position.Support when state.Seconds >= 20 && MatchIntel.Area(state) == "сложная линия"
+            Position.Support when state.Seconds >= 20 && MatchIntel.Area(state) == MatchIntel.AreaOfflane
                 && TeamMap.Allies(state).Any(ally => LaneAt(state, ally) == OpeningLane.Off) => OpeningLane.Off,
             _ => OpeningLane.Safe
         };
         var laneName = lane switch
         {
-            OpeningLane.Mid => "Мид",
-            OpeningLane.Safe when state.Side == "radiant" => "Низ · лёгкая",
-            OpeningLane.Safe when state.Side == "dire" => "Верх · лёгкая",
-            OpeningLane.Off when state.Side == "radiant" => "Верх · сложная",
-            OpeningLane.Off when state.Side == "dire" => "Низ · сложная",
-            OpeningLane.Safe => "Лёгкая линия",
-            _ => "Сложная линия"
+            OpeningLane.Mid => Loc.T("Mid", "Мід"),
+            OpeningLane.Safe when state.Side == "radiant" => Loc.T("Bot · safelane", "Низ · легка"),
+            OpeningLane.Safe when state.Side == "dire" => Loc.T("Top · safelane", "Верх · легка"),
+            OpeningLane.Off when state.Side == "radiant" => Loc.T("Top · offlane", "Верх · складна"),
+            OpeningLane.Off when state.Side == "dire" => Loc.T("Bot · offlane", "Низ · складна"),
+            OpeningLane.Safe => Loc.T("Safelane", "Легка лінія"),
+            _ => Loc.T("Offlane", "Складна лінія")
         };
         var seen = VisibleLaneEnemies(state, lane);
         var named = context.NamedEnemies.Where(id => id != hero.Id).Select(catalog.Find).OfType<Hero>().Take(2).ToArray();
@@ -45,7 +45,7 @@ sealed partial class Coach
             .Where(enemy => MatchIntel.FitsRole(enemy, expectedRole, DefaultRole(enemy)))
             .OrderByDescending(enemy => DefaultRole(enemy) == expectedRole).Take(1).ToArray();
         var opponents = seen.Length > 0 ? seen : named.Length > 0 ? named : predicted;
-        var label = seen.Length > 0 ? "на линии" : named.Length > 0 ? "по твоей отметке" : "вероятно";
+        var label = seen.Length > 0 ? Loc.T("in lane", "на лінії") : named.Length > 0 ? Loc.T("from your mark", "за твоєю позначкою") : Loc.T("likely", "імовірно");
         var heading = opponents.Length == 0 ? laneName : $"{laneName} · {label} {string.Join(" + ", opponents.Select(enemy => enemy.Name))}";
         var names = opponents.Select(enemy => enemy.Key["npc_dota_hero_".Length..]).ToHashSet();
         var profiles = opponents.Select(catalog.Matchup).ToArray();
@@ -56,25 +56,25 @@ sealed partial class Coach
         bool control = opponents.Any(enemy => catalog.Matchup(enemy).Threats.FirstOrDefault() is Threat.Control or Threat.Piercing or Threat.TargetLock);
 
         string basicPosition = role == Position.Support
-            ? "Займи боковой угол у деревьев на своей стороне волны. Держи кора в радиусе сейва."
-            : lane == OpeningLane.Mid ? "Держи свой хайграунд. На реку спускайся за добиванием, когда выход безопасен."
-            : "Держи волну у своей Т1. Подходи к крипам на добивание с коротким путём назад.";
+            ? Loc.T("Take a side angle near trees on your side of the wave. Keep your core in save range.", "Займи бічний кут біля дерев на своєму боці хвилі. Тримай кора в радіусі сейву.")
+            : lane == OpeningLane.Mid ? Loc.T("Hold your high ground. Step down to the river for last hits when safe.", "Тримай свій хайграунд. На річку спускайся по добивання, коли вихід безпечний.")
+            : Loc.T("Keep the wave near your T1. Step up to creeps for last hits with a short path back.", "Тримай хвилю біля своєї Т1. Підходь до кріпів на добивання з коротким шляхом назад.");
         string position = names switch
         {
-            _ when names.Contains("pudge") => "Стой за своими крипами на стороне башни. Отходи от деревьев, из которых Pudge может дать Hook.",
-            _ when names.Contains("axe") => "Стой сбоку от волны и отходи, когда Axe входит в крипов: так реже заденет Counter Helix.",
-            _ when physicalGapCloser => "Держись со стороны своей башни в радиусе помощи союзника. Оставь контроль на сближение соперника.",
+            _ when names.Contains("pudge") => Loc.T("Stand behind your creeps on the tower side. Stay clear of trees where Pudge can Hook.", "Стій за своїми кріпами з боку вежі. Відходь від дерев, з яких Pudge може дати Hook."),
+            _ when names.Contains("axe") => Loc.T("Stand to the side of the wave and back off when Axe steps into creeps to avoid Counter Helix.", "Стій збоку від хвилі й відходь, коли Axe входить у кріпів: так рідше зачепить Counter Helix."),
+            _ when physicalGapCloser => Loc.T("Stay on your tower side within ally help range. Save control for enemy gap-close.", "Тримайся з боку своєї вежі в радіусі допомоги союзника. Залиш контроль на зближення суперника."),
             _ when names.Overlaps(["lina", "jakiro", "zuus"]) =>
-                "Стой сбоку от своей волны. Так сопернику сложнее задеть тебя и крипов одним прокастом.",
+                Loc.T("Stand to the side of your wave so the enemy can't hit both you and creeps with one nuke.", "Стій збоку від своєї хвилі. Так супернику складніше зачепити тебе й кріпів одним прокастом."),
             _ when names.Contains("mirana") =>
-                "Стой за своими крипами со стороны башни, чтобы они перехватили Sacred Arrow.",
+                Loc.T("Stand behind your creeps on the tower side so they intercept Sacred Arrow.", "Стій за своїми кріпами з боку вежі, щоб вони перехопили Sacred Arrow."),
             _ when names.Contains("clockwerk") =>
-                "Держись ближе к волне и оставь выход к башне. В одиночку между деревьями Clockwerk проще тебя отрезать.",
-            _ when control => "Стой на своей стороне волны рядом с союзником. Подходи после того, как соперник потратит контроль.",
+                Loc.T("Stay closer to the wave and keep a path to tower. Alone in trees Clockwerk can trap you.", "Тримайся ближче до хвилі й залиш вихід до вежі. Наодинці між деревами Clockwerk простіше тебе відрізати."),
+            _ when control => Loc.T("Stand on your side of the wave near an ally. Step up after the enemy spends control.", "Стій на своєму боці хвилі поруч із союзником. Підходь після того, як суперник витратить контроль."),
             _ => basicPosition
         };
         if (state.Seconds < 0 && opponents.Length == 0)
-            position += " Сверь фактические пары после выхода крипов.";
+            position += Loc.T(" Verify actual lane matchups once creeps meet.", " Звір фактичні пари після виходу кріпів.");
         var change = LaneSituation(state, lane, role);
         if (state.Seconds > 180 && change is null) return null;
         if (change is not null) position = change;
@@ -99,13 +99,13 @@ sealed partial class Coach
             && state.Seconds - sight.At is >= 5 and <= 20 && LaneAt(state, sight.Unit) == lane && sight.Unit.Range(x, y) <= 1550
             && !state.Units.Any(unit => unit.Team == sight.Unit.Team && unit.Key == sight.Unit.Key)) : null;
         if (missing is not null && catalog.Find(missing.Unit.Key) is Hero opponent)
-            return $"{opponent.Name} недавно был виден на линии. Сейчас его не видно. Проверь подходы со стороны леса.";
+            return Loc.T($"{opponent.Name} was recently seen in lane and is now missing. Check jungle approaches.", $"{opponent.Name} нещодавно був помічений на лінії. Зараз його не видно. Перевір підходи з боку лісу.");
         if (allies == 0 && (enemies >= 2 || enemies == 1 && state.UnderPressure))
-            return "Ты без видимого союзника рядом. Прими волну ближе к своей Т1 и не заходи за крипов.";
+            return Loc.T("You have no visible ally nearby. Pull the wave closer to your T1 and don't overextend.", "Ти без видимого союзника поруч. Прийми хвилю ближче до своєї Т1 і не заходь за кріпів.");
         if (allies >= 1 && enemies == 1 && state.Health >= 65 && !state.UnderPressure && !state.Incoming)
             return role == Position.Support
-                ? "Рядом союзник и один видимый враг. Прикрой кора с фланга, если обстановка позволяет."
-                : "Вдвоём против одного видимого. Можно занять край волны, сохраняя путь отхода к башне.";
+                ? Loc.T("Ally nearby and one visible enemy. Cover your core from the flank if safe.", "Поруч союзник і один видимий ворог. Прикрий кора з флангу, якщо обстановка дозволяє.")
+                : Loc.T("Two against one visible. You can hold the edge of the wave with an escape path to tower.", "Удвох проти одного видимого. Можна зайняти край хвилі, зберігаючи шлях відходу до вежі.");
         return null;
     }
 
@@ -118,14 +118,14 @@ sealed partial class Coach
             .Select(unit => catalog.Find(unit.Key)).OfType<Hero>().Distinct().Take(lane == OpeningLane.Mid ? 1 : 2).ToArray();
     }
 
-    private static OpeningLane LaneAt(Status state, MapUnit unit) =>
-        MatchIntel.Area(state with { X = unit.X, Y = unit.Y }) switch
-        {
-            "центр" => OpeningLane.Mid,
-            "лёгкая линия" => OpeningLane.Safe,
-            "сложная линия" => OpeningLane.Off,
-            _ => OpeningLane.Auto
-        };
+    private static OpeningLane LaneAt(Status state, MapUnit unit)
+    {
+        var area = MatchIntel.Area(state with { X = unit.X, Y = unit.Y });
+        if (area == MatchIntel.AreaMid) return OpeningLane.Mid;
+        if (area == MatchIntel.AreaSafelane) return OpeningLane.Safe;
+        if (area == MatchIntel.AreaOfflane) return OpeningLane.Off;
+        return OpeningLane.Auto;
+    }
 
     private Purchase StartingItems(Hero hero, Status state, Position role, bool physical, bool spellSpam, bool mid)
     {
@@ -178,16 +178,16 @@ sealed partial class Coach
         }
 
         string detail = picks.Count == 0
-            ? "Сейчас докупать из набора нечего."
+            ? Loc.T("Nothing left to buy from the starting pack right now.", "Зараз докуповувати з набору нічого.")
             : string.Join(" · ", picks.GroupBy(key => key).Select(group =>
                 catalog.Data.Items[group.Key].Name + (group.Count() > 1 ? $" ×{group.Count()}" : "")));
-        string purpose = picks.Contains("magic_stick") ? "Stick набирает заряды, когда соперники часто используют способности рядом."
-            : picks.Contains("ring_of_protection") ? "Кольцо смягчит физический харасс в первых разменах."
-            : reserve > 0 ? $"Оставь {remaining} золота на ранний Bottle."
-            : support ? "Согласуй Observer с напарником и оставь реген на первые размены."
-            : medusa ? "Манго восстановит ману для Mana Shield."
-            : "Реген поможет остаться на линии, а дешёвые статы облегчат первые добивания.";
-        string price = estimate ? $"{budget - remaining} из {budget} зол. · пример бюджета" : $"{budget - remaining} из {budget} зол.";
-        return new("Стартовый закуп", detail, purpose, price, Purpose: purpose, StarterItems: picks.ToArray());
+        string purpose = picks.Contains("magic_stick") ? Loc.T("Stick gains charges when enemies cast spells nearby.", "Stick набирає заряди, коли суперники часто використовують здібності поруч.")
+            : picks.Contains("ring_of_protection") ? Loc.T("Ring softens physical harass in early trades.", "Кільце пом'якшить фізичний харас у перших розмінах.")
+            : reserve > 0 ? Loc.T($"Save {remaining} gold for an early Bottle.", $"Залиш {remaining} золота на ранній Bottle.")
+            : support ? Loc.T("Coordinate Observer with your partner and keep regen for early trades.", "Узгодь Observer із напарником і залиш реген на перші розміни.")
+            : medusa ? Loc.T("Mango restores mana for Mana Shield.", "Манго відновить ману для Mana Shield.")
+            : Loc.T("Regen keeps you in lane and cheap stats help with early last hits.", "Реген допоможе лишитися на лінії, а дешеві стати полегшать перші добивання.");
+        string price = estimate ? Loc.T($"{budget - remaining} of {budget}g · budget est.", $"{budget - remaining} з {budget} зол. · приклад бюджету") : Loc.T($"{budget - remaining} of {budget}g", $"{budget - remaining} з {budget} зол.");
+        return new(Loc.T("Starting items", "Стартовий закуп"), detail, purpose, price, Purpose: purpose, StarterItems: picks.ToArray());
     }
 }

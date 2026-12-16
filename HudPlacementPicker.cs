@@ -26,7 +26,7 @@ sealed class HudPlacementPicker : StackPanel
         var header = new DockPanel();
         DockPanel.SetDock(coordinates, Dock.Right);
         header.Children.Add(coordinates);
-        header.Children.Add(Theme.Label("Положение в игре", 14, Theme.Text, true));
+        header.Children.Add(Theme.Label(Loc.T("In-game placement", "Розташування у грі"), 14, Theme.Text, true));
         Theme.Add(this, header);
 
         board = new Canvas
@@ -34,7 +34,7 @@ sealed class HudPlacementPicker : StackPanel
             ClipToBounds = true, Focusable = true, Cursor = Cursors.Cross,
             Background = new ImageBrush(Theme.Art("field.jpg")) { Stretch = Stretch.Fill }
         };
-        System.Windows.Automation.AutomationProperties.SetName(board, "Положение карточки на игровом экране");
+        System.Windows.Automation.AutomationProperties.SetName(board, Loc.T("Overlay card position on game screen", "Розташування картки на ігровому екрані"));
         board.Children.Add(new Border
         {
             Background = Theme.Brush("#500D0E0D"), IsHitTestVisible = false,
@@ -70,9 +70,14 @@ sealed class HudPlacementPicker : StackPanel
         };
         board.KeyDown += Nudge;
         Theme.Add(this, frame, 8);
-        Theme.Add(this, Theme.Label("Кликни в нужную точку или перетащи карточку. Стрелки сдвигают её на 1 пиксель, Shift со стрелками — на 10.", 11, Theme.Muted), 6);
+        Theme.Add(this, Theme.Label(Loc.T("Click a spot or drag the card. Arrow keys move by 1 px, Shift + arrows by 10 px.", "Клікніть у потрібну точку або перетягніть картку. Стрілки зсувають на 1 пікс., Shift зі стрілками — на 10."), 11, Theme.Muted), 6);
 
-        string[] corners = ["↖ Верх слева", "↗ Верх справа", "↙ Низ слева", "↘ Низ справа"];
+        string[] corners = [
+            Loc.T("Top Left", "Верх зліва"),
+            Loc.T("Top Right", "Верх справа"),
+            Loc.T("Bottom Left", "Низ зліва"),
+            Loc.T("Bottom Right", "Низ справа")
+        ];
         var shortcuts = new WrapPanel();
         for (int i = 0; i < corners.Length; i++)
         {
@@ -113,7 +118,7 @@ sealed class HudPlacementPicker : StackPanel
         var current = Current;
         Canvas.SetLeft(marker, current.X);
         Canvas.SetTop(marker, current.Y);
-        coordinates.Text = $"{(viewport.GameWindow ? "Dota 2" : "Экран")} · X {current.X} · Y {current.Y} пикс.";
+        coordinates.Text = $"{(viewport.GameWindow ? "Dota 2" : Loc.T("Screen", "Екран"))} · X {current.X} · Y {current.Y} px";
     }
 
     private void Move(double x, double y)

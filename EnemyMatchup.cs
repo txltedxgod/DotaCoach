@@ -23,23 +23,23 @@ static class EnemyMatchups
 
     public static string Label(Threat threat) => threat switch
     {
-        Threat.Physical => "физические атаки",
-        Threat.Magic => "магический прокаст",
-        Threat.Silence => "сайленс",
-        Threat.Healing => "сильное восстановление",
-        Threat.Invisible => "невидимость",
-        Threat.Illusions => "иллюзии и призывы",
-        Threat.Evasion => "защита от обычных атак",
-        Threat.Mobility => "мобильность",
-        Threat.Control => "контроль",
-        Threat.Piercing => "контроль сквозь BKB",
-        Threat.TargetLock => "опасная точечная способность",
-        Threat.Leash => "ограничение перемещения",
-        Threat.MagicAttacks => "магические атаки",
+        Threat.Physical => Loc.T("physical attacks", "фізичні атаки"),
+        Threat.Magic => Loc.T("magic burst", "магічний прокаст"),
+        Threat.Silence => Loc.T("silence", "сайленс"),
+        Threat.Healing => Loc.T("heavy sustain", "сильне відновлення"),
+        Threat.Invisible => Loc.T("invisibility", "невидимість"),
+        Threat.Illusions => Loc.T("illusions and summons", "ілюзії та призови"),
+        Threat.Evasion => Loc.T("basic attack evasion", "захист від звичайних атак"),
+        Threat.Mobility => Loc.T("mobility", "мобільність"),
+        Threat.Control => Loc.T("crowd control", "контроль"),
+        Threat.Piercing => Loc.T("BKB-piercing control", "контроль крізь BKB"),
+        Threat.TargetLock => Loc.T("dangerous targeted spell", "небезпечна точкова здібність"),
+        Threat.Leash => Loc.T("movement leash", "обмеження пересування"),
+        Threat.MagicAttacks => Loc.T("magic attacks", "магічні атаки"),
         Threat.ManaShield => "Mana Shield",
-        Threat.Passive => "сильная пассивка",
-        Threat.Save => "сейв и защита цели",
-        _ => "угроза"
+        Threat.Passive => Loc.T("strong passive", "сильна пасивка"),
+        Threat.Save => Loc.T("save and target protection", "сейв і захист цілі"),
+        _ => Loc.T("threat", "загроза")
     };
 
     public static Threat[] Fallback(Hero enemy)

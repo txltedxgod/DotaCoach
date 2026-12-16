@@ -23,11 +23,11 @@ static class ReviewTests
                     Position.Mid, Threat.Auto, action, MatchId: "12345");
             void Write(string path, params ReplayFrame[] frames) =>
                 File.WriteAllLines(path, frames.Select(frame => JsonSerializer.Serialize(frame)));
-            var first = Frame(120, 10, 95, true, ["boots"], "Фарм", 2, 300);
-            var middle = Frame(170, 20, 85, true, ["boots"], "Фарм", 3, 250);
-            var hit = Frame(180, 32, 35, true, ["boots", "phase_boots"], "Уходи", 4, 2510);
+            var first = Frame(120, 10, 95, true, ["boots"], "Farm", 2, 300);
+            var middle = Frame(170, 20, 85, true, ["boots"], "Farm", 3, 250);
+            var hit = Frame(180, 32, 35, true, ["boots", "phase_boots"], "Back off", 4, 2510);
             var death = Frame(190, 33, 0, false, ["phase_boots"], "=unsafe", 4, 2500);
-            var later = Frame(300, 55, 100, true, ["phase_boots"], "Фарм", 7, 300);
+            var later = Frame(300, 55, 100, true, ["phase_boots"], "Farm", 7, 300);
             Write(one, first, middle, hit);
             Write(two, hit, death, later);
             Write(active, later with { MatchId = "456" });
@@ -44,8 +44,8 @@ static class ReviewTests
             Check(Enum.GetValues<ReviewEvent>().All(kind => events.Any(item => item.Kind == kind)) &&
                 events.Count(item => item.Kind == ReviewEvent.Death) == 1, "Timeline covers all event types");
             Check(MatchReview.Csv(game).Contains("\"'=unsafe\"") && MatchReview.Csv(game).Contains("180,35,"), "CSV escaping");
-            store.SaveNotes(new() { [game.Key] = new("Разобрать мид", true, 180) });
-            Check(store.ReadNotes()[game.Key] == new ReviewNote("Разобрать мид", true, 180), "Persist notes, favorites and bookmarks");
+            store.SaveNotes(new() { [game.Key] = new("Review mid", true, 180) });
+            Check(store.ReadNotes()[game.Key] == new ReviewNote("Review mid", true, 180), "Persist notes, favorites and bookmarks");
         }
         finally { Directory.Delete(directory, true); }
     }

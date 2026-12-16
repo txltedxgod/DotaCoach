@@ -2,17 +2,19 @@ namespace DotaCoach;
 
 record PurchaseStep(string Name, string Condition, string? Budget = null)
 {
-    public string Describe() => $"Следом · {Name} — {Condition}" + (Budget is null ? "" : $" · {Budget}");
+    public string Describe() => Loc.T(
+        $"Next · {Name} — {Condition}" + (Budget is null ? "" : $" · {Budget}"),
+        $"Далі · {Name} — {Condition}" + (Budget is null ? "" : $" · {Budget}"));
 }
 
 record struct CoachingStyle(bool EarlierWarnings, bool FavorAffordable)
 {
     public string Describe() => (EarlierWarnings, FavorAffordable) switch
     {
-        (true, true) => "По оценкам: раньше предупреждаю об опасности и сильнее учитываю цену.",
-        (true, false) => "По оценкам: раньше предупреждаю об опасности.",
-        (false, true) => "По оценкам: сильнее учитываю цену покупки.",
-        _ => "Оценки подстраивают время предупреждений и приоритет доступных покупок."
+        (true, true) => Loc.T("From your ratings: warning earlier about danger and factoring price more.", "За оцінками: раніше попереджаю про небезпеку й сильніше враховую ціну."),
+        (true, false) => Loc.T("From your ratings: warning earlier about danger.", "За оцінками: раніше попереджаю про небезпеку."),
+        (false, true) => Loc.T("From your ratings: factoring purchase price more.", "За оцінками: сильніше враховую ціну покупки."),
+        _ => Loc.T("Ratings tune warning timing and affordable purchase priority.", "Оцінки підлаштовують час попереджень і пріоритет доступних покупок.")
     };
 }
 
@@ -66,10 +68,10 @@ sealed partial class Coach
         string why = evidence.Describe();
         return Plan(habit.Key, state, why) with
         {
-            Category = "По результатам твоих игр",
+            Category = Loc.T("From your matches", "За результатами твоїх ігор"),
             Purpose = why,
             Evidence = why,
-            Alternative = standard is null ? null : $"{catalog.Data.Items[standard].Name} · базовый вариант"
+            Alternative = standard is null ? null : Loc.T($"{catalog.Data.Items[standard].Name} · baseline build", $"{catalog.Data.Items[standard].Name} · базовий варіант")
         };
     }
 
@@ -80,11 +82,11 @@ sealed partial class Coach
         var fights = RecentFights(state);
         int control = fights.Count(fight => fight.Controlled);
         int severe = fights.Count(fight => fight.Severe);
-        string? fought = control >= 2 ? $"Контроль замечен в {control} разменах за 3 мин."
-            : severe >= 2 ? $"За 3 мин. зафиксировано тяжёлых разменов: {severe}." : null;
+        string? fought = control >= 2 ? Loc.T($"Control spotted in {control} trades in 3m.", $"Контроль помічено в {control} розмiнах за 3 хв.")
+            : severe >= 2 ? Loc.T($"Heavy trades in 3m: {severe}.", $"За 3 хв зафіксовано важких розмінів: {severe}.") : null;
         string? evidence = fought is null ? buy.Evidence
             : buy.Evidence is null ? fought : $"{buy.Evidence} {fought}";
-        if (UseHistory && buy.ItemKey is string historicalItem && buy.Category != "По результатам твоих игр")
+        if (UseHistory && buy.ItemKey is string historicalItem && buy.Category != Loc.T("From your matches", "За результатами твоїх ігор"))
         {
             var history = History.Evidence(state, role, historicalItem);
             if (history.WithCount + history.WithoutCount > 0)
@@ -102,9 +104,10 @@ sealed partial class Coach
             if (next is not null)
             {
                 int remaining = Remaining(next, state);
-                follow = new(catalog.Data.Items[next].Name, buy.Category.StartsWith("Против ", StringComparison.Ordinal)
-                    ? "вернись к сборке, если сейва хватает" : "после текущей покупки",
-                    remaining == 0 ? "компоненты уже есть" : $"по текущим вещам {remaining:N0} зол.");
+                follow = new(catalog.Data.Items[next].Name,
+                    buy.Category.StartsWith("Against ", StringComparison.Ordinal) || buy.Category.StartsWith("Проти ", StringComparison.Ordinal)
+                    ? Loc.T("return to build if save is enough", "повернися до збірки, якщо сейву вистачає") : Loc.T("after current purchase", "після поточної покупки"),
+                    remaining == 0 ? Loc.T("components already owned", "компоненти вже є") : Loc.T($"with current items {remaining:N0}g", $"за поточними речами {remaining:N0} зол."));
             }
         }
 
@@ -132,16 +135,16 @@ sealed partial class Coach
 
         string name = catalog.Data.Items[save.Item].Name;
         var before = encounter?.Saves?.FirstOrDefault(item => item.Item == save.Item);
-        if (save.Location != "инвентарь")
-            return $"{name} вне активных слотов. Подготовь к следующему размену.";
+        if (save.Location != "inventory")
+            return Loc.T($"{name} is outside active slots. Move it before the next trade.", $"{name} поза активними слотами. Підготуй до наступного розміну.");
         if (save.Cooldown is > 0 and int seconds)
-            return $"{name} на перезарядке ещё {seconds} с.";
-        if (before is { Location: not "инвентарь" })
-            return $"Перед замеченной потерей HP {name} был вне активных слотов.";
+            return Loc.T($"{name} on cooldown for {seconds}s.", $"{name} на перезарядці ще {seconds} с.");
+        if (before is { Location: not "inventory" })
+            return Loc.T($"Before the recent HP drop, {name} was outside active slots.", $"Перед поміченою втратою HP {name} був поза активними слотами.");
         if (save.Ready)
-            return $"{name} готов. Сохрани на ключевой момент размена.";
+            return Loc.T($"{name} is ready. Save it for the key moment of the trade.", $"{name} готовий. Збережи на ключовий момент розміну.");
         if (before?.Cooldown is > 0)
-            return $"В начале последнего размена {name} был на перезарядке.";
+            return Loc.T($"At the start of the last trade, {name} was on cooldown.", $"На початку останнього розміну {name} був на перезарядці.");
         return null;
     }
 }

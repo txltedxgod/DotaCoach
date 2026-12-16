@@ -49,6 +49,8 @@ sealed class Preferences
     public bool TurboTimers { get; set; }
     public bool UsePlayHistory { get; set; } = true;
     public Dictionary<string, string[]> PersonalBuilds { get; set; } = new(StringComparer.Ordinal);
+    public string Language { get; set; } = "en";
+    public bool Welcomed { get; set; }
 
     public static Preferences Load()
     {
@@ -70,6 +72,7 @@ sealed class Preferences
                 prefs.DraftTargets ??= new(StringComparer.Ordinal);
                 prefs.DraftPick ??= AutoDraft.Pick;
                 prefs.DraftBans ??= [.. AutoDraft.Bans];
+                prefs.Language = Loc.Normalize(prefs.Language);
                 return prefs;
             }
         }
@@ -183,7 +186,7 @@ static class GameSetup
 
     public static string Install(string root, string token)
     {
-        if (!IsGame(root)) throw new DirectoryNotFoundException("Укажи папку dota 2 beta из библиотеки Steam.");
+        if (!IsGame(root)) throw new DirectoryNotFoundException(Loc.T("Specify the 'dota 2 beta' folder from your Steam library.", "Вкажи теку 'dota 2 beta' з бібліотеки Steam."));
         var directory = Path.Combine(root, @"game\dota\cfg\gamestate_integration");
         Directory.CreateDirectory(directory);
         var path = Path.Combine(directory, "gamestate_integration_dota_coach_local.cfg");

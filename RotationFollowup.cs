@@ -60,10 +60,10 @@ sealed class RotationFollowup
             var ally = TeamMap.Allies(s).FirstOrDefault(u => u.Key == plan.Ally);
             if (destination is not null) nearest = Math.Min(nearest, destination.Range(x, y));
             bool moving = (now-start).TotalSeconds >= 1.5 && firstDistance-nearest >= 150;
-            string? why = target is null ? "Цель больше не видна." :
-                ally is null || ally.Range(target.X, target.Y) > 1400 ? $"{catalog.Find(plan.Ally)?.Name} больше не виден рядом с целью." :
+            string? why = target is null ? Loc.T("Target is no longer visible.", "Ціль більше не видна.") :
+                ally is null || ally.Range(target.X, target.Y) > 1400 ? Loc.T($"{catalog.Find(plan.Ally)?.Name} is no longer visible near the target.", $"{catalog.Find(plan.Ally)?.Name} більше не видно поруч із ціллю.") :
                 s.Units.Count(u => !u.Tower && u.Team == target.Team && u.Range(target.X,target.Y) <= 1600) > plan.NearbyEnemies
-                    ? "У цели стало больше видимых противников." : null;
+                    ? Loc.T("More enemies are now visible near the target.", "Біля цілі стало більше видимих ворогів.") : null;
             if (why != pendingReason)
             {
                 pendingReason = why;
@@ -82,7 +82,7 @@ sealed class RotationFollowup
                 offered = null;
         }
         if (reason is not null && now < until)
-            return advice with { Action = "Перепроверь ганг", Why = reason, Voice = null, Urgent = false, ActionItem = null, OffersGank = false };
+            return advice with { Action = Loc.T("Re-evaluate gank", "Перевір ганг"), Why = reason, Voice = null, Urgent = false, ActionItem = null, OffersGank = false };
         reason = null;
         if (advice.OffersGank && s.Gank is { } next && (offered?.Target != next.Target || offered.Ally != next.Ally))
         {

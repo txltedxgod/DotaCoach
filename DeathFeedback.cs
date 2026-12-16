@@ -15,9 +15,9 @@ static class DeathCauses
 {
     public static string Label(this DeathCause cause) => cause switch
     {
-        DeathCause.Attacks => "С руки",
-        DeathCause.Spells => "Прокаст",
-        _ => "Контроль"
+        DeathCause.Attacks => Loc.T("Right-click", "З руки"),
+        DeathCause.Spells => Loc.T("Spell burst", "Прокаст"),
+        _ => Loc.T("Control", "Контроль")
     };
 
     public static Threat DefaultThreat(this DeathCause cause) => cause switch

@@ -20,7 +20,7 @@ record ReviewGame(string Key, string? Id, string Hero, string HeroName, string? 
     public int End => Frames[^1].State.Seconds!.Value;
     public override string ToString() =>
         $"{HeroName}  ·  {At.ToLocalTime():dd.MM HH:mm}  ·  {MatchReview.Time(End)}  ·  {ResultLabel}";
-    public string ResultLabel => Result is null ? "Исход неизвестен" : Result.Won ? "Победа" : "Поражение";
+    public string ResultLabel => Result is null ? Loc.T("Unknown outcome", "Результат невідомий") : Result.Won ? Loc.T("Victory", "Перемога") : Loc.T("Defeat", "Поразка");
     public ReplayFrame? AtOrBefore(int clock) => Frames.LastOrDefault(frame => frame.State.Seconds <= clock);
 }
 
@@ -119,18 +119,18 @@ sealed class MatchReview(string folder)
                 // Mortality and damage transitions require nearby samples.
                 int gap = clock - before.Seconds!.Value;
                 if (gap <= 20 && before.Alive == true && state.Alive == false)
-                    yield return new(clock, ReviewEvent.Death, "Смерть");
+                    yield return new(clock, ReviewEvent.Death, Loc.T("Death", "Смерть"));
                 if (gap <= 20 && before.Alive == true && state.Alive == true &&
                     before.Health - state.Health is int loss && loss >= 35)
-                    yield return new(clock, ReviewEvent.Health, $"HP {before.Health}% → {state.Health}% за {gap} с");
+                    yield return new(clock, ReviewEvent.Health, Loc.T($"HP {before.Health}% → {state.Health}% in {gap}s", $"HP {before.Health}% → {state.Health}% за {gap} с"));
                 if (state.Level > before.Level)
-                    yield return new(clock, ReviewEvent.Level, $"Уровень {state.Level}");
+                    yield return new(clock, ReviewEvent.Level, Loc.T($"Level {state.Level}", $"Рівень {state.Level}"));
                 if (!string.IsNullOrWhiteSpace(frame.Action) && frame.Action != previous.Action)
                     yield return new(clock, ReviewEvent.Advice, frame.Action);
                 if (gap <= 45 && state.LastHits - before.LastHits is int hits && hits >= 8)
-                    yield return new(clock, ReviewEvent.Farm, $"+{hits} добиваний за {gap} с");
+                    yield return new(clock, ReviewEvent.Farm, Loc.T($"+{hits} last hits in {gap}s", $"+{hits} добивань за {gap} с"));
                 if (state.Gold is >= 2500 && before.Gold is < 2500)
-                    yield return new(clock, ReviewEvent.Gold, $"Золото впервые за интервал ≥ 2500 · {state.Gold}");
+                    yield return new(clock, ReviewEvent.Gold, Loc.T($"Gold ≥ 2500 for the first time in interval · {state.Gold}", $"Золото вперше за інтервал ≥ 2500 · {state.Gold}"));
             }
             if (state.InventoryKnown && state.Items is { } items)
             {
@@ -139,13 +139,13 @@ sealed class MatchReview(string folder)
                     {
                         int added = item.Count() - oldItems.Count(old => old == item.Key);
                         if (added > 0) yield return new(clock, ReviewEvent.Items,
-                            $"В инвентаре +{added} {ItemName(catalog, item.Key)}");
+                            Loc.T($"In inventory +{added} {ItemName(catalog, item.Key)}", $"В інвентарі +{added} {ItemName(catalog, item.Key)}"));
                     }
                 inventory = state;
             }
             foreach (string enemy in state.SeenEnemies ?? [])
                 if (catalog.Find(enemy) is { } hero && seen.Add(enemy))
-                    yield return new(clock, ReviewEvent.Enemy, $"Первое наблюдение · {hero.Name}");
+                    yield return new(clock, ReviewEvent.Enemy, Loc.T($"First spotted · {hero.Name}", $"Перше спостереження · {hero.Name}"));
             previous = frame;
         }
     }

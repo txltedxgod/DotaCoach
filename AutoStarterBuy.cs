@@ -20,8 +20,8 @@ sealed class AutoStarterBuy(Catalog catalog, Preferences prefs)
     private DateTime sentAt;
     private DateTime next;
     private bool finished;
-    private const string WaitingStatus = "Жду экран планирования.";
-    private const string DisabledStatus = "Автозакуп выключен.";
+    private static string WaitingStatus => Loc.T("Waiting for strategy screen.", "Очікую екран планування.");
+    private static string DisabledStatus => Loc.T("Auto-buy is disabled.", "Автозакуп вимкнено.");
     private string status = prefs.AutoStartingBuy ? WaitingStatus : DisabledStatus;
     public string Status
     {
@@ -31,7 +31,7 @@ sealed class AutoStarterBuy(Catalog catalog, Preferences prefs)
             if (value == status) return;
             status = value;
             if (Environment.GetEnvironmentVariable("DOTA_COACH_DRAFT_TRACE") is not { } trace) return;
-            try { System.IO.File.AppendAllText(trace, $"{DateTime.UtcNow:O} Старт: {value}{Environment.NewLine}"); }
+            try { System.IO.File.AppendAllText(trace, $"{DateTime.UtcNow:O} Start: {value}{Environment.NewLine}"); }
             catch (Exception problem) when (problem is System.IO.IOException or UnauthorizedAccessException) { }
         }
     }
@@ -56,10 +56,10 @@ sealed class AutoStarterBuy(Catalog catalog, Preferences prefs)
 
     public void Arm(string[] items)
     {
-        calibration = [("заголовок «Начальные предметы»", 16, null)];
+        calibration = [(Loc.T("'Starting Items' header", "заголовок «Початкові предмети»"), 16, null)];
         for (int i = 1; i <= 6; i++)
-            calibration.Add(($"центр пустого слота {i} (слева направо, сверху вниз)", 8, null));
-        calibration.AddRange(items.Distinct().Select(key => ($"значок {catalog.Data.Items[key].Name}", 8, (string?)key)));
+            calibration.Add((Loc.T($"center of empty slot {i} (left to right, top to bottom)", $"центр порожнього слота {i} (зліва направо, зверху вниз)"), 8, null));
+        calibration.AddRange(items.Distinct().Select(key => (Loc.T($"{catalog.Data.Items[key].Name} icon", $"значок {catalog.Data.Items[key].Name}"), 8, (string?)key)));
         recorded.Clear();
         shot = null;
         Prompt();
@@ -70,10 +70,12 @@ sealed class AutoStarterBuy(Catalog catalog, Preferences prefs)
         if (!Calibrating) return;
         calibration = null;
         shot = null;
-        Status = "Калибровка магазина отменена.";
+        Status = Loc.T("Shop calibration cancelled.", "Калібрування магазину скасовано.");
     }
 
-    private void Prompt() => Status = $"Запиши {calibration![recorded.Count].Label}. Ctrl+Alt+F9, затем убери курсор.";
+    private void Prompt() => Status = Loc.T(
+        $"Record {calibration![recorded.Count].Label}. Press Ctrl+Alt+F9, then move cursor away.",
+        $"Запиши {calibration![recorded.Count].Label}. Ctrl+Alt+F9, потім прибери курсор.");
 
     public void Capture(DateTime now, long matchSession, bool strategy, Action save)
     {
@@ -83,14 +85,14 @@ sealed class AutoStarterBuy(Catalog catalog, Preferences prefs)
         {
             if (strategy && AutoAccept.ForegroundViewport() is { } view && AutoAccept.Cursor(view) is { } point)
                 shot = (view, point, now);
-            else Status = "Открой стартовый магазин на экране планирования и повтори Ctrl+Alt+F9.";
+            else Status = Loc.T("Open the starting shop on the strategy screen and press Ctrl+Alt+F9 again.", "Відкрий стартовий магазин на екрані планування і повтори Ctrl+Alt+F9.");
         }
         keyHeld = chord;
         if (shot is not { } target || now - target.At < TimeSpan.FromMilliseconds(850)) return;
         shot = null;
         if (!strategy || AutoAccept.ForegroundViewport() != target.View)
         {
-            Status = "Экран изменился. Вернись в стартовый магазин и повтори точку.";
+            Status = Loc.T("Screen changed. Return to the starting shop and repeat this point.", "Екран змінився. Повернися до стартового магазину і повтори точку.");
             return;
         }
         if (recorded.Count > 0 && (recorded[0].Width != target.View.Width || recorded[0].Height != target.View.Height))
@@ -102,7 +104,7 @@ sealed class AutoStarterBuy(Catalog catalog, Preferences prefs)
         var step = calibration[recorded.Count];
         if (recorded.Any(patch => Math.Abs(patch.X - target.Point.X) < 12 && Math.Abs(patch.Y - target.Point.Y) < 12))
         {
-            Status = "Эта точка уже записана. Выбери следующий слот или предмет.";
+            Status = Loc.T("This point is already recorded. Choose the next slot or item.", "Цю точку вже записано. Обери наступний слот або предмет.");
             return;
         }
         int size = 2 * step.Radius + 1;
@@ -121,7 +123,7 @@ sealed class AutoStarterBuy(Catalog catalog, Preferences prefs)
         prefs.StarterShop = new(recorded[0], recorded.Skip(1).Take(6).ToArray(), itemPatches);
         calibration = null;
         save();
-        Status = "Магазин откалиброван. Автозакуп готов к следующему планированию.";
+        Status = Loc.T("Shop calibrated. Auto-buy is ready for the next strategy phase.", "Магазин відкалібровано. Автозакуп готовий до наступного планування.");
         session = matchSession;
         finished = true;
     }
@@ -150,22 +152,22 @@ sealed class AutoStarterBuy(Catalog catalog, Preferences prefs)
         }
         var shop = Layout;
         if (AutoAccept.ForegroundViewport() is not { } view || !shop.Heading.Matches(view))
-        { Status = "Жду открытый стартовый магазин Dota."; return; }
+        { Status = Loc.T("Waiting for open Dota starting shop.", "Очікую відкритий стартовий магазин Dota."); return; }
         if (queue is null)
         {
             var chosen = prefs.StarterLoadout is { Length: > 0 } custom ? Missing(custom, state.Items) : suggested ?? [];
             if (chosen.Length == 0) return;
             if (chosen.Length > 6 || (state.OccupiedSlots ?? state.Items.Length) + chosen.Length > 6
                 || chosen.Any(key => !shop.Items.ContainsKey(key) || !catalog.Data.Items.ContainsKey(key)))
-            { Stop("Набор не помещается или предмет не найден в стартовом магазине."); return; }
+            { Stop(Loc.T("Pack doesn't fit or item not found in starting shop.", "Набір не вміщується або предмет не знайдено в стартовому магазині.")); return; }
             if (chosen.Sum(key => catalog.Data.Items[key].Cost) > state.Gold)
-            { Stop("На весь выбранный набор не хватает золота."); return; }
+            { Stop(Loc.T("Not enough gold for the full selected pack.", "На весь вибраний набір бракує золота.")); return; }
             if (shop.EmptySlots.Length != 6 || !shop.EmptySlots.All(slot => slot.Matches(view)))
-            { Stop("В стартовом инвентаре уже есть предметы. Закончи закуп вручную."); return; }
+            { Stop(Loc.T("Starting inventory already has items. Finish buying manually.", "У стартовому інвентарі вже є предмети. Закінчи закуп вручну.")); return; }
             queue = new(chosen);
             hero = state.Hero;
         }
-        if (hero != state.Hero) { Stop("Герой сменился. Автозакуп остановлен."); return; }
+        if (hero != state.Hero) { Stop(Loc.T("Hero changed. Auto-buy stopped.", "Герой змінився. Автозакуп зупинено.")); return; }
         int gold = state.Gold.Value;
         if (expectedGold is int expected)
         {
@@ -174,25 +176,25 @@ sealed class AutoStarterBuy(Catalog catalog, Preferences prefs)
             if (gold != expected || seen <= sentAt || !freePurchaseConfirmed)
             {
                 if (now - sentAt > TimeSpan.FromSeconds(2.5) || gold < lastGold && gold != expected)
-                    Stop("Цена или покупка не подтвердилась. Проверь инвентарь.");
+                    Stop(Loc.T("Price or purchase not confirmed. Check inventory.", "Ціна або покупка не підтвердилася. Перевір інвентар."));
                 return;
             }
             expectedGold = null;
             queue.Dequeue();
         }
-        if (!queue.TryPeek(out string? item)) { Stop("Стартовый набор куплен."); return; }
+        if (!queue.TryPeek(out string? item)) { Stop(Loc.T("Starting pack purchased.", "Стартовий набір куплено.")); return; }
         var patch = shop.Items[item];
         int cost = catalog.Data.Items[item].Cost;
-        if (cost > gold) { Stop($"Не хватает золота на {catalog.Data.Items[item].Name}."); return; }
+        if (cost > gold) { Stop(Loc.T($"Not enough gold for {catalog.Data.Items[item].Name}.", $"Бракує золота на {catalog.Data.Items[item].Name}.")); return; }
         bool knownGrid = shop.Columns is { Length: >= 3 } columns && columns.All(column => column.Matches(view));
         if (!patch.MatchesIcon(view) && !knownGrid)
-        { Status = $"Жду значок {catalog.Data.Items[item].Name} в магазине."; return; }
+        { Status = Loc.T($"Waiting for {catalog.Data.Items[item].Name} icon in shop.", $"Очікую значок {catalog.Data.Items[item].Name} у магазині."); return; }
         if (!AutoAccept.DraftClick(view, patch.X, patch.Y, right: true)) return;
         lastGold = gold;
         ownedBefore = state.Items.Count(key => key == item);
         expectedGold = gold - cost;
         sentAt = now;
-        Status = $"Покупаю {catalog.Data.Items[item].Name}…";
+        Status = Loc.T($"Buying {catalog.Data.Items[item].Name}…", $"Купую {catalog.Data.Items[item].Name}…");
     }
 
     private void Stop(string message)

@@ -156,7 +156,7 @@ sealed class AutoAccept
     private readonly ReadyGate gate = new();
     private nint lastWindow;
     private DateTime lastPoll;
-    private string status = "Ожидаю приглашение";
+    private string status = Loc.T("Waiting for match invite", "Очікую на запрошення");
     private readonly string? diagnostics = Environment.GetEnvironmentVariable("DOTA_COACH_ACCEPT_TRACE");
     public string Status
     {
@@ -178,22 +178,22 @@ sealed class AutoAccept
 
     public void Poll(bool enabled, bool matchInProgress)
     {
-        if (!enabled) { Status = "Выключен"; gate.Interrupt(); lastWindow = 0; return; }
+        if (!enabled) { Status = Loc.T("Disabled", "Вимкнено"); gate.Interrupt(); lastWindow = 0; return; }
         var now = DateTime.UtcNow;
         if (now - lastPoll < TimeSpan.FromMilliseconds(95)) return;
         lastPoll = now;
-        if (matchInProgress) { Status = "Матч идёт"; gate.Observe(null, now); return; }
+        if (matchInProgress) { Status = Loc.T("Match in progress", "Матч триває"); gate.Observe(null, now); return; }
         nint window = GetForegroundWindow();
         if (window == 0 || !IsDota(window) || IsIconic(window))
         {
             gate.Interrupt();
-            Status = "Выведи Dota 2 на передний план";
+            Status = Loc.T("Bring Dota 2 to foreground", "Виведи Dota 2 на передній план");
             return;
         }
         if (lastWindow != window) { gate.Interrupt(); lastWindow = window; }
         if (!GetClientRect(window, out var rect) || rect.Right < 640 || rect.Bottom < 400)
         {
-            Status = "Окно Dota слишком маленькое";
+            Status = Loc.T("Dota 2 window is too small", "Вікно Dota 2 занадто мале");
             return;
         }
         var origin = new Point();
@@ -201,21 +201,21 @@ sealed class AutoAccept
         int left = origin.X + (int)(rect.Right * ReadyButton.CropLeft), top = origin.Y + (int)(rect.Bottom * ReadyButton.CropTop);
         int width = (int)(rect.Right * ReadyButton.CropWidth), height = (int)(rect.Bottom * ReadyButton.CropHeight);
         var pixels = Capture(left, top, width, height);
-        if (pixels is null) { gate.Interrupt(); Status = "Не удалось прочитать окно Dota 2"; return; }
+        if (pixels is null) { gate.Interrupt(); Status = Loc.T("Failed to read Dota 2 window", "Не вдалося прочитати вікно Dota 2"); return; }
         var point = ReadyButton.Find(pixels, width, height, rect.Right, rect.Bottom);
         if (!gate.Observe(point, now))
         {
-            if (point is null) Status = "Ожидаю приглашение";
+            if (point is null) Status = Loc.T("Waiting for match invite", "Очікую на запрошення");
             return;
         }
         if (point is { } p && Click(window, left + p.X, top + p.Y, leaveCursorForFrame: true))
         {
             gate.MarkClicked(now);
-            Trace($"Клик по «Принять» · {rect.Right}×{rect.Bottom} · {left + p.X},{top + p.Y}.");
-            Status = "Клик по «Принять» отправлен";
+            Trace(Loc.T($"Click 'Accept' · {rect.Right}×{rect.Bottom} · {left + p.X},{top + p.Y}.", $"Клік по «Прийняти» · {rect.Right}×{rect.Bottom} · {left + p.X},{top + p.Y}."));
+            Status = Loc.T("Clicked 'Accept'", "Клік по «Прийняти» надіслано");
             System.Media.SystemSounds.Asterisk.Play();
         }
-        else Status = "Кнопка закрыта другим окном или мышь занята";
+        else Status = Loc.T("Button covered by another window or mouse busy", "Кнопка перекрита іншим вікном або миша зайнята");
     }
 
     internal static bool IsDotaForeground()

@@ -158,7 +158,7 @@ sealed class AutoDraft(
     private readonly Func<DraftPatch, DraftViewport, bool?> readPhase = observePhase ?? ((patch, view) => patch.ObservePhase(view));
     private readonly Func<DraftViewport, int, int, bool> sendClick = click ?? ((view, x, y) => AutoAccept.DraftClick(view, x, y));
     private readonly string? diagnostics = Environment.GetEnvironmentVariable("DOTA_COACH_DRAFT_TRACE");
-    private string status = "Автодрафт выключен.";
+    private string status = Loc.T("Auto-draft is disabled.", "Автодрафт вимкнено.");
     public string Status
     {
         get => status;
@@ -213,7 +213,7 @@ sealed class AutoDraft(
         calibrationTarget = new();
         capture = null;
         pending = null;
-        Status = $"{Name(hero)} · наведи на портрет в сетке и нажми Ctrl+Alt+F9. Затем убери курсор.";
+        Status = Loc.T($"{Name(hero)} · hover over portrait in grid and press Ctrl+Alt+F9. Then move cursor away.", $"{Name(hero)} · наведи на портрет у сітці й натисни Ctrl+Alt+F9. Потім прибери курсор.");
     }
 
     public void Cancel()
@@ -221,7 +221,7 @@ sealed class AutoDraft(
         calibration = null;
         capture = null;
         pending = null;
-        Status = "Настройка отменена.";
+        Status = Loc.T("Calibration cancelled.", "Налаштування скасовано.");
     }
 
     public void Poll(DraftContext? draft, long session, DateTime packetAt, DateTime now, bool preview, Action save, string? localHero = null)
@@ -232,7 +232,7 @@ sealed class AutoDraft(
             CaptureStep(config, now, save);
             return;
         }
-        if (!prefs.AutoDraftBan && !prefs.AutoDraftPick) { pending = null; Status = "Автодрафт выключен."; return; }
+        if (!prefs.AutoDraftBan && !prefs.AutoDraftPick) { pending = null; Status = Loc.T("Auto-draft is disabled.", "Автодрафт вимкнено."); return; }
         if (session != 0 && matchSession != session)
         {
             matchSession = session;
@@ -247,12 +247,12 @@ sealed class AutoDraft(
         {
             pickSent = true;
             pending = null;
-            lastPickStatus = $"Пик {Name(prefs.DraftPick)} подтверждён в планировании.";
+            lastPickStatus = Loc.T($"Pick {Name(prefs.DraftPick)} confirmed in strategy.", $"Пік {Name(prefs.DraftPick)} підтверджено в плануванні.");
             Status = lastPickStatus;
         }
         if (session == 0 || !Eligible(draft, packetAt, now, verifiedScreen: true) || draft is null)
         {
-            Status = lastPickStatus ?? lastBanStatus ?? "Жду подтверждённый экран выбора героев.";
+            Status = lastPickStatus ?? lastBanStatus ?? Loc.T("Waiting for confirmed hero selection screen.", "Очікую підтверджений екран вибору героїв.");
             return;
         }
         bool Free(string key)
@@ -267,14 +267,14 @@ sealed class AutoDraft(
             if (pickClicked && localHero == "npc_dota_hero_" + pick)
             {
                 pickSent = true;
-                lastPickStatus = $"Пик {Name(pick)} подтверждён GSI.";
+                lastPickStatus = Loc.T($"Pick {Name(pick)} confirmed by GSI.", $"Пік {Name(pick)} підтверджено GSI.");
             }
             if (pending is { Pick: true }) pending = null;
-            if (!pickSent) manualPickReason = draft.Bans.Contains(Id(pick)) ? $"{Name(pick)} забанен." : $"{Name(pick)} уже занят.";
+            if (!pickSent) manualPickReason = draft.Bans.Contains(Id(pick)) ? Loc.T($"{Name(pick)} is banned.", $"{Name(pick)} забанений.") : Loc.T($"{Name(pick)} is already taken.", $"{Name(pick)} вже зайнятий.");
         }
         if (getViewport() is not { } view)
         {
-            Status = "Выведи окно Dota 2 на передний план.";
+            Status = Loc.T("Bring Dota 2 window to foreground.", "Виведи вікно Dota 2 на передній план.");
             return;
         }
         bool? pickPhase = null, banPhase = null;
@@ -295,9 +295,9 @@ sealed class AutoDraft(
             if (action.Pick) return; // Local hero is confirmed by GSI in the planning phase.
             banSent = true;
             lastBanStatus = draft.Bans.Contains(Id(action.Hero))
-                ? $"Бан {Name(action.Hero)} подтверждён GSI."
-                : visualBan ? $"Бан {Name(action.Hero)} подтверждён на сетке."
-                : $"Бан {Name(action.Hero)} отправлен. Подтверждение не получено.";
+                ? Loc.T($"Ban {Name(action.Hero)} confirmed by GSI.", $"Бан {Name(action.Hero)} підтверджено GSI.")
+                : visualBan ? Loc.T($"Ban {Name(action.Hero)} confirmed on grid.", $"Бан {Name(action.Hero)} підтверджено на сітці.")
+                : Loc.T($"Ban {Name(action.Hero)} sent. Confirmation not received.", $"Бан {Name(action.Hero)} надіслано. Підтвердження не отримано.");
             Trace(lastBanStatus);
         }
 
@@ -315,13 +315,13 @@ sealed class AutoDraft(
             var button = target.Action!;
             if (!sendClick(view, button.X, button.Y))
             {
-                Trace($"Клик по кнопке {Name(action.Hero)} не отправлен.");
+                Trace(Loc.T($"Click on button {Name(action.Hero)} not sent.", $"Клік по кнопці {Name(action.Hero)} не надіслано."));
                 if (now - action.At >= TimeSpan.FromMilliseconds(1100)) pending = null;
                 return;
             }
             if (action.Pick) pickStarted = pickClicked = true;
             pending = action with { SentAt = now, Clicks = action.Clicks + 1 };
-            Status = $"Клик отправлен · {(action.Pick ? "пик" : "бан")} {Name(action.Hero)}.";
+            Status = Loc.T($"Click sent · {(action.Pick ? "pick" : "ban")} {Name(action.Hero)}.", $"Клік надіслано · {(action.Pick ? "пік" : "бан")} {Name(action.Hero)}.");
         }
 
         if (pending is { } action)
@@ -356,7 +356,7 @@ sealed class AutoDraft(
                         // The same verified ban remains actionable after retries. Try the next queued hero.
                         pending = null;
                         skippedBans.Add(action.Hero);
-                        Trace($"Активная кнопка бана {Name(action.Hero)} осталась после кликов · проверяю очередь.");
+                        Trace(Loc.T($"Active ban button {Name(action.Hero)} remained after clicks · checking queue.", $"Активна кнопка бану {Name(action.Hero)} залишилася після кліків · перевіряю чергу."));
                     }
                     else Complete(action);
                 }
@@ -371,7 +371,7 @@ sealed class AutoDraft(
                 {
                     pending = null;
                     if (!action.Pick && phase) skippedBans.Add(action.Hero);
-                    Trace($"Портрет или кнопка {Name(action.Hero)} не подтвердились · фаза={phase}, кнопка={ready}.");
+                    Trace(Loc.T($"Portrait or button {Name(action.Hero)} not confirmed · phase={phase}, button={ready}.", $"Портрет або кнопка {Name(action.Hero)} не підтвердилися · фаза={phase}, кнопка={ready}."));
                 }
             }
         }
@@ -411,7 +411,7 @@ sealed class AutoDraft(
                 {
                     bexSearchStarted ??= now;
                     if (now - bexSearchStarted.Value < TimeSpan.FromMilliseconds(400)) return true;
-                    Trace("Bex & Bogg · портрет недоступен, проверяю следующего героя.");
+                    Trace(Loc.T("Bex & Bogg · portrait unavailable, checking next hero.", "Bex & Bogg · портрет недоступний, перевіряю наступного героя."));
                     skippedBans.Add(key);
                     return false;
                 }
@@ -421,9 +421,9 @@ sealed class AutoDraft(
             {
                 if (isPick) pickStarted = true;
                 pending = attempt;
-                Status = $"Проверяю имя и кнопку для {Name(key)}.";
+                Status = Loc.T($"Checking name and button for {Name(key)}.", $"Перевіряю ім'я та кнопку для {Name(key)}.");
             }
-            else Status = $"Клик по портрету {Name(key)} не отправлен.";
+            else Status = Loc.T($"Click on portrait {Name(key)} not sent.", $"Клік по портрету {Name(key)} не надіслано.");
             return true;
         }
 
@@ -431,12 +431,12 @@ sealed class AutoDraft(
         if (prefs.AutoDraftBan && !banSent && NextBan(bans, key => TryStart(key, false)) is not null) return;
         if (prefs.AutoDraftPick && !pickSent && (manualPickReason is not null || pickStarted))
             Status = manualPickReason is null && pickClicked
-                ? $"Выбор {Name(pick)} отправлен. Если выбор ещё открыт, выбери героя вручную."
-                : $"{manualPickReason ?? $"Пик {Name(pick)} не подтвердился."} Выбери героя вручную.";
+                ? Loc.T($"Pick {Name(pick)} sent. If selection is still open, pick hero manually.", $"Вибір {Name(pick)} надіслано. Якщо вибір ще відкрито, обери героя вручну.")
+                : Loc.T($"{manualPickReason ?? $"Pick {Name(pick)} not confirmed."} Pick hero manually.", $"{manualPickReason ?? $"Пік {Name(pick)} не підтвердився."} Обери героя вручну.");
         else if (lastBanStatus is not null || lastPickStatus is not null)
             Status = string.Join("  ", new[] { lastBanStatus, lastPickStatus }.OfType<string>());
         else
-            Status = $"Жду фазу и калибровку · {view.Width}×{view.Height} · GSI {draft.Picking?.ToString() ?? "—"}/{draft.ActiveTeam?.ToString() ?? "—"}.";
+            Status = Loc.T($"Waiting for phase & calibration · {view.Width}×{view.Height} · GSI {draft.Picking?.ToString() ?? "—"}/{draft.ActiveTeam?.ToString() ?? "—"}.", $"Очікую фазу і калібрування · {view.Width}×{view.Height} · GSI {draft.Picking?.ToString() ?? "—"}/{draft.ActiveTeam?.ToString() ?? "—"}.");
     }
 
     private static bool HasBanMark(DraftViewport view, ReadyPoint point) =>
@@ -502,12 +502,12 @@ sealed class AutoDraft(
         if (capture is not { } shot || now - shot.At < TimeSpan.FromMilliseconds(850)) return;
         capture = null;
         if (AutoAccept.ForegroundViewport() != shot.View)
-        { Status = "Фокус изменился. Повтори Ctrl+Alt+F9 в окне Dota."; return; }
+        { Status = Loc.T("Focus changed. Press Ctrl+Alt+F9 again inside the Dota window.", "Фокус змінився. Повтори Ctrl+Alt+F9 у вікні Dota."); return; }
         int radius = config.Step is 0 or 3 ? 13 : 26;
         int size = 2 * radius + 1;
         var pixels = AutoAccept.DraftPixels(shot.View, shot.Point.X - radius, shot.Point.Y - radius, size, size);
         if (pixels is null || pixels.Where((value, i) => i % 4 != 3).Distinct().Take(32).Count() < 32)
-        { Status = "Область не читается. Наведи на центр нужного текста или портрета и повтори."; return; }
+        { Status = Loc.T("Region is unreadable. Hover over the center of the target text or portrait and try again.", "Область не читається. Наведи на центр потрібного тексту чи портрета й повтори."); return; }
         var patch = new DraftPatch(shot.Point.X, shot.Point.Y, shot.View.Width, shot.View.Height, radius, pixels);
         calibrationTarget = config.Step switch
         {
@@ -521,17 +521,21 @@ sealed class AutoDraft(
             calibration = null;
             prefs.DraftTargets[config.Hero] = calibrationTarget with { IsPick = config.Hero == prefs.DraftPick };
             save();
-            Status = $"{Name(config.Hero)} · калибровка сохранена.";
+            Status = Loc.T($"{Name(config.Hero)} · calibration saved.", $"{Name(config.Hero)} · калібрування збережено.");
             return;
         }
         calibration = (config.Hero, config.Step + 1);
         Status = config.Step switch
         {
-            0 => "Выбери портрет вручную. Запиши имя выбранного героя.",
-            1 => $"Запиши текст активной кнопки {(config.Hero == prefs.DraftPick ? "пика" : "бана")}.",
-            _ => "Запиши заголовок текущей фазы пика или бана рядом с таймером. Не выбирай меняющиеся цифры."
+            0 => Loc.T("Select the portrait manually. Record the selected hero's name.", "Обери портрет вручну. Запиши ім'я вибраного героя."),
+            1 => Loc.T(
+                $"Record the text of the active {(config.Hero == prefs.DraftPick ? "pick" : "ban")} button.",
+                $"Запиши текст активної кнопки {(config.Hero == prefs.DraftPick ? "піку" : "бану")}."),
+            _ => Loc.T(
+                "Record the current pick or ban phase title next to the timer. Avoid changing digits.",
+                "Запиши заголовок поточної фази піку чи бану поруч із таймером. Не захоплюй змінні цифри.")
         };
-        Status += " Нажми Ctrl+Alt+F9 в Dota и убери курсор.";
+        Status += Loc.T(" Press Ctrl+Alt+F9 in Dota and move cursor away.", " Натисни Ctrl+Alt+F9 у Dota й прибери курсор.");
         System.Media.SystemSounds.Asterisk.Play();
     }
 }

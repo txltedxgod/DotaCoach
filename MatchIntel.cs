@@ -7,23 +7,57 @@ record DraftRecommendation(string Hero, string Reason, int Score, string Evidenc
 
 sealed class MatchIntel(Catalog catalog, Coach coach)
 {
+    public static string AreaOwnBase => Loc.T("our base", "наша база");
+    public static string AreaEnemyBase => Loc.T("enemy base", "їхня база");
+    public static string AreaMid => Loc.T("mid", "мід");
+    public static string AreaOfflane => Loc.T("offlane", "складна лінія");
+    public static string AreaSafelane => Loc.T("safelane", "легка лінія");
+
     private readonly RoleTracker roles = new();
-    private static readonly (Threat Threat, string Heroes, string Reason)[] CounterRules =
+    private static readonly (Threat Threat, string Heroes, string En, string Uk)[] CounterRules =
     [
-        (Threat.Illusions, "earthshaker sand_king ember_spirit sven axe jakiro leshrac","массовый урон и зачистка иллюзий или призывных юнитов"),
-        (Threat.Healing, "ancient_apparition doom_bringer venomancer","ограничение восстановления или быстрый выход в предмет на лечение"),
-        (Threat.Invisible, "slardar bounty_hunter zuus","способность раскрывать часть скрытых целей или продолжать преследование"),
-        (Threat.Silence, "abaddon oracle legion_commander omniknight","сейв или развеивание для союзника, если сам стоишь вне зоны контроля"),
-        (Threat.Evasion, "axe lion leshrac zuus lina","урон и контроль заклинаниями, которые не зависят от точности обычных атак"),
-        (Threat.Physical, "winter_wyvern pugna omniknight razor axe","ответ на фокус обычными атаками"),
-        (Threat.Magic, "antimage oracle pugna rubick abaddon","сейв, сопротивление или возможность наказать кастера за прокаст"),
-        (Threat.Mobility, "puck disruptor bloodseeker silencer lion doom_bringer","контроль или сайленс, мешающий цели уйти способностью"),
-        (Threat.Control, "abaddon oracle dazzle vengefulspirit rubick","ответ на инициацию из второй линии"),
-        (Threat.Piercing, "vengefulspirit rubick winter_wyvern","сейв или прерывание из-за границы зоны"),
-        (Threat.TargetLock, "vengefulspirit dazzle oracle shadow_demon","сейв союзника из второй линии"),
-        (Threat.Leash, "abaddon oracle dazzle","может прикрыть союзника, пока тот ограничен в движении"),
-        (Threat.MagicAttacks, "oracle abaddon pugna","может прикрыть союзника от магического фокуса"),
-        (Threat.ManaShield, "antimage","выжигание маны против Mana Shield")
+        (Threat.Illusions, "earthshaker sand_king ember_spirit sven axe jakiro leshrac",
+            "AoE damage and clearing illusions or summoned units",
+            "масова шкода й зачистка ілюзій або прикликаних юнітів"),
+        (Threat.Healing, "ancient_apparition doom_bringer venomancer",
+            "healing reduction or fast rush into anti-heal",
+            "обмеження відновлення або швидкий вихід у предмет проти лікування"),
+        (Threat.Invisible, "slardar bounty_hunter zuus",
+            "ability to reveal hidden targets or maintain pursuit",
+            "здатність розкривати приховані цілі або продовжувати переслідування"),
+        (Threat.Silence, "abaddon oracle legion_commander omniknight",
+            "save or dispel for an ally when positioned outside control range",
+            "сейв або розвіювання для союзника, якщо сам стоїш поза зоною контролю"),
+        (Threat.Evasion, "axe lion leshrac zuus lina",
+            "spell damage and control that ignore attack accuracy",
+            "шкода й контроль заклинаннями, що не залежать від влучності звичайних атак"),
+        (Threat.Physical, "winter_wyvern pugna omniknight razor axe",
+            "answer to right-click focus",
+            "відповідь на фокус звичайними атаками"),
+        (Threat.Magic, "antimage oracle pugna rubick abaddon",
+            "save, magic resistance, or punishing a caster's combo",
+            "сейв, опір магії або можливість покарати кастера за прокаст"),
+        (Threat.Mobility, "puck disruptor bloodseeker silencer lion doom_bringer",
+            "control or silence that stops the target from escaping with spells",
+            "контроль або сайленс, що заважає цілі втекти здібністю"),
+        (Threat.Control, "abaddon oracle dazzle vengefulspirit rubick",
+            "backline answer to enemy initiation",
+            "відповідь на ініціацію з другої лінії"),
+        (Threat.Piercing, "vengefulspirit rubick winter_wyvern",
+            "save or interrupt from outside the area",
+            "сейв або переривання з-за меж зони"),
+        (Threat.TargetLock, "vengefulspirit dazzle oracle shadow_demon",
+            "backline ally save",
+            "сейв союзника з другої лінії"),
+        (Threat.Leash, "abaddon oracle dazzle",
+            "can cover an ally while their movement is leashed",
+            "може прикрити союзника, поки його рух обмежено"),
+        (Threat.MagicAttacks, "oracle abaddon pugna",
+            "can protect an ally from magic attack focus",
+            "може прикрити союзника від фокуса магічними атаками"),
+        (Threat.ManaShield, "antimage",
+            "mana burn against Mana Shield",
+            "випалювання мани проти Mana Shield")
     ];
 
     public Situation Analyze(Hero hero, Status state, Position selected, Threat overrideThreat, int[] enemies,
@@ -64,14 +98,15 @@ sealed class MatchIntel(Catalog catalog, Coach coach)
         var chosen = usesProfiles ? primary?.Threat ?? cause?.DefaultThreat() ?? Threat.Auto : overrideThreat;
         var focus = usesProfiles ? primary?.Hero : null;
         var evidence = cause is DeathCause feedback
-            ? $"Твоя оценка: {feedback.Label()}" + (focus is null ? "" : $" · возможная угроза от {focus.Name}")
+            ? Loc.T($"Your call: {feedback.Label()}", $"Твоя оцінка: {feedback.Label()}")
+                + (focus is null ? "" : Loc.T($" · possible threat from {focus.Name}", $" · можлива загроза від {focus.Name}"))
             : overrideThreat != Threat.Auto
-                ? "Угроза выбрана вручную"
+                ? Loc.T("Threat selected manually", "Загрозу обрано вручну")
             : focus is not null
-                ? $"{focus.Name} · {(primary!.Selected ? "цель указана вручную" : primary.UnderPressure ? "рядом при недавней потере здоровья" : EnemyMatchups.Label(chosen))}"
-                : candidates.Length == 0 ? "Жду пики или видимых соперников" : "Угроза по составу пока не выделяется";
-        var evidenceRole = selected != Position.Auto ? "роль вручную"
-            : role != baseline ? "роль по устойчивым признакам на линии" : "роль по герою";
+                ? $"{focus.Name} · {(primary!.Selected ? Loc.T("target selected manually", "ціль вказано вручну") : primary.UnderPressure ? Loc.T("nearby during recent health loss", "поруч під час недавньої втрати здоров'я") : EnemyMatchups.Label(chosen))}"
+                : candidates.Length == 0 ? Loc.T("Waiting for picks or visible enemies", "Очікую піки або видимих суперників") : Loc.T("No clear lineup threat yet", "Загроза за складом поки не виділяється");
+        var evidenceRole = selected != Position.Auto ? Loc.T("manual role", "роль вручну")
+            : role != baseline ? Loc.T("role inferred from lane patterns", "роль за стійкими ознаками на лінії") : Loc.T("hero default role", "роль за героєм");
         return new(role, evidenceRole, area, chosen, evidence, focus, usesProfiles ? ranked : null);
     }
 
@@ -112,7 +147,7 @@ sealed class MatchIntel(Catalog catalog, Coach coach)
             {
                 var answers = threats.SelectMany(threat => CounterRules
                     .Where(rule => rule.Threat == threat.Kind && HasHero(rule.Heroes, hero))
-                    .Select(rule => (rule.Reason, Weight: threat.Hits.Length * 4 + 2, threat.Hits)))
+                    .Select(rule => (Reason: Loc.T(rule.En, rule.Uk), Weight: threat.Hits.Length * 4 + 2, threat.Hits)))
                     .OrderByDescending(rule => rule.Weight).ToArray();
                 var natural = coach.DefaultRole(hero);
                 bool suppliesSupport = needsSupport && FitsRole(hero, Position.Support) && requested is Position.Auto or Position.Support;
@@ -126,20 +161,20 @@ sealed class MatchIntel(Catalog catalog, Coach coach)
                     + (stablePick ? 2 : 0) + (exactRole ? 5 : -7);
                 string fit = string.Join(" · ", new[]
                 {
-                    counterScore >= 12 ? "сильная контра" : counterScore > 0 ? "есть ответ" : null,
-                    exactRole ? "подходит по роли" : "гибкий выбор",
-                    suppliesSupport ? "закрывает поддержку" : null,
-                    suppliesFront ? "добавляет переднюю линию" : null
+                    counterScore >= 12 ? Loc.T("strong counter", "сильна контра") : counterScore > 0 ? Loc.T("has answer", "є відповідь") : null,
+                    exactRole ? Loc.T("fits role", "підходить за роллю") : Loc.T("flexible pick", "гнучкий вибір"),
+                    suppliesSupport ? Loc.T("covers support", "закриває підтримку") : null,
+                    suppliesFront ? Loc.T("adds frontline", "додає передню лінію") : null
                 }.Where(part => part is not null));
                 if (answers.Length == 0)
                 {
-                    var help = suppliesSupport ? "добавит поддержку в твой состав"
-                        : suppliesFront ? "добавит героя для передней линии" : "базовый вариант для роли";
+                    var help = suppliesSupport ? Loc.T("adds support to your lineup", "додасть підтримку до твого складу")
+                        : suppliesFront ? Loc.T("adds a frontline hero", "додасть героя на передню лінію") : Loc.T("solid baseline for this role", "базовий варіант для ролі");
                     return new CounterPick(hero, help, bonus, fit);
                 }
                 var answer = answers[0];
                 var targets = string.Join(", ", answer.Hits.Take(2).Select(enemy => enemy.Name));
-                return new CounterPick(hero, $"{answer.Reason} · против {targets}",
+                return new CounterPick(hero, Loc.T($"{answer.Reason} · vs {targets}", $"{answer.Reason} · проти {targets}"),
                     counterScore + bonus, fit);
             })
             .OrderByDescending(pick => pick.Score).ThenBy(pick => pick.Hero.Name)
@@ -160,9 +195,9 @@ sealed class MatchIntel(Catalog catalog, Coach coach)
                 var exposed = catalog.Matchup(hero).Threats.Where(threat => !covered.Contains(threat)).Distinct().ToArray();
                 int score = exposed.Length * 5 + (requested != Position.Auto && coach.DefaultRole(hero) == requested ? 2 : 0);
                 string reason = exposed.Length > 0
-                    ? "мало ответов в текущем составе: " + string.Join(", ", exposed.Take(2).Select(EnemyMatchups.Label))
-                    : "у союзников есть подходящие ответы";
-                return new CounterPick(hero, reason, score, exposed.Length > 0 ? "опасная угроза" : "низкий приоритет бана");
+                    ? Loc.T("few answers in current lineup: ", "мало відповідей у поточному складі: ") + string.Join(", ", exposed.Take(2).Select(EnemyMatchups.Label))
+                    : Loc.T("allies have solid answers", "у союзників є потрібні відповіді");
+                return new CounterPick(hero, reason, score, exposed.Length > 0 ? Loc.T("high-risk threat", "небезпечна загроза") : Loc.T("low ban priority", "низький пріоритет бану"));
             })
             .OrderByDescending(pick => pick.Score).ThenBy(pick => pick.Hero.Name).Take(3).ToArray();
     }
@@ -190,12 +225,12 @@ sealed class MatchIntel(Catalog catalog, Coach coach)
                     && profile.Role == requested ? 7 : 0;
                 int score = exactRole + counter + synergy + composition + personal;
                 var evidence = new List<string>();
-                if (exactRole > 0) evidence.Add("твоя роль");
-                if (counter > 0) evidence.Add("контра соперникам");
-                if (synergy + composition > 0) evidence.Add("баланс союзников");
-                if (personal > 0) evidence.Add("есть личная история");
+                if (exactRole > 0) evidence.Add(Loc.T("your role", "твоя роль"));
+                if (counter > 0) evidence.Add(Loc.T("counters enemies", "контра суперникам"));
+                if (synergy + composition > 0) evidence.Add(Loc.T("team balance", "баланс союзників"));
+                if (personal > 0) evidence.Add(Loc.T("personal match history", "є особиста історія"));
                 return new DraftRecommendation(hero.Key["npc_dota_hero_".Length..], hero.Name, score,
-                    evidence.Count == 0 ? "подходит по доступным данным" : string.Join(" · ", evidence));
+                    evidence.Count == 0 ? Loc.T("fits available data", "підходить за доступними даними") : string.Join(" · ", evidence));
             })
             .OrderByDescending(item => item.Score).ThenBy(item => item.Hero, StringComparer.Ordinal)
             .Take(8).ToArray();
@@ -220,16 +255,16 @@ sealed class MatchIntel(Catalog catalog, Coach coach)
         {
             double perMinute = lastHits / (state.Seconds.Value / 60.0);
             if (perMinute <= 1.8 && hero.Roles.Contains("Support")) return Position.Support;
-            if (perMinute >= 4.0 && area == "центр") return Position.Mid;
+            if (perMinute >= 4.0 && area == AreaMid) return Position.Mid;
             if (perMinute >= 4.0 && baseline == Position.Support && hero.Roles.Contains("Carry"))
-                return area == "сложная линия" ? Position.Offlane : Position.Carry;
+                return area == AreaOfflane ? Position.Offlane : Position.Carry;
         }
         if (state.Seconds is >= 60 and <= 480 && baseline != Position.Support)
         {
-            if (area == "центр") return Position.Mid;
-            if (area == "сложная линия" && hero.Roles.Any(role => role is "Initiator" or "Durable")) return Position.Offlane;
+            if (area == AreaMid) return Position.Mid;
+            if (area == AreaOfflane && hero.Roles.Any(role => role is "Initiator" or "Durable")) return Position.Offlane;
         }
-        return area is "лёгкая линия" or "сложная линия" or "центр" ? baseline : null;
+        return area == AreaSafelane || area == AreaOfflane || area == AreaMid ? baseline : null;
     }
 
     public static string? Area(Status state)
@@ -238,12 +273,12 @@ sealed class MatchIntel(Catalog catalog, Coach coach)
             || Math.Abs((long)x) > 16000 || Math.Abs((long)y) > 16000)
             return null;
         bool radiant = state.Side == "radiant";
-        if (x < -4950 && y < -4450) return radiant ? "своя база" : "вражеская база";
-        if (x > 4950 && y > 4450) return radiant ? "вражеская база" : "своя база";
-        if (Math.Abs(y - x) <= 1650) return "центр";
-        if (y - x > 6300) return radiant ? "сложная линия" : "лёгкая линия";
-        if (x - y > 6300) return radiant ? "лёгкая линия" : "сложная линия";
-        return "между линиями";
+        if (x < -4950 && y < -4450) return radiant ? AreaOwnBase : AreaEnemyBase;
+        if (x > 4950 && y > 4450) return radiant ? AreaEnemyBase : AreaOwnBase;
+        if (Math.Abs(y - x) <= 1650) return AreaMid;
+        if (y - x > 6300) return radiant ? AreaOfflane : AreaSafelane;
+        if (x - y > 6300) return radiant ? AreaSafelane : AreaOfflane;
+        return Loc.T("between lanes", "між лініями");
     }
 }
 
